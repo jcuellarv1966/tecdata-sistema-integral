@@ -51,11 +51,11 @@ async function loginAs(page, userId = uid, rol = 'admin') {
 
 async function loginAsAdmin(page) { await loginAs(page) }
 
-for (const path of ['/intranet', '/intranet/usuarios']) {
+for (const path of ['/intranet', '/intranet/usuarios', '/intranet/finanzas']) {
   test(`axe WCAG AA en ${path}`, async ({ page }) => {
     await loginAsAdmin(page)
     await page.goto(path)
-    await expect(page.getByRole('heading', { name: /Panel de intranet|Usuarios y roles/ })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Panel de intranet|Usuarios y roles|Operaciones financieras/ })).toBeVisible()
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
     const graves = results.violations.filter(v => ['serious', 'critical'].includes(v.impact))
     expect(graves).toEqual([])
@@ -81,6 +81,26 @@ test('generación de boleta PDF con sesión admin', async ({ page }) => {
   await page.getByRole('button', { name: 'Generar PDF' }).first().click()
   const download = await downloadPromise
   expect(download.suggestedFilename()).toMatch(/^boleta-.*\.pdf$/)
+})
+
+test('aprobación de compra genera asiento y egreso', async ({ page, request }) => {
+  const session = makeSession()
+  await request.post(`${supabaseUrl}/rest/v1/compras`, {
+    headers: {
+      apikey: envValue('VITE_SUPABASE_ANON_KEY'),
+      Authorization: `Bearer ${session.access_token}`,
+      'Content-Type': 'application/json',
+      Prefer: 'return=minimal',
+    },
+    data: {
+      centro_costo: 'Operaciones', monto: 175, estado: 'registrada',
+      registrado_por: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
+    },
+  })
+  await loginAsAdmin(page)
+  await page.goto('/intranet/finanzas')
+  await page.getByRole('button', { name: 'Aprobar' }).first().click()
+  await expect(page.getByText(/Compra aprobada: egreso, asiento y movimiento generados/)).toBeVisible()
 })
 
 test('aislamiento de facturas entre dos titulares', async ({ request }) => {

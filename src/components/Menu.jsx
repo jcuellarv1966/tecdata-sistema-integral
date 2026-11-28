@@ -11,6 +11,7 @@ const ITEMS = {
   intranet: [
     { label: 'Panel', to: '/intranet' },
     { label: 'Usuarios', to: '/intranet/usuarios' },
+    { label: 'Finanzas', to: '/intranet/finanzas' },
     { label: 'Documentos', to: '/intranet#documentos' },
     { label: 'Personal', to: '/intranet#personal' },
     { label: 'Bitácora', to: '/intranet#bitacora' },
