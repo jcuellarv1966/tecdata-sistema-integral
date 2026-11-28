@@ -18,6 +18,8 @@ ENV VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY
 ENV VITE_PUBLIC_SUPABASE_URL=$VITE_PUBLIC_SUPABASE_URL
 
 RUN npm run build
+# Alias estables: si un HTML en caché solicita un hash anterior, Nginx sirve el bundle vigente.
+RUN cp dist/assets/index-*.css dist/assets/app.css && cp dist/assets/index-*.js dist/assets/app.js
 
 FROM nginx:alpine
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
