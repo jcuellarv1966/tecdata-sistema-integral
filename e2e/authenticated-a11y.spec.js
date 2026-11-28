@@ -132,6 +132,8 @@ test('pago desde extranet confirma factura', async ({ page }) => {
   const botones = page.getByRole('button', { name: 'Pagar' })
   if (await botones.count() > 0) {
     await botones.first().click()
+    await expect(page.getByRole('button', { name: 'Confirmar pago' })).toBeVisible()
+    await page.getByRole('button', { name: 'Confirmar pago' }).click()
     await expect(page.getByText(/Pago confirmado/)).toBeVisible()
   }
 })

@@ -24,6 +24,8 @@ export default function Pagos({ session }) {
   const [mercado, setMercado] = useState({ tipo: 'oferta', descripcion: '', contraparte: '', monto: '' })
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
+  const [confirmar, setConfirmar] = useState(null)
+  const [procesando, setProcesando] = useState(false)
 
   const load = () => {
     if (!session?.user?.id) return
@@ -35,19 +37,43 @@ export default function Pagos({ session }) {
   }
   useEffect(() => { load() }, [session])
 
-  const pagar = async (f) => {
-    setError(''); setNotice('')
+  const ejecutarPago = async (f) => {
+    setProcesando(true)
     const { data: pago, error: e1 } = await supabase.from('pagos').insert({
       factura_id: f.id, cliente_id: session.user.id, monto: f.monto, medio: 'tarjeta', estado: 'pendiente',
     }).select('id').single()
-    if (e1) { setError('No se pudo iniciar el pago.'); return }
+    if (e1) { setError('No se pudo iniciar el pago.'); setProcesando(false); return }
     const { error: e2 } = await supabase.functions.invoke('payment-webhook', {
       body: { event_id: crypto.randomUUID(), pago_id: pago.id, estado: 'pagado' },
     })
+    setProcesando(false)
     if (e2) { setError('El pago se registró pero no se confirmó.'); return }
     setNotice('Pago confirmado y factura actualizada.')
     toast('Pago confirmado y factura actualizada.')
     load()
+  }
+
+  const ejecutarRemesa = async (datos) => {
+    setProcesando(true)
+    const { error: insertError } = await supabase.from('transferencias').insert({
+      cliente_id: session.user.id, destinatario: datos.destinatario,
+      monto: Number(datos.monto), calificado: true, estado: 'pendiente',
+      referencia: crypto.randomUUID(),
+    })
+    setProcesando(false)
+    if (insertError) { setError('No se pudo registrar la transferencia.'); return }
+    setForm(vacio)
+    setNotice('Transferencia registrada y en seguimiento.')
+    toast('Transferencia registrada y en seguimiento.')
+    load()
+  }
+
+  const confirmarAccion = async () => {
+    if (!confirmar) return
+    const accion = confirmar
+    setConfirmar(null); setError(''); setNotice('')
+    if (accion.tipo === 'pago') await ejecutarPago(accion.factura)
+    else await ejecutarRemesa(accion.datos)
   }
 
   const comprobante = (p) => {
@@ -61,30 +87,22 @@ export default function Pagos({ session }) {
     pdf.save(`comprobante-${p.id}.pdf`)
   }
 
-  const transferir = async (e) => {
+  const transferir = (e) => {
     e.preventDefault(); setError('')
     if (!perfil?.activo || !perfil?.perfil_riesgo) { setError('Su perfil no está calificado para transferencias.'); return }
     if (!form.destinatario || Number(form.monto) <= 0) { setError('Destinatario y monto son obligatorios.'); return }
-    const { error: insertError } = await supabase.from('transferencias').insert({
-      cliente_id: session.user.id, destinatario: form.destinatario,
-      monto: Number(form.monto), calificado: true, estado: 'pendiente',
-      referencia: crypto.randomUUID(),
-    })
-    if (insertError) setError('No se pudo registrar la transferencia.')
-    else {
-      setForm(vacio); setNotice('Transferencia registrada y en seguimiento.')
-      toast('Transferencia registrada y en seguimiento.')
-      load()
-    }
+    setConfirmar({ tipo: 'remesa', datos: { ...form } })
   }
 
   const publicar = async (e) => {
     e.preventDefault(); setError('')
     if (!mercado.descripcion || Number(mercado.monto) <= 0) { setError('Descripción y monto son obligatorios.'); return }
+    setProcesando(true)
     const { error: insertError } = await supabase.from('market_transacciones').insert({
       cliente_id: session.user.id, tipo: mercado.tipo, descripcion: mercado.descripcion,
       contraparte: mercado.contraparte, monto: Number(mercado.monto), estado: 'registrada',
     })
+    setProcesando(false)
     if (insertError) setError('No se pudo registrar la operación.')
     else {
       setMercado({ tipo: 'oferta', descripcion: '', contraparte: '', monto: '' })
@@ -100,6 +118,22 @@ export default function Pagos({ session }) {
       {error && <p className="flex items-center gap-2 rounded-card border border-danger/30 bg-danger/5 p-3 text-sm text-danger" role="alert"><CircleAlert aria-hidden="true" className="h-4 w-4" />{error}</p>}
       {notice && <p className="flex items-center gap-2 text-sm text-brand"><CheckCircle2 aria-hidden="true" className="h-4 w-4" />{notice}</p>}
 
+      {confirmar && (
+        <div className="rounded-card border border-accent bg-[#FDF8F1] p-4" role="status">
+          <p className="text-sm font-semibold text-accent-text">
+            {confirmar.tipo === 'pago'
+              ? `Va a pagar ${formatMoney(confirmar.factura.monto)}. Esta acción es irreversible.`
+              : `Va a enviar ${formatMoney(confirmar.datos.monto)} a ${confirmar.datos.destinatario}.`}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button icon={CheckCircle2} loading={procesando} onClick={confirmarAccion}>
+              {confirmar.tipo === 'pago' ? 'Confirmar pago' : 'Confirmar remesa'}
+            </Button>
+            <Button variant="secondary" disabled={procesando} onClick={() => setConfirmar(null)}>Cancelar</Button>
+          </div>
+        </div>
+      )}
+
       <Card id="facturas" title="Facturas pendientes" subtitle="Seleccione una factura para pagarla en línea." icon={ReceiptText}>
         <div className="overflow-x-auto">
           <ResponsiveTable labels={['Cliente', 'Importe', 'Estado', 'Acción']} className="w-full min-w-[600px]">
@@ -110,7 +144,7 @@ export default function Pagos({ session }) {
                 <tr key={f.id}>
                   <td>{f.cliente || '—'}</td><td>{formatMoney(f.monto)}</td>
                   <td><Badge tone="warning">{f.estado}</Badge></td>
-                  <td><Button icon={CreditCard} onClick={() => pagar(f)}>Pagar</Button></td>
+                  <td><Button icon={CreditCard} onClick={() => { setError(''); setNotice(''); setConfirmar({ tipo: 'pago', factura: f }) }}>Pagar</Button></td>
                 </tr>
               ))}
             </tbody>
@@ -132,7 +166,7 @@ export default function Pagos({ session }) {
         <form onSubmit={transferir} className="mb-4 grid gap-2 sm:grid-cols-3">
           <Input label="Destinatario" hideLabel placeholder="Destinatario" value={form.destinatario} onChange={e => setForm({ ...form, destinatario: e.target.value })} />
           <Input label="Monto de transferencia" hideLabel type="number" placeholder="Monto" value={form.monto} onChange={e => setForm({ ...form, monto: e.target.value })} />
-          <Button type="submit" icon={Send}>Solicitar remesa</Button>
+          <Button type="submit" icon={Send} loading={procesando}>Solicitar remesa</Button>
         </form>
         <ResponsiveTable labels={['Destinatario', 'Monto', 'Estado', 'Calificado']} className="w-full">
           <thead><tr><th>Destinatario</th><th>Monto</th><th>Estado</th><th>Calificado</th></tr></thead>
@@ -149,7 +183,7 @@ export default function Pagos({ session }) {
           </Select>
           <Input label="Descripción de la operación" hideLabel placeholder="Descripción" value={mercado.descripcion} onChange={e => setMercado({ ...mercado, descripcion: e.target.value })} />
           <Input label="Contraparte" hideLabel placeholder="Contraparte" value={mercado.contraparte} onChange={e => setMercado({ ...mercado, contraparte: e.target.value })} />
-          <Button type="submit" icon={Plus}>Registrar</Button>
+          <Button type="submit" icon={Plus} loading={procesando}>Registrar</Button>
         </form>
         <ResponsiveTable labels={['Tipo', 'Descripción', 'Contraparte', 'Monto', 'Estado']} className="w-full">
           <thead><tr><th>Tipo</th><th>Descripción</th><th>Contraparte</th><th>Monto</th><th>Estado</th></tr></thead>

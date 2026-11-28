@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CircleAlert, KeyRound, LockKeyhole, LogIn, Mail, Send } from 'lucide-react'
+import { CircleAlert, Eye, EyeOff, KeyRound, LockKeyhole, LogIn, Mail, Send } from 'lucide-react'
 import MfaPanel from '../components/MfaPanel.jsx'
 import Button from '../components/Button.jsx'
 import Card from '../components/Card.jsx'
@@ -15,6 +15,7 @@ export default function Login({ session, navigate }) {
   const [loading, setLoading] = useState(false)
   const [mfaRequired, setMfaRequired] = useState(false)
   const [showRecovery, setShowRecovery] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
 
   const finish = async (currentSession) => {
     const active = currentSession || (await supabase.auth.getSession()).data.session
@@ -62,7 +63,24 @@ export default function Login({ session, navigate }) {
       <Card title="Iniciar sesión" subtitle="Acceso único con perfil institucional." icon={LockKeyhole}>
         <form onSubmit={signInFlow} className="space-y-3">
           <Input label="Correo electrónico" type="email" placeholder="nombre@tecdata.com" icon={Mail} value={email} onChange={e => setEmail(e.target.value)} required />
-          <Input label="Contraseña" type="password" placeholder="••••••••" value={password} onChange={e => setPassword(e.target.value)} required />
+          <Input
+            label="Contraseña"
+            type={showPassword ? 'text' : 'password'}
+            placeholder="••••••••"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            trailing={
+              <button
+                type="button"
+                aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                onClick={() => setShowPassword(!showPassword)}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-muted hover:bg-surface"
+              >
+                {showPassword ? <EyeOff aria-hidden="true" className="h-4 w-4" /> : <Eye aria-hidden="true" className="h-4 w-4" />}
+              </button>
+            }
+            required
+          />
           {error && <p className="flex items-start gap-2 text-sm text-danger" role="alert"><CircleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />{error}</p>}
           {notice && <p className="text-sm text-brand">{notice}</p>}
           <Button type="submit" icon={LogIn} className="w-full" loading={loading}>Ingresar</Button>

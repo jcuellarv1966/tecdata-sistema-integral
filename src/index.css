@@ -81,6 +81,8 @@ body { margin: 0; min-width: 320px; }
   .responsive-table td:nth-child(6)::before { content: var(--col-6, ""); }
   .responsive-table td:nth-child(7)::before { content: var(--col-7, ""); }
   .responsive-table td:nth-child(8)::before { content: var(--col-8, ""); }
+  .responsive-table td.empty-row { display: block; }
+  .responsive-table td.empty-row::before { display: none; }
 
   /* Objetivos táctiles mínimos y lectura cómoda en móvil. */
   button { min-height: 44px; }

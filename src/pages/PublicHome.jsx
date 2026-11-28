@@ -11,6 +11,7 @@ import Card from '../components/Card.jsx'
 import EmptyState, { TableEmpty } from '../components/EmptyState.jsx'
 import { Input, Textarea } from '../components/Field.jsx'
 import ResponsiveTable from '../components/ResponsiveTable.jsx'
+import { CardSkeleton, TableSkeleton } from '../components/Skeleton.jsx'
 import { useToast } from '../components/Toast.jsx'
 import { formatMoney } from '../lib/format.js'
 
@@ -56,14 +57,17 @@ export default function PublicHome({ navigate }) {
   const [form, setForm] = useState({ nombre: '', email: '', motivo: '', mensaje: '' })
   const [error, setError] = useState('')
   const [sending, setSending] = useState(false)
+  const [cargando, setCargando] = useState(true)
 
   useEffect(() => {
-    publicSupabase.from('institucion').select('razon_social, sede').limit(1).maybeSingle()
-      .then(({ data }) => setInstitucion(data))
-    publicSupabase.from('v_ofertas_publicas').select('titulo, ubicacion, tipo, precio').limit(6)
-      .then(({ data }) => setInmuebles(data || []))
-    publicSupabase.from('v_cotizaciones_publicas').select('instrumento, valor, variacion, fecha').limit(6)
-      .then(({ data }) => setCotizaciones(data || []))
+    Promise.all([
+      publicSupabase.from('institucion').select('razon_social, sede').limit(1).maybeSingle()
+        .then(({ data }) => setInstitucion(data)),
+      publicSupabase.from('v_ofertas_publicas').select('titulo, ubicacion, tipo, precio').limit(6)
+        .then(({ data }) => setInmuebles(data || [])),
+      publicSupabase.from('v_cotizaciones_publicas').select('instrumento, valor, variacion, fecha').limit(6)
+        .then(({ data }) => setCotizaciones(data || [])),
+    ]).finally(() => setCargando(false))
   }, [])
 
   const enviar = async (e) => {
@@ -94,7 +98,13 @@ export default function PublicHome({ navigate }) {
           </p>
           <h1 className="mt-2 text-3xl font-bold text-ink">{institucion?.razon_social || 'TEC DATA S.A.C.'}</h1>
           <p className="mt-3 text-muted">Información, asesoría e intermediación para PYMES, inversionistas y empresarios.</p>
-          <Button className="mt-5" icon={LogIn} onClick={() => navigate('/login')}>Ingresar a los portales</Button>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Button icon={LogIn} onClick={() => navigate('/login')}>Ingresar a los portales</Button>
+            <Button variant="secondary" icon={Mail}
+              onClick={() => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })}>
+              Enviar un mensaje
+            </Button>
+          </div>
         </div>
         <img
           src="/images/hero-oficina.webp"
@@ -129,12 +139,13 @@ export default function PublicHome({ navigate }) {
       <section id="inmuebles">
         <h2 className="mb-3 text-xl font-bold">Portal inmobiliario</h2>
         <div className="grid gap-3 sm:grid-cols-3">
-          {inmuebles.length === 0 && (
+          {cargando && [0, 1, 2].map(i => <CardSkeleton key={i} rows={4} />)}
+          {!cargando && inmuebles.length === 0 && (
             <div className="sm:col-span-3 rounded-card border border-line bg-white">
               <EmptyState image="/images/estado-vacio.webp" title="Sin ofertas publicadas" description="Las propiedades disponibles se mostrarán aquí." />
             </div>
           )}
-          {inmuebles.map((inm, i) => (
+          {!cargando && inmuebles.map((inm, i) => (
             <Card key={i}>
               <img
                 src={IMG_INMUEBLE[inm.tipo] || '/images/inmueble-1.webp'}
@@ -154,22 +165,26 @@ export default function PublicHome({ navigate }) {
       <section id="mercado">
         <h2 className="mb-3 text-xl font-bold">Información de mercado</h2>
         <Card title="Cotizaciones de referencia" subtitle="Actualización diaria" icon={LineChart}>
-          <ResponsiveTable labels={['Instrumento', 'Valor', 'Variación', 'Fecha']} className="w-full">
-            <thead><tr><th>Instrumento</th><th>Valor</th><th>Variación</th><th>Fecha</th></tr></thead>
-            <tbody>
-              {cotizaciones.length === 0 && <TableEmpty colSpan={4} title="Sin cotizaciones" description="No hay datos publicados para hoy." />}
-              {cotizaciones.map((c, i) => (
-                <tr key={i}>
-                  <td>{c.instrumento}</td><td>{Number(c.valor).toFixed(2)}</td>
-                  <td className={Number(c.variacion) >= 0 ? 'text-success' : 'text-danger'}>
-                    {Number(c.variacion) >= 0 ? <TrendingUp aria-hidden="true" className="mr-1 inline h-3.5 w-3.5" /> : <TrendingDown aria-hidden="true" className="mr-1 inline h-3.5 w-3.5" />}
-                    {Number(c.variacion).toFixed(2)} %
-                  </td>
-                  <td>{c.fecha}</td>
-                </tr>
-              ))}
-            </tbody>
-          </ResponsiveTable>
+          {cargando ? <TableSkeleton rows={4} /> : (
+            <ResponsiveTable labels={['Instrumento', 'Valor', 'Variación', 'Fecha']} className="w-full">
+              <thead><tr><th>Instrumento</th><th>Valor</th><th>Variación</th><th>Fecha</th></tr></thead>
+              <tbody>
+                {cotizaciones.length === 0 && (
+                  <TableEmpty colSpan={4} title="Sin cotizaciones" description="No hay datos publicados para hoy." image="/images/estado-vacio.webp" />
+                )}
+                {cotizaciones.map((c, i) => (
+                  <tr key={i}>
+                    <td>{c.instrumento}</td><td>{Number(c.valor).toFixed(2)}</td>
+                    <td className={Number(c.variacion) >= 0 ? 'text-success' : 'text-danger'}>
+                      {Number(c.variacion) >= 0 ? <TrendingUp aria-hidden="true" className="mr-1 inline h-3.5 w-3.5" /> : <TrendingDown aria-hidden="true" className="mr-1 inline h-3.5 w-3.5" />}
+                      {Number(c.variacion).toFixed(2)} %
+                    </td>
+                    <td>{c.fecha}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </ResponsiveTable>
+          )}
         </Card>
       </section>
 

@@ -17,7 +17,7 @@ function FieldMessage({ id, help, error }) {
   return null
 }
 
-export function Input({ label, hideLabel = false, help, error, id, icon: Icon, className = '', ...props }) {
+export function Input({ label, hideLabel = false, help, error, id, icon: Icon, trailing, className = '', ...props }) {
   const auto = useId()
   const inputId = id || auto
   return (
@@ -29,9 +29,10 @@ export function Input({ label, hideLabel = false, help, error, id, icon: Icon, c
           id={inputId}
           aria-label={props['aria-label'] || (!hideLabel ? undefined : label)}
           aria-describedby={help || error ? `${inputId}-msg` : undefined}
-          className={`${control} ${Icon ? 'pl-10' : ''} ${error ? 'border-danger' : ''}`}
+          className={`${control} ${Icon ? 'pl-10' : ''} ${trailing ? 'pr-12' : ''} ${error ? 'border-danger' : ''}`}
           {...props}
         />
+        {trailing && <span className="absolute right-2 top-1/2 -translate-y-1/2">{trailing}</span>}
       </div>
       <FieldMessage id={`${inputId}-msg`} help={help} error={error} />
     </div>

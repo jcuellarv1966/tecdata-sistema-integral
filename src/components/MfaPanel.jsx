@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CircleAlert, ShieldCheck } from 'lucide-react'
+import { Check, CircleAlert, Copy, ShieldCheck } from 'lucide-react'
 import Button from './Button.jsx'
 import Card from './Card.jsx'
 import { Input } from './Field.jsx'
@@ -12,6 +12,7 @@ export default function MfaPanel({ onSuccess }) {
   const [secret, setSecret] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [copiado, setCopiado] = useState(false)
 
   useEffect(() => {
     ;(async () => {
@@ -38,10 +39,24 @@ export default function MfaPanel({ onSuccess }) {
   return (
     <Card title="Verificación en dos pasos" subtitle="Proteja su cuenta con un código temporal." icon={ShieldCheck} className="mt-4">
       {qr && (
-        <div className="mb-3">
-          <img src={qr} alt="Código QR de autenticación" className="h-40 w-40 rounded-control border border-line" />
-          <p className="mt-1 text-xs text-muted">Escanee con su app de autenticación o use el secreto:</p>
-          <code className="break-all text-xs">{secret}</code>
+        <div className="mb-4 flex flex-col items-center gap-3 rounded-control bg-surface p-4">
+          <img src={qr} alt="Código QR de autenticación" width="160" height="160"
+            className="h-40 w-40 max-w-full rounded-control border border-line bg-white object-contain" />
+          <div className="w-full text-center">
+            <p className="text-xs text-muted">Escanee el código con su app de autenticación. Si no puede hacerlo, copie el secreto:</p>
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+              <code className="break-all rounded bg-white px-2 py-1 text-xs">{secret}</code>
+              <Button
+                variant="secondary"
+                icon={copiado ? Check : Copy}
+                onClick={() => {
+                  navigator.clipboard?.writeText(secret).then(() => setCopiado(true)).catch(() => setCopiado(false))
+                }}
+              >
+                {copiado ? 'Copiado' : 'Copiar secreto'}
+              </Button>
+            </div>
+          </div>
         </div>
       )}
       <form onSubmit={submit} className="space-y-3">

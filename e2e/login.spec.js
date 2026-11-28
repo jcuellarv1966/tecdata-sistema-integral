@@ -9,7 +9,7 @@ test('la página pública muestra el botón de acceso', async ({ page }) => {
 test('la pantalla de login solicita correo y contraseña', async ({ page }) => {
   await page.goto('/login')
   await expect(page.getByRole('textbox', { name: 'Correo electrónico' })).toBeVisible()
-  await expect(page.getByLabel('Contraseña')).toBeVisible()
+  await expect(page.getByLabel('Contraseña', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Continuar con Google Workspace' })).toBeVisible()
 })
 
@@ -29,4 +29,22 @@ test('formulario de recuperación de contraseña', async ({ page }) => {
   await page.getByRole('button', { name: '¿Olvidó su contraseña?' }).click()
   await expect(page.getByRole('textbox', { name: 'Correo para recuperación' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Enviar' })).toBeVisible()
+})
+
+test('la contraseña puede mostrarse y ocultarse', async ({ page }) => {
+  await page.goto('/login')
+  const campo = page.locator('input[type="password"]')
+  await expect(campo).toBeVisible()
+  await page.getByRole('button', { name: 'Mostrar contraseña' }).click()
+  await expect(page.locator('input[type="text"]')).toBeVisible()
+  await page.getByRole('button', { name: 'Ocultar contraseña' }).click()
+  await expect(campo).toBeVisible()
+})
+
+test('el orden de tabulación entre correo y contraseña es correcto', async ({ page }) => {
+  await page.goto('/login')
+  await page.getByRole('textbox', { name: 'Correo electrónico' }).focus()
+  await page.keyboard.press('Tab')
+  const activo = await page.evaluate(() => document.activeElement?.labels?.[0]?.textContent)
+  expect(activo).toBe('Contraseña')
 })

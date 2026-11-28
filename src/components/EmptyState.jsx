@@ -18,11 +18,11 @@ export default function EmptyState({ icon: Icon = Inbox, image, title, descripti
   )
 }
 
-export function TableEmpty({ colSpan = 1, title = 'Sin registros', description }) {
+export function TableEmpty({ colSpan = 1, title = 'Sin registros', description, image }) {
   return (
     <tr>
-      <td colSpan={colSpan}>
-        <EmptyState title={title} description={description} compact />
+      <td colSpan={colSpan} className="empty-row">
+        <EmptyState title={title} description={description} image={image} compact />
       </td>
     </tr>
   )

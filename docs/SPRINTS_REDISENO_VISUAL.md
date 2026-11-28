@@ -10,7 +10,7 @@ La secuencia continúa el ciclo funcional S0–S9. Cada sprint dura una semana y
 | S10 | F0 Correcciones críticas | 1 | Ejecutado | `05184ac` |
 | S11 | F1 Sistema de diseño | 2 | Ejecutado | `821aa4a` |
 | S12 | F2 Recursos gráficos | 3 | Ejecutado | `399a093`, `c35bdbe` |
-| S13 | F3.1 Superficies públicas y acceso | 4 | Planificado | Iniciar tras aprobación |
+| S13 | F3.1 Superficies públicas y acceso | 4 | Ejecutado | `S13_CIERRE_UI.md` |
 | S14 | F3.2 Superficies internas | 5 | Planificado | Depende de S13 |
 | S15 | F4 Accesibilidad y pruebas | 6 | Planificado | Depende de S14 |
 | S16 | F5 Release y cierre | 7 | Planificado | Depende de S15 |
@@ -27,7 +27,9 @@ UI-05 tokens, UI-06 componentes base, UI-07 iconos Lucide, UI-08 estados vacíos
 
 UI-09 a UI-12: 7 WebP de Unsplash autocustodiadas, licencias registradas, carga diferida y verificación en CI. Aceptación: 7 imágenes <150 KB y `/images/hero-oficina.webp` sirviendo `image/webp`.
 
-## S13 — Superficies públicas y de acceso (pendiente)
+## S13 — Superficies públicas y de acceso (ejecutado)
+
+11 tareas cerradas; ver `S13_CIERRE_UI.md`. Se corrigió además una consulta inválida que mostraba un error permanente en Extranet.
 
 UI-13 portada, UI-14 acceso/MFA, UI-18a skeletons en extranet, UI-18b microinteracciones en pagos. Aceptación: revisión visual en tres formatos y sin regresiones funcionales.
 
