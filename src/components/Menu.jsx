@@ -18,6 +18,10 @@ const ITEMS = {
   extranet: [
     { label: 'Panel', to: '/extranet' },
     { label: 'Documentos', to: '/extranet#documentos' },
+    { label: 'Cuentas', to: '/extranet#cuentas' },
+    { label: 'Portafolio', to: '/extranet#portafolio' },
+    { label: 'Juntas', to: '/extranet#juntas' },
+    { label: 'Suscripciones', to: '/extranet#suscripciones' },
   ],
 }
 

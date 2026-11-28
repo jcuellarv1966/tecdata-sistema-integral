@@ -12,15 +12,15 @@ const secret = envValue('JWT_SECRET')
 const supabaseUrl = envValue('VITE_SUPABASE_URL')
 const uid = 'f4a8b7b0-33b3-4306-9ed4-e6420fdc05fd'
 
-function makeSession() {
+function makeSession(userId = uid, rol = 'admin') {
   const now = Math.floor(Date.now() / 1000)
   const b64 = (obj) => Buffer.from(JSON.stringify(obj)).toString('base64url')
   const header = { alg: 'HS256', typ: 'JWT' }
   const payload = {
-    sub: uid, role: 'authenticated', aud: 'authenticated',
+    sub: userId, role: 'authenticated', aud: 'authenticated',
     iss: `${supabaseUrl}/auth/v1`, iat: now, exp: now + 3600,
-    aal: 'aal2', email: 'jcuellarv1966@gmail.com',
-    app_metadata: { rol: 'admin', provider: 'google', providers: ['google'] },
+    aal: 'aal2', email: `${rol}@demo.local`,
+    app_metadata: { rol, provider: 'google', providers: ['google'] },
     user_metadata: {},
   }
   const unsigned = `${b64(header)}.${b64(payload)}`
@@ -33,8 +33,8 @@ function makeSession() {
     expires_at: now + 3600,
     refresh_token: 'test-refresh-token',
     user: {
-      id: uid, aud: 'authenticated', role: 'authenticated',
-      email: 'jcuellarv1966@gmail.com',
+      id: userId, aud: 'authenticated', role: 'authenticated',
+      email: `${rol}@demo.local`,
       app_metadata: payload.app_metadata, user_metadata: {},
     },
   }
@@ -43,11 +43,13 @@ function makeSession() {
 const host = new URL(supabaseUrl).hostname
 const storageKey = `sb-${host.split('.')[0]}-auth-token`
 
-async function loginAsAdmin(page) {
+async function loginAs(page, userId = uid, rol = 'admin') {
   await page.addInitScript(({ key, session }) => {
     localStorage.setItem(key, JSON.stringify(session))
-  }, { key: storageKey, session: makeSession() })
+  }, { key: storageKey, session: makeSession(userId, rol) })
 }
+
+async function loginAsAdmin(page) { await loginAs(page) }
 
 for (const path of ['/intranet', '/intranet/usuarios']) {
   test(`axe WCAG AA en ${path}`, async ({ page }) => {
@@ -79,4 +81,24 @@ test('generación de boleta PDF con sesión admin', async ({ page }) => {
   await page.getByRole('button', { name: 'Generar PDF' }).first().click()
   const download = await downloadPromise
   expect(download.suggestedFilename()).toMatch(/^boleta-.*\.pdf$/)
+})
+
+test('aislamiento de facturas entre dos titulares', async ({ request }) => {
+  const clientes = [
+    { id: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', esperado: 450 },
+    { id: 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', esperado: 275 },
+  ]
+  for (const c of clientes) {
+    const session = makeSession(c.id, 'cliente')
+    const res = await request.get(`${supabaseUrl}/rest/v1/facturas?select=id,monto`, {
+      headers: {
+        apikey: envValue('VITE_SUPABASE_ANON_KEY'),
+        Authorization: `Bearer ${session.access_token}`,
+      },
+    })
+    expect(res.status()).toBe(200)
+    const data = await res.json()
+    expect(data.length).toBe(1)
+    expect(Number(data[0].monto)).toBe(c.esperado)
+  }
 })
