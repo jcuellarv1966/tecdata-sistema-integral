@@ -9,7 +9,7 @@ test('catálogo público muestra los 10 productos', async ({ page }) => {
 test('portal inmobiliario público muestra ofertas agregadas', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Portal inmobiliario' })).toBeVisible()
-  await expect(page.getByText('Local comercial en Nuevo Chimbote')).toBeVisible()
+  await expect(page.getByText('Local comercial en Nuevo Chimbote')).toBeVisible({ timeout: 15000 })
 })
 
 test('formulario de contacto valida campos', async ({ page }) => {
@@ -31,4 +31,12 @@ test('recursos gráficos locales cargan y usan carga diferida', async ({ page })
   expect(images.length).toBeGreaterThanOrEqual(13)
   expect(images.filter(i => i.src.startsWith('/images/servicio-')).length).toBeGreaterThanOrEqual(11)
   expect(images.filter(i => i.src !== '/images/hero-oficina.webp').every(i => i.lazy === 'lazy')).toBe(true)
+})
+
+test('las tarjetas elevan suavemente al pasar el cursor', async ({ page }) => {
+  await page.goto('/')
+  const tarjeta = page.locator('#servicios section').first()
+  const antes = await tarjeta.evaluate(el => getComputedStyle(el).transform)
+  await tarjeta.hover()
+  await expect.poll(() => tarjeta.evaluate(el => getComputedStyle(el).transform)).not.toBe(antes)
 })

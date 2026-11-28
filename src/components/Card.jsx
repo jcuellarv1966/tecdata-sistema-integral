@@ -1,6 +1,6 @@
 export default function Card({ title, subtitle, actions, icon: Icon, thumbnail, className = '', children, ...props }) {
   return (
-    <section className={`rounded-card border border-line bg-white p-4 shadow-sm ${className}`} {...props}>
+    <section className={`card-hover rounded-card border border-line bg-white p-4 shadow-sm ${className}`} {...props}>
       {(title || subtitle || actions || Icon) && (
         <div className="mb-3 flex items-start justify-between gap-3">
           <div className="flex items-start gap-2">

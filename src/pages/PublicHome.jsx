@@ -91,7 +91,7 @@ export default function PublicHome({ navigate }) {
 
   return (
     <main className="max-w-5xl mx-auto px-5 py-10 space-y-8">
-      <section id="inicio" className="grid gap-6 rounded-card border border-line bg-white p-6 shadow-sm md:grid-cols-[1.35fr_1fr] md:items-center">
+      <section id="inicio" className="card-hover grid gap-6 rounded-card border border-line bg-white p-6 shadow-sm md:grid-cols-[1.35fr_1fr] md:items-center">
         <div>
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-text">
             <Sparkles aria-hidden="true" className="h-4 w-4" />Alta tecnología en inversiones rentables
@@ -116,7 +116,7 @@ export default function PublicHome({ navigate }) {
 
       <section aria-label="Áreas de atención" className="grid gap-4 sm:grid-cols-2">
         {DESTACADOS.map((item) => (
-          <article key={item.title} className="overflow-hidden rounded-card border border-line bg-white shadow-sm">
+          <article key={item.title} className="card-hover overflow-hidden rounded-card border border-line bg-white shadow-sm">
             <img src={item.image} alt={item.alt} width="800" height="500" loading="lazy"
               className="h-40 w-full object-cover" />
             <div className="p-4">
@@ -141,7 +141,7 @@ export default function PublicHome({ navigate }) {
         <div className="grid gap-3 sm:grid-cols-3">
           {cargando && [0, 1, 2].map(i => <CardSkeleton key={i} rows={4} />)}
           {!cargando && inmuebles.length === 0 && (
-            <div className="sm:col-span-3 rounded-card border border-line bg-white">
+            <div className="card-hover sm:col-span-3 rounded-card border border-line bg-white">
               <EmptyState image="/images/estado-vacio.webp" title="Sin ofertas publicadas" description="Las propiedades disponibles se mostrarán aquí." />
             </div>
           )}

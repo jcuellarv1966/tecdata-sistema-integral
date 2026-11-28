@@ -33,6 +33,27 @@ body { margin: 0; min-width: 320px; }
   outline-offset: 2px;
 }
 
+/* Elevación suave al pasar el cursor o al enfocar controles dentro de una tarjeta. */
+.card-hover {
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.card-hover:hover,
+.card-hover:focus-within {
+  transform: translateY(-2px);
+  border-color: rgb(47 107 104 / 0.35);
+  box-shadow: var(--shadow-raised);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-hover,
+  .card-hover:hover,
+  .card-hover:focus-within {
+    transition: none;
+    transform: none;
+  }
+}
+
 .table th, .table td {
   border-bottom: 1px solid #e3e8e6;
   padding: 0.55rem 0.6rem;
