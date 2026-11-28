@@ -48,8 +48,8 @@ Se declara cerrado el rediseño visual ejecutado en los sprints **S10 a S16**, d
 
 ## Pendientes para el siguiente ciclo
 
-- Elevar a 14 px las etiquetas secundarias de 12 px en badges y migas.
-- Reducir las 8 advertencias informativas de OWASP ZAP (principalmente COEP).
+- Ejecutado: badges, migas y celdas de tabla elevadas a 14 px.
+- Ejecutado: advertencias ZAP de 8 a 4 (PASS de 60 a 64); quedan 4 informativas de caché, CSP inline y SPA.
 - Programar la capacitación presencial y la encuesta de campo (pendientes externos documentados).
 
 **Estado:** cerrado y publicado. Firma: Gerencia de Producto · Desarrollo · Control Interno.

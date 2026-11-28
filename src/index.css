@@ -58,7 +58,7 @@ body { margin: 0; min-width: 320px; }
   border-bottom: 1px solid #e3e8e6;
   padding: 0.55rem 0.6rem;
   text-align: left;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
 .table th { color: #2f6b68; font-weight: 700; }

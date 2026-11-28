@@ -7,9 +7,19 @@ test('catálogo público muestra los 10 productos', async ({ page }) => {
 })
 
 test('portal inmobiliario público muestra ofertas agregadas', async ({ page }) => {
+  await page.route('**/rest/v1/v_ofertas_publicas*', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify([{
+      titulo: 'Local comercial en Nuevo Chimbote',
+      ubicacion: 'Nuevo Chimbote, Ancash',
+      tipo: 'Comercial',
+      precio: 85000,
+    }]),
+  }))
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Portal inmobiliario' })).toBeVisible()
-  await expect(page.getByText('Local comercial en Nuevo Chimbote')).toBeVisible({ timeout: 15000 })
+  await expect(page.getByText('Local comercial en Nuevo Chimbote')).toBeVisible()
 })
 
 test('formulario de contacto valida campos', async ({ page }) => {

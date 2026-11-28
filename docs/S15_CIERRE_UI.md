@@ -25,7 +25,7 @@
 
 ## Residuo menor
 
-La fuente mínima detectada es 12 px en etiquetas secundarias (badges y migas). No afecta la lectura de contenidos ni genera violaciones axe, pero queda registrado como mejora opcional para S16.
+La fuente mínima detectada era 12 px en etiquetas secundarias (badges y migas). Se corrigió posteriormente a 14 px en badges, migas y celdas de tabla.
 
 ## Siguiente sprint
 

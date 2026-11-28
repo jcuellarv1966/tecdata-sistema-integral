@@ -14,7 +14,7 @@ export default function Breadcrumb({ path, navigate }) {
   })
 
   return (
-    <nav aria-label="Ruta de navegación" className="text-xs text-muted mb-2">
+    <nav aria-label="Ruta de navegación" className="text-sm text-muted mb-2">
       <ol className="flex flex-wrap items-center gap-1">
         {items.map((item, i) => (
           <li key={item.to} className="flex items-center gap-1">
