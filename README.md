@@ -29,12 +29,13 @@ La aplicación queda en `http://localhost:5173`.
 
 ## Base de datos
 
-El archivo `supabase/migrations/0001_core.sql` contiene:
+Las migraciones `supabase/migrations/0001_core.sql` y `0002_modulos.sql` contienen:
 
-- 8 tablas centrales con claves foráneas.
-- Políticas RLS por titular del dato y por rol interno.
-- Vistas `v_facturas_cliente`, `v_documentos_vigentes` y `v_kpis_operativos`.
-- Índices para las columnas usadas por RLS.
+- 19 tablas en `public` (18 del diccionario más `productos`).
+- 21 políticas RLS por titular del dato y por rol interno.
+- 7 vistas con `security_invoker`, incluidas `v_cierre_contable`, `v_cartera_cliente` y `v_saldo_aportante`.
+- Funciones de rentabilidad, generación de asientos y bitácora.
+- 37 índices para columnas usadas por RLS y consultas frecuentes.
 - Datos públicos iniciales de institución y catálogo.
 
 Aplicación sugerida (usando la clave de servicio solo en el servidor):
@@ -45,6 +46,14 @@ psql "$DATABASE_URL" -f supabase/migrations/0001_core.sql
 ```
 
 También puede ejecutarse desde el SQL Editor del proyecto Supabase en Dokploy.
+
+Para validar las políticas RLS:
+
+```bash
+psql -U postgres -d postgres -f supabase/tests/0002_rls_test.sql
+```
+
+En el VPS, copie el archivo al contenedor y ejecútelo con `docker exec -i <contenedor-db> psql ...`; el resultado esperado es `ok 1` a `ok 11` sin fallos.
 
 ## Perfiles de acceso
 
