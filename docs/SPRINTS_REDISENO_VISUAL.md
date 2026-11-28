@@ -1,0 +1,50 @@
+# Secuencia de Sprints · Rediseño visual de SysTecData
+
+Documento ejecutivo: `_Documentos_Ciclo_Software/Sprints_Rediseno_Visual_TECDATA.pdf`  
+Origen: `Auditoria_Plan_Estilo_Interfaz_TECDATA.pdf` (plan aprobado el 28/11/2026).
+
+La secuencia continúa el ciclo funcional S0–S9. Cada sprint dura una semana y termina con build, pruebas y demostración en PC (1440 px), tablet (768 px) y móvil (390 px).
+
+| Sprint | Fase | Semana | Estado | Commit / siguiente acción |
+|---|---|---:|---|---|
+| S10 | F0 Correcciones críticas | 1 | Ejecutado | `05184ac` |
+| S11 | F1 Sistema de diseño | 2 | Ejecutado | `821aa4a` |
+| S12 | F2 Recursos gráficos | 3 | Ejecutado | `399a093`, `c35bdbe` |
+| S13 | F3.1 Superficies públicas y acceso | 4 | Planificado | Iniciar tras aprobación |
+| S14 | F3.2 Superficies internas | 5 | Planificado | Depende de S13 |
+| S15 | F4 Accesibilidad y pruebas | 6 | Planificado | Depende de S14 |
+| S16 | F5 Release y cierre | 7 | Planificado | Depende de S15 |
+
+## S10 — Correcciones críticas (ejecutado)
+
+UI-01 contacto, UI-02 tablas adaptativas, UI-03 cabecera, UI-04 etiquetas y touch targets, más ajustes de GoTrue y contraste. Aceptación: 0 px de desbordamiento, 0 elementos fuera de viewport, 0 botones <44 px en móvil.
+
+## S11 — Sistema de diseño (ejecutado)
+
+UI-05 tokens, UI-06 componentes base, UI-07 iconos Lucide, UI-08 estados vacíos/skeleton/toast. Aceptación: un componente por tipo y 0 botones <44 px en los tres formatos.
+
+## S12 — Recursos gráficos (ejecutado)
+
+UI-09 a UI-12: 7 WebP de Unsplash autocustodiadas, licencias registradas, carga diferida y verificación en CI. Aceptación: 7 imágenes <150 KB y `/images/hero-oficina.webp` sirviendo `image/webp`.
+
+## S13 — Superficies públicas y de acceso (pendiente)
+
+UI-13 portada, UI-14 acceso/MFA, UI-18a skeletons en extranet, UI-18b microinteracciones en pagos. Aceptación: revisión visual en tres formatos y sin regresiones funcionales.
+
+## S14 — Superficies internas (pendiente)
+
+UI-15 intranet, UI-16 usuarios, UI-17 finanzas, UI-18c KPIs. Aceptación: mismos criterios visuales y navegación por teclado sin saltos en tablas convertidas.
+
+## S15 — Accesibilidad y pruebas (pendiente)
+
+UI-19 axe en 7 rutas y estados vacíos, UI-20 teclado, UI-21 E2E responsive por ruta, UI-22 capturas de regresión. Aceptación: 0 violaciones y ≥35 E2E en verde.
+
+## S16 — Release y cierre (pendiente)
+
+UI-23 build y CSP, UI-24 despliegue Dokploy, UI-25 manual visual, UI-26 acta de cierre. Aceptación: HTTPS 200, TLS válido, caché en HIT y acta aprobada.
+
+## Reglas
+
+- Sin cambios funcionales durante el rediseño; solo presentación, estados y microinteracciones.
+- Push a `main` previa aprobación del Product Owner al cierre de cada sprint.
+- Cada sprint adjunta capturas en los tres formatos a su acta.
