@@ -51,11 +51,11 @@ async function loginAs(page, userId = uid, rol = 'admin') {
 
 async function loginAsAdmin(page) { await loginAs(page) }
 
-for (const path of ['/intranet', '/intranet/usuarios', '/intranet/finanzas']) {
+for (const path of ['/intranet', '/intranet/usuarios', '/intranet/finanzas', '/intranet/kpis', '/extranet/pagos']) {
   test(`axe WCAG AA en ${path}`, async ({ page }) => {
     await loginAsAdmin(page)
     await page.goto(path)
-    await expect(page.getByRole('heading', { name: /Panel de intranet|Usuarios y roles|Operaciones financieras/ })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Panel de intranet|Usuarios y roles|Operaciones financieras|Panel de KPIs operativos|Pagos y servicios/ })).toBeVisible()
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
     const graves = results.violations.filter(v => ['serious', 'critical'].includes(v.impact))
     expect(graves).toEqual([])
@@ -101,6 +101,39 @@ test('aprobación de compra genera asiento y egreso', async ({ page, request }) 
   await page.goto('/intranet/finanzas')
   await page.getByRole('button', { name: 'Aprobar' }).first().click()
   await expect(page.getByText(/Compra aprobada: egreso, asiento y movimiento generados/)).toBeVisible()
+})
+
+test('payment webhook es idempotente', async ({ request }) => {
+  const eventId = `evt_test_${Date.now()}`
+  const body = { event_id: eventId, pago_id: '00000000-0000-0000-0000-000000000000', estado: 'pagado' }
+  for (let i = 0; i < 2; i++) {
+    const res = await request.post(`${supabaseUrl}/functions/v1/payment-webhook`, {
+      headers: {
+        apikey: envValue('VITE_SUPABASE_ANON_KEY'),
+        'Content-Type': 'application/json',
+      },
+      data: body,
+    })
+    expect(res.status()).toBe(200)
+  }
+  const count = await request.get(`${supabaseUrl}/rest/v1/webhook_eventos?id=eq.${eventId}&select=id`, {
+    headers: {
+      apikey: envValue('SUPABASE_SERVICE_ROLE_KEY'),
+      Authorization: `Bearer ${envValue('SUPABASE_SERVICE_ROLE_KEY')}`,
+    },
+  })
+  expect((await count.json()).length).toBe(1)
+})
+
+test('pago desde extranet confirma factura', async ({ page }) => {
+  await loginAs(page, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'cliente')
+  await page.goto('/extranet/pagos')
+  await expect(page.getByRole('heading', { name: 'Pagos y servicios' })).toBeVisible()
+  const botones = page.getByRole('button', { name: 'Pagar' })
+  if (await botones.count() > 0) {
+    await botones.first().click()
+    await expect(page.getByText(/Pago confirmado/)).toBeVisible()
+  }
 })
 
 test('aislamiento de facturas entre dos titulares', async ({ request }) => {

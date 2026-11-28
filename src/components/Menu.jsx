@@ -12,6 +12,7 @@ const ITEMS = {
     { label: 'Panel', to: '/intranet' },
     { label: 'Usuarios', to: '/intranet/usuarios' },
     { label: 'Finanzas', to: '/intranet/finanzas' },
+    { label: 'KPIs', to: '/intranet/kpis' },
     { label: 'Documentos', to: '/intranet#documentos' },
     { label: 'Personal', to: '/intranet#personal' },
     { label: 'Bitácora', to: '/intranet#bitacora' },
@@ -23,6 +24,7 @@ const ITEMS = {
     { label: 'Portafolio', to: '/extranet#portafolio' },
     { label: 'Juntas', to: '/extranet#juntas' },
     { label: 'Suscripciones', to: '/extranet#suscripciones' },
+    { label: 'Pagos', to: '/extranet/pagos' },
   ],
 }
 

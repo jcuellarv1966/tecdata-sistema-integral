@@ -1,4 +1,4 @@
-const LABELS = { '/': 'Inicio', '/intranet': 'Intranet', '/intranet/usuarios': 'Usuarios y roles', '/intranet/finanzas': 'Operaciones financieras', '/extranet': 'Extranet', '/login': 'Acceso', '/auth/callback': 'Acceso' }
+const LABELS = { '/': 'Inicio', '/intranet': 'Intranet', '/intranet/usuarios': 'Usuarios y roles', '/intranet/finanzas': 'Operaciones financieras', '/intranet/kpis': 'Indicadores', '/extranet': 'Extranet', '/extranet/pagos': 'Pagos y servicios', '/login': 'Acceso', '/auth/callback': 'Acceso' }
 
 export default function Breadcrumb({ path, navigate }) {
   const segments = path.split('/').filter(Boolean)

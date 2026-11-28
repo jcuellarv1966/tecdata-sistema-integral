@@ -11,6 +11,8 @@ import ExtranetDashboard from './pages/ExtranetDashboard.jsx'
 import IntranetDashboard from './pages/IntranetDashboard.jsx'
 import Usuarios from './pages/Usuarios.jsx'
 import Finanzas from './pages/Finanzas.jsx'
+import Pagos from './pages/Pagos.jsx'
+import Kpis from './pages/Kpis.jsx'
 
 export default function App() {
   const [path, setPath] = useState(window.location.pathname)
@@ -56,6 +58,16 @@ export default function App() {
   else if (path === '/intranet/finanzas') page = (
     <RequireAuth session={session} allow={['admin', 'empleado']} navigate={navigate}>
       <Finanzas />
+    </RequireAuth>
+  )
+  else if (path === '/intranet/kpis') page = (
+    <RequireAuth session={session} allow={['admin', 'empleado']} navigate={navigate}>
+      <Kpis />
+    </RequireAuth>
+  )
+  else if (path === '/extranet/pagos') page = (
+    <RequireAuth session={session} navigate={navigate}>
+      <Pagos session={session} />
     </RequireAuth>
   )
   else if (path === '/extranet') page = (
