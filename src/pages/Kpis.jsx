@@ -2,15 +2,16 @@ import { useEffect, useState } from 'react'
 import { ArrowLeftRight, CheckCircle2, CreditCard, FileText, FolderOpen, Info, Store } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient.js'
 import Card from '../components/Card.jsx'
+import Badge from '../components/Badge.jsx'
 import { CardSkeleton } from '../components/Skeleton.jsx'
 
 const TARGETS = {
-  total_facturas: { meta: 100, icon: FileText },
-  facturas_pagadas: { meta: 90, icon: CheckCircle2 },
-  total_pagos: { meta: 90, icon: CreditCard },
-  total_transferencias: { meta: 30, icon: ArrowLeftRight },
-  total_transacciones: { meta: 30, icon: Store },
-  total_documentos: { meta: 50, icon: FolderOpen },
+  total_facturas: { meta: 100, icon: FileText, desc: 'Facturas emitidas en el periodo' },
+  facturas_pagadas: { meta: 90, icon: CheckCircle2, desc: 'Facturas canceladas por los titulares' },
+  total_pagos: { meta: 90, icon: CreditCard, desc: 'Pagos confirmados por webhook' },
+  total_transferencias: { meta: 30, icon: ArrowLeftRight, desc: 'Remesas solicitadas en extranet' },
+  total_transacciones: { meta: 30, icon: Store, desc: 'Operaciones registradas en marketplaces' },
+  total_documentos: { meta: 50, icon: FolderOpen, desc: 'Documentos vigentes en el gestor' },
 }
 
 export default function Kpis() {
@@ -37,16 +38,22 @@ export default function Kpis() {
       <p className="text-sm text-muted">Valores consolidados desde la base de datos del sistema. Actualización automática al cargar la pantalla.</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {Object.entries(kpis).filter(([key]) => key in TARGETS).map(([key, value]) => {
-          const { meta, icon } = TARGETS[key]
+          const { meta, icon, desc } = TARGETS[key]
           const pct = Math.min(Number(value) / meta * 100, 100)
           return (
             <Card key={key} icon={icon}>
               <p className="text-xs text-muted capitalize">{key.replaceAll('_', ' ')}</p>
-              <p className="text-3xl font-bold">{value}</p>
+              <p className="mt-0.5 text-xs text-muted">{desc}</p>
+              <p className="mt-2 text-3xl font-bold">{value}</p>
               <div className="mt-2 h-2 overflow-hidden rounded bg-surface">
                 <div className="h-full rounded bg-brand transition-all" style={{ width: `${pct}%` }} />
               </div>
-              <p className="mt-1 text-xs text-muted">Meta referencial: {meta}</p>
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs text-muted">Meta referencial: {meta} · {Math.round(pct)} % alcanzado</p>
+                <Badge tone={Number(value) >= meta ? 'success' : Number(value) === 0 ? 'neutral' : 'accent'}>
+                  {Number(value) >= meta ? 'Meta alcanzada' : Number(value) === 0 ? 'Sin datos' : 'En seguimiento'}
+                </Badge>
+              </div>
             </Card>
           )
         })}

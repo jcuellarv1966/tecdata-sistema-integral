@@ -19,6 +19,8 @@ export default function Finanzas() {
   const [centros, setCentros] = useState([])
   const [mov, setMov] = useState({ tipo: 'ingreso', monto: '', concepto: '', centro_costo_id: '' })
   const [error, setError] = useState('')
+  const [confirmar, setConfirmar] = useState(null)
+  const [procesando, setProcesando] = useState(false)
 
   const load = () => {
     supabase.from('v_aprobaciones_pendientes').select('id, centro_costo, monto, estado, registrado_por').then(({ data }) => setAprobaciones(data || []))
@@ -29,11 +31,12 @@ export default function Finanzas() {
   }
   useEffect(() => { load() }, [])
 
-  const decidir = async (row, estado) => {
-    setError('')
+  const ejecutarDecision = async (row, estado) => {
+    setProcesando(true)
     const { error: updateError } = await supabase.from('compras').update({
       estado, motivo_rechazo: estado === 'rechazada' ? 'Rechazado por auditoría' : null,
     }).eq('id', row.id)
+    setProcesando(false)
     if (updateError) setError('No se pudo actualizar. Verifique la segregación de funciones.')
     else {
       toast(estado === 'aprobada' ? 'Compra aprobada: egreso, asiento y movimiento generados.' : 'Compra rechazada correctamente.')
@@ -41,13 +44,22 @@ export default function Finanzas() {
     }
   }
 
+  const confirmarDecision = async () => {
+    if (!confirmar) return
+    const decision = confirmar
+    setConfirmar(null); setError('')
+    await ejecutarDecision(decision.row, decision.estado)
+  }
+
   const registrar = async (e) => {
     e.preventDefault(); setError('')
     if (!mov.concepto || Number(mov.monto) <= 0) { setError('Concepto y monto son obligatorios.'); return }
+    setProcesando(true)
     const { error: insertError } = await supabase.from('caja_movimientos').insert({
       tipo: mov.tipo, monto: Number(mov.monto), concepto: mov.concepto,
       centro_costo_id: mov.centro_costo_id || null,
     })
+    setProcesando(false)
     if (insertError) setError('No se pudo registrar el movimiento.')
     else {
       setMov({ tipo: 'ingreso', monto: '', concepto: '', centro_costo_id: '' })
@@ -63,6 +75,22 @@ export default function Finanzas() {
       <h1 className="text-2xl font-bold text-ink">Operaciones financieras</h1>
       {error && <p className="flex items-center gap-2 rounded-card border border-danger/30 bg-danger/5 p-3 text-sm text-danger" role="alert"><CircleAlert aria-hidden="true" className="h-4 w-4" />{error}</p>}
 
+      {confirmar && (
+        <div className="rounded-card border border-accent bg-[#FDF8F1] p-4" role="status">
+          <p className="text-sm font-semibold text-accent-text">
+            {confirmar.estado === 'aprobada'
+              ? `Va a aprobar la compra por ${formatMoney(confirmar.row.monto)}. Se generarán egreso, asiento y movimiento.`
+              : `Va a rechazar la compra por ${formatMoney(confirmar.row.monto)}.`}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button icon={confirmar.estado === 'aprobada' ? Check : X} loading={procesando} onClick={confirmarDecision}>
+              {confirmar.estado === 'aprobada' ? 'Confirmar aprobación' : 'Confirmar rechazo'}
+            </Button>
+            <Button variant="secondary" disabled={procesando} onClick={() => setConfirmar(null)}>Cancelar</Button>
+          </div>
+        </div>
+      )}
+
       <Card id="aprobaciones" title="Aprobaciones pendientes" subtitle="Revise y apruebe las compras registradas." icon={ClipboardCheck}>
         <div className="overflow-x-auto">
           <ResponsiveTable labels={['Concepto', 'Centro', 'Monto', 'Acciones']} className="w-full min-w-[640px]">
@@ -71,12 +99,13 @@ export default function Finanzas() {
               {aprobaciones.length === 0 && <TableEmpty colSpan={4} title="Todo al día" description="No hay aprobaciones pendientes." />}
               {aprobaciones.map(a => (
                 <tr key={a.id}>
-                  <td><div><span className="font-medium">Compra registrada</span><span className="block text-xs text-muted">Ref. {a.id.slice(0, 8)}</span></div></td>
-                  <td>{a.centro_costo}</td><td>{formatMoney(a.monto)}</td>
+                  <td><div><span className="font-semibold">Compra registrada</span><span className="block text-xs text-muted">Ref. {a.id.slice(0, 8)}</span></div></td>
+                  <td><Badge tone="brand">{a.centro_costo}</Badge></td>
+                  <td className="font-bold text-brand">{formatMoney(a.monto)}</td>
                   <td>
                     <div className="flex flex-wrap gap-2">
-                      <Button icon={Check} onClick={() => decidir(a, 'aprobada')}>Aprobar</Button>
-                      <Button variant="secondary" icon={X} onClick={() => decidir(a, 'rechazada')}>Rechazar</Button>
+                      <Button icon={Check} onClick={() => { setError(''); setConfirmar({ row: a, estado: 'aprobada' }) }}>Aprobar</Button>
+                      <Button variant="secondary" icon={X} onClick={() => { setError(''); setConfirmar({ row: a, estado: 'rechazada' }) }}>Rechazar</Button>
                     </div>
                   </td>
                 </tr>
@@ -93,7 +122,7 @@ export default function Finanzas() {
           </Select>
           <Input label="Monto del movimiento" hideLabel type="number" placeholder="Monto" value={mov.monto} onChange={e => setMov({ ...mov, monto: e.target.value })} />
           <Input label="Concepto del movimiento" hideLabel placeholder="Concepto" value={mov.concepto} onChange={e => setMov({ ...mov, concepto: e.target.value })} />
-          <Button type="submit" icon={Plus}>Registrar</Button>
+          <Button type="submit" icon={Plus} loading={procesando}>Registrar</Button>
         </form>
         <div className="mb-4 grid gap-3 sm:grid-cols-3">
           {resumen.map(r => <Card key={r.tipo}><p className="text-xs text-muted">{r.tipo}</p><p className="font-bold">{formatMoney(r.total)}</p><p className="text-xs text-muted">{r.operaciones} operaciones</p></Card>)}

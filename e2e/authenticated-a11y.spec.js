@@ -100,6 +100,8 @@ test('aprobación de compra genera asiento y egreso', async ({ page, request }) 
   await loginAsAdmin(page)
   await page.goto('/intranet/finanzas')
   await page.getByRole('button', { name: 'Aprobar' }).first().click()
+  await expect(page.getByRole('button', { name: 'Confirmar aprobación' })).toBeVisible()
+  await page.getByRole('button', { name: 'Confirmar aprobación' }).click()
   await expect(page.getByText(/Compra aprobada: egreso, asiento y movimiento generados/)).toBeVisible()
 })
 
@@ -196,4 +198,27 @@ test('callback acepta sesión enviada en el hash', async ({ page }) => {
   const s = makeSession()
   await page.goto(`/auth/callback#access_token=${encodeURIComponent(s.access_token)}&refresh_token=${encodeURIComponent(s.refresh_token)}`)
   await expect(page).toHaveURL(/\/intranet/)
+})
+
+test('validación visible al guardar un usuario sin nombre', async ({ page }) => {
+  await loginAsAdmin(page)
+  await page.goto('/intranet/usuarios')
+  const nombre = page.locator('tbody input:not([type])').first()
+  if (await nombre.count()) {
+    await nombre.fill('')
+    await page.getByRole('button', { name: 'Guardar' }).first().click()
+    await expect(page.getByText('El nombre es obligatorio.')).toBeVisible()
+  }
+})
+
+test('la confirmación de aprobación puede cancelarse', async ({ page }) => {
+  await loginAsAdmin(page)
+  await page.goto('/intranet/finanzas')
+  const aprobar = page.getByRole('button', { name: 'Aprobar' }).first()
+  if (await aprobar.count()) {
+    await aprobar.click()
+    await expect(page.getByRole('button', { name: 'Confirmar aprobación' })).toBeVisible()
+    await page.getByRole('button', { name: 'Cancelar' }).click()
+    await expect(page.getByRole('button', { name: 'Confirmar aprobación' })).toHaveCount(0)
+  }
 })

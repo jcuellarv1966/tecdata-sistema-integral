@@ -20,15 +20,25 @@ export default function Usuarios() {
   const [form, setForm] = useState(empty)
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
+  const [erroresFila, setErroresFila] = useState({})
+  const [guardandoId, setGuardandoId] = useState('')
+  const [creando, setCreando] = useState(false)
 
   const load = () => supabase.from('usuarios').select('id, nombre, rol, activo, mfa').order('nombre').then(({ data }) => setRows(data || []))
   useEffect(() => { load() }, [])
 
   const save = async (row) => {
     setError(''); setNotice('')
+    if (!row.nombre.trim()) {
+      setErroresFila(prev => ({ ...prev, [row.id]: 'El nombre es obligatorio.' }))
+      return
+    }
+    setErroresFila(prev => ({ ...prev, [row.id]: '' }))
+    setGuardandoId(row.id)
     const { error: updateError } = await supabase.from('usuarios').update({
-      nombre: row.nombre, rol: row.rol, activo: row.activo, mfa: row.mfa,
+      nombre: row.nombre.trim(), rol: row.rol, activo: row.activo, mfa: row.mfa,
     }).eq('id', row.id)
+    setGuardandoId('')
     if (updateError) setError('No se pudo guardar el usuario.')
     else {
       setNotice('Usuario actualizado y registrado en bitácora.')
@@ -40,7 +50,9 @@ export default function Usuarios() {
   const create = async (e) => {
     e.preventDefault(); setError('')
     if (!/^[0-9a-f-]{36}$/i.test(form.id)) { setError('El ID debe ser un UUID de auth.users.'); return }
+    setCreando(true)
     const { error: insertError } = await supabase.from('usuarios').insert(form)
+    setCreando(false)
     if (insertError) setError('No se pudo crear. Verifique que el UUID exista en auth.users.')
     else {
       setForm(empty); setNotice('Usuario creado correctamente.')
@@ -69,7 +81,12 @@ export default function Usuarios() {
                 <tr key={row.id}>
                   <td>
                     <Input label={`Nombre de ${row.nombre}`} hideLabel value={row.nombre}
-                      onChange={e => setRows(rows.map(r => r.id === row.id ? { ...r, nombre: e.target.value } : r))} />
+                      error={erroresFila[row.id]}
+                      aria-invalid={Boolean(erroresFila[row.id])}
+                      onChange={e => {
+                        setErroresFila(prev => ({ ...prev, [row.id]: '' }))
+                        setRows(rows.map(r => r.id === row.id ? { ...r, nombre: e.target.value } : r))
+                      }} />
                   </td>
                   <td>
                     <Select label={`Rol de ${row.nombre}`} hideLabel value={row.rol}
@@ -85,7 +102,7 @@ export default function Usuarios() {
                     <input type="checkbox" aria-label={`MFA: ${row.nombre}`} className="h-5 w-5 accent-brand"
                       checked={row.mfa} onChange={e => setRows(rows.map(r => r.id === row.id ? { ...r, mfa: e.target.checked } : r))} />
                   </td>
-                  <td><Button onClick={() => save(row)}>Guardar</Button></td>
+                  <td><Button onClick={() => save(row)} loading={guardandoId === row.id}>Guardar</Button></td>
                 </tr>
               ))}
             </tbody>
@@ -100,7 +117,7 @@ export default function Usuarios() {
           <Select label="Rol" value={form.rol} onChange={e => setForm({ ...form, rol: e.target.value })}>
             {ROLES.map(r => <option key={r} value={r}>{roleLabel(r)}</option>)}
           </Select>
-          <div className="sm:col-span-2"><Button type="submit" icon={UserPlus}>Crear usuario</Button></div>
+          <div className="sm:col-span-2"><Button type="submit" icon={UserPlus} loading={creando}>Crear usuario</Button></div>
         </form>
         {error && <p className="mt-2 flex items-center gap-2 text-sm text-danger" role="alert"><CircleAlert aria-hidden="true" className="h-4 w-4" />{error}</p>}
         {notice && <p className="mt-2 flex items-center gap-2 text-sm text-brand">{notice} <Badge tone="accent">bitácora</Badge></p>}

@@ -11,7 +11,7 @@ La secuencia continúa el ciclo funcional S0–S9. Cada sprint dura una semana y
 | S11 | F1 Sistema de diseño | 2 | Ejecutado | `821aa4a` |
 | S12 | F2 Recursos gráficos | 3 | Ejecutado | `399a093`, `c35bdbe` |
 | S13 | F3.1 Superficies públicas y acceso | 4 | Ejecutado | `S13_CIERRE_UI.md` |
-| S14 | F3.2 Superficies internas | 5 | Planificado | Depende de S13 |
+| S14 | F3.2 Superficies internas | 5 | Ejecutado | `S14_CIERRE_UI.md` |
 | S15 | F4 Accesibilidad y pruebas | 6 | Planificado | Depende de S14 |
 | S16 | F5 Release y cierre | 7 | Planificado | Depende de S15 |
 
@@ -33,7 +33,9 @@ UI-09 a UI-12: 7 WebP de Unsplash autocustodiadas, licencias registradas, carga 
 
 UI-13 portada, UI-14 acceso/MFA, UI-18a skeletons en extranet, UI-18b microinteracciones en pagos. Aceptación: revisión visual en tres formatos y sin regresiones funcionales.
 
-## S14 — Superficies internas (pendiente)
+## S14 — Superficies internas (ejecutado)
+
+Ver `S14_CIERRE_UI.md`. Incluye estados de carga, validación por fila, confirmaciones y contexto de metas.
 
 UI-15 intranet, UI-16 usuarios, UI-17 finanzas, UI-18c KPIs. Aceptación: mismos criterios visuales y navegación por teclado sin saltos en tablas convertidas.
 
