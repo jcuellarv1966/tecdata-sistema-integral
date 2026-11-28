@@ -20,7 +20,7 @@ export default function AuthCallback({ navigate }) {
   return (
     <main className="max-w-md mx-auto px-5 py-16 text-center">
       <h1 className="text-xl font-bold">Procesando acceso…</h1>
-      {error && <p className="text-red-700 text-sm mt-3">{error}</p>}
+      {error && <p className="mt-3 text-sm text-danger" role="alert">{error}</p>}
     </main>
   )
 }

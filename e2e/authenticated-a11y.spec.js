@@ -71,7 +71,7 @@ test('carga de documento al bucket privado con sesión admin', async ({ page }) 
     buffer: Buffer.from('Contenido de prueba de auditoría'),
   })
   await page.getByRole('button', { name: 'Cargar versión 1' }).click()
-  await expect(page.getByText('Documento cargado y versionado.')).toBeVisible()
+  await expect(page.getByText(/Documento cargado y versionado/)).toBeVisible()
 })
 
 test('generación de boleta PDF con sesión admin', async ({ page }) => {
@@ -175,5 +175,17 @@ test('formulario público de contacto registra la solicitud', async ({ page }) =
   await page.getByLabel('Correo electrónico').fill('auditoria@demo.local')
   await page.getByLabel('Mensaje').fill('Verificación del formulario tras la corrección F0.')
   await page.getByRole('button', { name: 'Enviar solicitud' }).click()
-  await expect(page.getByText(/Gracias. Registramos su solicitud/)).toBeVisible()
+  await expect(page.getByText(/Registramos su solicitud/)).toBeVisible()
 })
+
+for (const width of [390, 768, 1440]) {
+  test(`objetivos táctiles mínimos a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await loginAsAdmin(page)
+    await page.goto('/intranet/finanzas')
+    const pequeños = await page.evaluate(() =>
+      [...document.querySelectorAll('button')]
+        .filter(b => b.offsetParent !== null && b.getBoundingClientRect().height < 44).length)
+    expect(pequeños).toBe(0)
+  })
+}

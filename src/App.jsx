@@ -13,6 +13,7 @@ import Usuarios from './pages/Usuarios.jsx'
 import Finanzas from './pages/Finanzas.jsx'
 import Pagos from './pages/Pagos.jsx'
 import Kpis from './pages/Kpis.jsx'
+import { ToastProvider } from './components/Toast.jsx'
 
 export default function App() {
   const [path, setPath] = useState(window.location.pathname)
@@ -78,13 +79,15 @@ export default function App() {
   else page = <PublicHome navigate={navigate} />
 
   return (
-    <div className="min-h-screen">
-      <Header session={session} role={role} path={path} navigate={navigate} />
-      <div className="max-w-6xl mx-auto px-5 pt-6">
-        <Breadcrumb path={path} navigate={navigate} />
+    <ToastProvider>
+      <div className="min-h-screen">
+        <Header session={session} role={role} path={path} navigate={navigate} />
+        <div className="max-w-6xl mx-auto px-5 pt-6">
+          <Breadcrumb path={path} navigate={navigate} />
+        </div>
+        {page}
+        <footer className="text-center text-xs text-muted py-6">TEC DATA S.A.C. · SysTecData · Horizonte 2030</footer>
       </div>
-      {page}
-      <footer className="text-center text-xs text-muted py-6">TEC DATA S.A.C. · SysTecData · Horizonte 2030</footer>
-    </div>
+    </ToastProvider>
   )
 }

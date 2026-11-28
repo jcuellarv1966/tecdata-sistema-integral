@@ -1,5 +1,9 @@
 import { useState } from 'react'
+import { CircleAlert, KeyRound, LockKeyhole, LogIn, Mail, Send } from 'lucide-react'
 import MfaPanel from '../components/MfaPanel.jsx'
+import Button from '../components/Button.jsx'
+import Card from '../components/Card.jsx'
+import { Input } from '../components/Field.jsx'
 import { supabase } from '../lib/supabaseClient.js'
 import { aalStatus, destinationForRole, recoverPassword, roleFromSession, signIn, signInWithGoogle } from '../lib/auth.js'
 
@@ -14,16 +18,15 @@ export default function Login({ session, navigate }) {
 
   const finish = async (currentSession) => {
     const active = currentSession || (await supabase.auth.getSession()).data.session
-    const role = roleFromSession(active)
-    navigate(destinationForRole(role))
+    navigate(destinationForRole(roleFromSession(active)))
   }
 
   const signInFlow = async (e) => {
     e.preventDefault()
     setLoading(true); setError(''); setNotice('')
-    const { data, error } = await signIn(email, password)
+    const { data, error: signError } = await signIn(email, password)
     setLoading(false)
-    if (error) { setError('Credenciales inválidas. Verifique su correo y contraseña.'); return }
+    if (signError) { setError('Credenciales inválidas. Verifique su correo y contraseña.'); return }
     const { data: aal } = await aalStatus()
     if (aal?.nextLevel === 'aal2' && aal?.currentLevel !== 'aal2') {
       setMfaRequired(true)
@@ -33,15 +36,15 @@ export default function Login({ session, navigate }) {
   }
 
   const google = async () => {
-    const { error } = await signInWithGoogle()
-    if (error) setError('No fue posible iniciar con Google Workspace.')
+    const { error: googleError } = await signInWithGoogle()
+    if (googleError) setError('No fue posible iniciar con Google Workspace.')
   }
 
   const recover = async (e) => {
     e.preventDefault()
     setError(''); setNotice('')
-    const { error } = await recoverPassword(email)
-    if (error) setError('No fue posible enviar el correo de recuperación.')
+    const { error: recoverError } = await recoverPassword(email)
+    if (recoverError) setError('No fue posible enviar el correo de recuperación.')
     else setNotice('Le enviamos un enlace para restablecer su contraseña.')
   }
 
@@ -56,29 +59,27 @@ export default function Login({ session, navigate }) {
 
   return (
     <main className="max-w-md mx-auto px-5 py-12">
-      <div className="card">
-        <h1 className="text-2xl font-bold mb-1">Iniciar sesión</h1>
-        <p className="text-sm text-muted mb-5">Acceso único con perfil institucional.</p>
+      <Card title="Iniciar sesión" subtitle="Acceso único con perfil institucional." icon={LockKeyhole}>
         <form onSubmit={signInFlow} className="space-y-3">
-          <input className="w-full border rounded px-3 py-2" type="email" placeholder="Correo" aria-label="Correo electrónico" value={email} onChange={e => setEmail(e.target.value)} required />
-          <input className="w-full border rounded px-3 py-2" type="password" placeholder="Contraseña" aria-label="Contraseña" value={password} onChange={e => setPassword(e.target.value)} required />
-          {error && <p className="text-red-700 text-sm" role="alert">{error}</p>}
-          {notice && <p className="text-[#2f6b68] text-sm">{notice}</p>}
-          <button className="btn-primary w-full" disabled={loading}>{loading ? 'Ingresando…' : 'Ingresar'}</button>
+          <Input label="Correo electrónico" type="email" placeholder="nombre@tecdata.com" icon={Mail} value={email} onChange={e => setEmail(e.target.value)} required />
+          <Input label="Contraseña" type="password" placeholder="••••••••" value={password} onChange={e => setPassword(e.target.value)} required />
+          {error && <p className="flex items-start gap-2 text-sm text-danger" role="alert"><CircleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />{error}</p>}
+          {notice && <p className="text-sm text-brand">{notice}</p>}
+          <Button type="submit" icon={LogIn} className="w-full" loading={loading}>Ingresar</Button>
         </form>
-        <button onClick={google} className="btn-secondary w-full mt-3">Continuar con Google Workspace</button>
+        <Button variant="secondary" icon={Mail} className="mt-3 w-full" onClick={google}>Continuar con Google Workspace</Button>
         <div className="mt-4 text-sm">
-          <button onClick={() => setShowRecovery(!showRecovery)} className="text-[#2f6b68] underline">
-            ¿Olvidó su contraseña?
+          <button type="button" onClick={() => setShowRecovery(!showRecovery)} className="inline-flex min-h-11 items-center gap-2 text-brand underline">
+            <KeyRound aria-hidden="true" className="h-4 w-4" />¿Olvidó su contraseña?
           </button>
           {showRecovery && (
-            <form onSubmit={recover} className="mt-3 flex gap-2">
-              <input className="flex-1 border rounded px-3 py-2" type="email" placeholder="Su correo" aria-label="Correo para recuperación" value={email} onChange={e => setEmail(e.target.value)} required />
-              <button className="btn-secondary">Enviar</button>
+            <form onSubmit={recover} className="mt-3 flex flex-col gap-2 sm:flex-row">
+              <Input label="Correo para recuperación" hideLabel type="email" placeholder="Su correo" className="flex-1" value={email} onChange={e => setEmail(e.target.value)} required />
+              <Button variant="secondary" icon={Send} type="submit">Enviar</Button>
             </form>
           )}
         </div>
-      </div>
+      </Card>
     </main>
   )
 }

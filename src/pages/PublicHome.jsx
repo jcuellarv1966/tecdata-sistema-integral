@@ -1,30 +1,38 @@
-import ResponsiveTable from '../components/ResponsiveTable.jsx'
 import { useEffect, useState } from 'react'
+import {
+  ArrowLeftRight, Banknote, Bitcoin, BriefcaseBusiness, Building2,
+  CircleAlert, Coins, Home, Inbox, Landmark, LineChart, LogIn, Mail, Send,
+  Sparkles, TrendingDown, TrendingUp, Users,
+} from 'lucide-react'
 import { supabase, publicSupabase } from '../lib/supabaseClient.js'
 import Badge from '../components/Badge.jsx'
-import Card from '../components/Card.jsx'
 import Button from '../components/Button.jsx'
+import Card from '../components/Card.jsx'
+import EmptyState, { TableEmpty } from '../components/EmptyState.jsx'
+import { Input, Textarea } from '../components/Field.jsx'
+import ResponsiveTable from '../components/ResponsiveTable.jsx'
+import { useToast } from '../components/Toast.jsx'
 import { formatMoney } from '../lib/format.js'
 
 const SERVICIOS = [
-  'Planes de negocios y estudios de factibilidad',
-  'Corretaje de inmuebles',
-  'Asesoría en inversiones financieras',
-  'Gestión de cartera de inversiones',
-  'Oferta de participaciones en Fondo de Inversiones',
-  'Pagarés, letras de cambio e instrumentos de mesa de dinero',
-  'Organización y gestión de juntas de efectivo',
-  'Líneas de crédito para capital de trabajo',
-  'Oferta de criptomonedas',
-  'Transferencias monetarias',
+  { label: 'Planes de negocios y estudios de factibilidad', icon: BriefcaseBusiness },
+  { label: 'Corretaje de inmuebles', icon: Home },
+  { label: 'Asesoría en inversiones financieras', icon: LineChart },
+  { label: 'Gestión de cartera de inversiones', icon: Landmark },
+  { label: 'Oferta de participaciones en Fondo de Inversiones', icon: Coins },
+  { label: 'Pagarés, letras de cambio e instrumentos de mesa de dinero', icon: Banknote },
+  { label: 'Organización y gestión de juntas de efectivo', icon: Users },
+  { label: 'Líneas de crédito para capital de trabajo', icon: Landmark },
+  { label: 'Oferta de criptomonedas', icon: Bitcoin },
+  { label: 'Transferencias monetarias', icon: ArrowLeftRight },
 ]
 
 export default function PublicHome({ navigate }) {
+  const toast = useToast()
   const [institucion, setInstitucion] = useState(null)
   const [inmuebles, setInmuebles] = useState([])
   const [cotizaciones, setCotizaciones] = useState([])
   const [form, setForm] = useState({ nombre: '', email: '', motivo: '', mensaje: '' })
-  const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
   const [sending, setSending] = useState(false)
 
@@ -39,9 +47,10 @@ export default function PublicHome({ navigate }) {
 
   const enviar = async (e) => {
     e.preventDefault()
-    setError(''); setNotice('')
+    setError('')
     if (!form.nombre || !form.email.includes('@') || !form.mensaje) {
-      setError('Complete nombre, correo válido y mensaje.'); return
+      setError('Complete nombre, correo válido y mensaje.')
+      return
     }
     setSending(true)
     const { error: dbError } = await supabase.from('contactos').insert({
@@ -51,51 +60,64 @@ export default function PublicHome({ navigate }) {
     if (dbError) { setSending(false); setError('No se pudo registrar su solicitud.'); return }
     await supabase.functions.invoke('notify-contact', { body: form }).catch(() => {})
     setSending(false)
-    setNotice('Gracias. Registramos su solicitud y le contactaremos pronto.')
     setForm({ nombre: '', email: '', motivo: '', mensaje: '' })
+    toast('Registramos su solicitud. Le contactaremos pronto.')
   }
 
   return (
     <main className="max-w-5xl mx-auto px-5 py-10 space-y-8">
-      <section id="inicio" className="card">
-        <p className="text-accent-text font-semibold text-xs tracking-widest">ALTA TECNOLOGÍA EN INVERSIONES RENTABLES</p>
-        <h1 className="text-3xl font-bold mt-2">{institucion?.razon_social || 'TEC DATA S.A.C.'}</h1>
+      <section id="inicio" className="rounded-card border border-line bg-white p-6 shadow-sm">
+        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-text">
+          <Sparkles aria-hidden="true" className="h-4 w-4" />Alta tecnología en inversiones rentables
+        </p>
+        <h1 className="mt-2 text-3xl font-bold text-ink">{institucion?.razon_social || 'TEC DATA S.A.C.'}</h1>
         <p className="mt-3 text-muted">Información, asesoría e intermediación para PYMES, inversionistas y empresarios.</p>
-        <Button className="mt-5" onClick={() => navigate('/login')}>Ingresar a los portales</Button>
+        <Button className="mt-5" icon={LogIn} onClick={() => navigate('/login')}>Ingresar a los portales</Button>
       </section>
 
       <section id="servicios">
-        <h2 className="text-xl font-bold mb-3">Productos y servicios</h2>
-        <div className="grid sm:grid-cols-2 gap-3">
-          {SERVICIOS.map((s) => <Card key={s} className="text-sm">{s}</Card>)}
+        <h2 className="mb-3 text-xl font-bold">Productos y servicios</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {SERVICIOS.map(({ label, icon }) => (
+            <Card key={label} className="flex items-center gap-3 text-sm" icon={icon}>{label}</Card>
+          ))}
         </div>
       </section>
 
       <section id="inmuebles">
-        <h2 className="text-xl font-bold mb-3">Portal inmobiliario</h2>
-        <div className="grid sm:grid-cols-3 gap-3">
-          {inmuebles.length === 0 && <p className="text-muted text-sm">No hay ofertas publicadas.</p>}
+        <h2 className="mb-3 text-xl font-bold">Portal inmobiliario</h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {inmuebles.length === 0 && (
+            <div className="sm:col-span-3 rounded-card border border-line bg-white">
+              <EmptyState icon={Inbox} title="Sin ofertas publicadas" description="Las propiedades disponibles se mostrarán aquí." />
+            </div>
+          )}
           {inmuebles.map((inm, i) => (
             <Card key={i}>
-              <Badge tone="brand">{inm.tipo}</Badge>
-              <h3 className="font-semibold mt-2">{inm.titulo}</h3>
+              <Badge tone="brand" icon={Building2}>{inm.tipo}</Badge>
+              <h3 className="mt-2 font-semibold">{inm.titulo}</h3>
               <p className="text-xs text-muted">{inm.ubicacion}</p>
-              <p className="text-brand font-bold mt-1">{formatMoney(inm.precio)}</p>
+              <p className="mt-1 font-bold text-brand">{formatMoney(inm.precio)}</p>
             </Card>
           ))}
         </div>
       </section>
 
       <section id="mercado">
-        <h2 className="text-xl font-bold mb-3">Información de mercado</h2>
-        <Card>
+        <h2 className="mb-3 text-xl font-bold">Información de mercado</h2>
+        <Card title="Cotizaciones de referencia" subtitle="Actualización diaria" icon={LineChart}>
           <ResponsiveTable labels={['Instrumento', 'Valor', 'Variación', 'Fecha']} className="w-full">
             <thead><tr><th>Instrumento</th><th>Valor</th><th>Variación</th><th>Fecha</th></tr></thead>
             <tbody>
+              {cotizaciones.length === 0 && <TableEmpty colSpan={4} title="Sin cotizaciones" description="No hay datos publicados para hoy." />}
               {cotizaciones.map((c, i) => (
                 <tr key={i}>
                   <td>{c.instrumento}</td><td>{Number(c.valor).toFixed(2)}</td>
-                  <td>{Number(c.variacion).toFixed(2)} %</td><td>{c.fecha}</td>
+                  <td className={Number(c.variacion) >= 0 ? 'text-success' : 'text-danger'}>
+                    {Number(c.variacion) >= 0 ? <TrendingUp aria-hidden="true" className="mr-1 inline h-3.5 w-3.5" /> : <TrendingDown aria-hidden="true" className="mr-1 inline h-3.5 w-3.5" />}
+                    {Number(c.variacion).toFixed(2)} %
+                  </td>
+                  <td>{c.fecha}</td>
                 </tr>
               ))}
             </tbody>
@@ -103,21 +125,18 @@ export default function PublicHome({ navigate }) {
         </Card>
       </section>
 
-      <section id="contacto" className="card">
-        <h2 className="text-lg font-bold">Contacto</h2>
-        <p className="text-sm text-muted mt-1">{institucion?.sede || 'Nuevo Chimbote, Ancash, Perú'}</p>
-        <form onSubmit={enviar} className="grid sm:grid-cols-2 gap-3 mt-4">
-          <input className="border rounded px-3 py-2" placeholder="Nombre" aria-label="Nombre" value={form.nombre} onChange={e => setForm({...form, nombre: e.target.value})} required />
-          <input className="border rounded px-3 py-2" type="email" placeholder="Correo" aria-label="Correo electrónico" value={form.email} onChange={e => setForm({...form, email: e.target.value})} required />
-          <input className="border rounded px-3 py-2 sm:col-span-2" placeholder="Motivo" aria-label="Motivo" value={form.motivo} onChange={e => setForm({...form, motivo: e.target.value})} />
-          <textarea className="border rounded px-3 py-2 sm:col-span-2" placeholder="Mensaje" aria-label="Mensaje" rows="3" value={form.mensaje} onChange={e => setForm({...form, mensaje: e.target.value})} required />
+      <Card id="contacto" title="Contacto" subtitle={institucion?.sede || 'Nuevo Chimbote, Ancash, Perú'} icon={Mail}>
+        <form onSubmit={enviar} className="mt-4 grid gap-3 sm:grid-cols-2">
+          <Input label="Nombre" placeholder="Nombre completo" value={form.nombre} onChange={e => setForm({ ...form, nombre: e.target.value })} required />
+          <Input label="Correo electrónico" type="email" placeholder="nombre@empresa.com" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required />
+          <Input label="Motivo" placeholder="Motivo de la solicitud" className="sm:col-span-2" value={form.motivo} onChange={e => setForm({ ...form, motivo: e.target.value })} />
+          <Textarea label="Mensaje" placeholder="Cuéntenos en qué podemos ayudarle" className="sm:col-span-2" value={form.mensaje} onChange={e => setForm({ ...form, mensaje: e.target.value })} required />
           <div className="sm:col-span-2">
-            <Button type="submit" disabled={sending}>{sending ? 'Enviando…' : 'Enviar solicitud'}</Button>
-            {error && <p className="text-red-700 text-sm mt-2" role="alert">{error}</p>}
-            {notice && <p className="text-brand text-sm mt-2">{notice}</p>}
+            <Button type="submit" icon={Send} loading={sending}>Enviar solicitud</Button>
+            {error && <p className="mt-2 flex items-center gap-2 text-sm text-danger" role="alert"><CircleAlert aria-hidden="true" className="h-4 w-4" />{error}</p>}
           </div>
         </form>
-      </section>
+      </Card>
     </main>
   )
 }

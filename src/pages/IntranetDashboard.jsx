@@ -1,13 +1,18 @@
-import ResponsiveTable from '../components/ResponsiveTable.jsx'
 import { useEffect, useState } from 'react'
+import { CheckCircle2, CircleAlert, ClipboardCheck, FileCheck2, FileDown, FileUp, History, Paperclip, Users } from 'lucide-react'
 import { jsPDF } from 'jspdf'
 import { supabase } from '../lib/supabaseClient.js'
-import Card from '../components/Card.jsx'
-import Button from '../components/Button.jsx'
 import Badge from '../components/Badge.jsx'
+import Button from '../components/Button.jsx'
+import Card from '../components/Card.jsx'
+import { Input } from '../components/Field.jsx'
+import ResponsiveTable from '../components/ResponsiveTable.jsx'
+import { TableEmpty } from '../components/EmptyState.jsx'
+import { useToast } from '../components/Toast.jsx'
 import { formatDate, formatMoney } from '../lib/format.js'
 
 export default function IntranetDashboard() {
+  const toast = useToast()
   const [docs, setDocs] = useState([])
   const [users, setUsers] = useState(0)
   const [pending, setPending] = useState(0)
@@ -15,7 +20,6 @@ export default function IntranetDashboard() {
   const [bitacora, setBitacora] = useState([])
   const [file, setFile] = useState(null)
   const [tipo, setTipo] = useState('Manual interno')
-  const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
 
   const load = () => {
@@ -29,16 +33,16 @@ export default function IntranetDashboard() {
   useEffect(() => { load() }, [])
 
   const upload = async (e) => {
-    e.preventDefault(); setError(''); setNotice('')
+    e.preventDefault(); setError('')
     if (!file) { setError('Seleccione un archivo.'); return }
     const path = `${Date.now()}-${file.name}`
     const { error: upError } = await supabase.storage.from('documentos').upload(path, file)
     if (upError) { setError('No se pudo subir el archivo.'); return }
-    const { error: dbError } = await supabase.from('documentos').insert({
-      tipo, version: 1, vigente: true, url: path,
-    })
+    const { error: dbError } = await supabase.from('documentos').insert({ tipo, version: 1, vigente: true, url: path })
     if (dbError) { setError('El archivo se subió pero no se registró.'); return }
-    setFile(null); setNotice('Documento cargado y versionado.'); load()
+    setFile(null)
+    toast('Documento cargado y versionado correctamente.')
+    load()
   }
 
   const boleta = (row) => {
@@ -55,59 +59,75 @@ export default function IntranetDashboard() {
 
   return (
     <main className="max-w-6xl mx-auto px-5 py-10 space-y-6">
-      <h1 className="text-2xl font-bold">Panel de intranet</h1>
-      <div className="grid sm:grid-cols-3 gap-3">
-        <div id="usuarios" className="card"><p className="text-xs text-muted">Usuarios</p><p className="text-2xl font-bold">{users}</p></div>
-        <div className="card"><p className="text-xs text-muted">Manuales vigentes</p><p className="text-2xl font-bold">{docs.filter(d => d.vigente).length}</p></div>
-        <div className="card"><p className="text-xs text-muted">Aprobaciones pendientes</p><p className="text-2xl font-bold">{pending}</p></div>
+      <h1 className="text-2xl font-bold text-ink">Panel de intranet</h1>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Card icon={Users}><p className="text-xs text-muted">Usuarios</p><p className="text-2xl font-bold">{users}</p></Card>
+        <Card icon={FileCheck2}><p className="text-xs text-muted">Manuales vigentes</p><p className="text-2xl font-bold">{docs.filter(d => d.vigente).length}</p></Card>
+        <Card icon={ClipboardCheck}><p className="text-xs text-muted">Aprobaciones pendientes</p><p className="text-2xl font-bold">{pending}</p></Card>
       </div>
 
-      <section id="documentos" className="card">
-        <h2 className="font-bold mb-3">Gestor documental</h2>
-        <form onSubmit={upload} className="flex flex-wrap gap-2 mb-4">
-          <input type="file" onChange={e => setFile(e.target.files[0])} className="text-sm" aria-label="Archivo a cargar" />
-          <input className="border rounded px-3 py-2" value={tipo} onChange={e => setTipo(e.target.value)} placeholder="Tipo de documento" aria-label="Tipo de documento" />
-          <Button type="submit">Cargar versión 1</Button>
+      <Card id="documentos" title="Gestor documental" subtitle="Cargue una nueva versión de un manual o documento vigente." icon={FileUp}>
+        <form onSubmit={upload} className="mb-4 flex flex-wrap items-end gap-2">
+          <label className="min-w-48 flex-1 text-xs font-semibold text-muted">
+            Archivo a cargar
+            <input type="file" onChange={e => setFile(e.target.files[0])} className="sr-only" aria-label="Archivo a cargar" />
+            <span className="mt-1 flex min-h-11 items-center gap-2 rounded-control border border-line bg-white px-3 text-sm text-muted">
+              <Paperclip aria-hidden="true" className="h-4 w-4 shrink-0 text-brand" />
+              <span className="truncate">{file?.name || 'Seleccionar archivo'}</span>
+            </span>
+          </label>
+          <Input label="Tipo de documento" hideLabel placeholder="Tipo de documento" className="min-w-44 flex-1" value={tipo} onChange={e => setTipo(e.target.value)} />
+          <Button type="submit" icon={FileUp}>Cargar versión 1</Button>
         </form>
-        {error && <p className="text-red-700 text-sm" role="alert">{error}</p>}
-        {notice && <p className="text-brand text-sm">{notice}</p>}
+        {error && <p className="mb-2 flex items-center gap-2 text-sm text-danger" role="alert"><CircleAlert aria-hidden="true" className="h-4 w-4" />{error}</p>}
         <div className="overflow-x-auto">
           <ResponsiveTable labels={['Tipo', 'Versión', 'Vigente', 'Fecha']} className="w-full min-w-[560px]">
             <thead><tr><th>Tipo</th><th>Versión</th><th>Vigente</th><th>Fecha</th></tr></thead>
             <tbody>
-              {docs.length === 0 && <tr><td colSpan="4" className="text-muted">Aún no hay documentos cargados.</td></tr>}
-              {docs.map(d => <tr key={d.id}><td>{d.tipo}</td><td>v{d.version}</td><td>{d.vigente ? 'Sí' : 'No'}</td><td>{formatDate(d.created_at)}</td></tr>)}
-            </tbody>
-          </ResponsiveTable>
-        </div>
-      </section>
-
-      <section id="personal" className="card">
-        <h2 className="font-bold mb-3">Personal y boletas</h2>
-        <div className="overflow-x-auto">
-          <ResponsiveTable labels={['Nombre', 'Documento', 'Remuneración', '']} className="w-full min-w-[640px]">
-            <thead><tr><th>Nombre</th><th>Documento</th><th>Remuneración</th><th></th></tr></thead>
-            <tbody>
-              {personal.map(p => (
-                <tr key={p.id}>
-                  <td>{p.nombre}</td><td>{p.documento}</td><td>{formatMoney(p.remuneracion)}</td>
-                  <td><Button variant="secondary" onClick={() => boleta(p)}>Generar PDF</Button></td>
+              {docs.length === 0 && <TableEmpty colSpan={4} title="Sin documentos" description="Cargue el primer documento para comenzar." />}
+              {docs.map(d => (
+                <tr key={d.id}>
+                  <td>{d.tipo}</td><td>v{d.version}</td>
+                  <td><Badge tone={d.vigente ? 'success' : 'neutral'}>{d.vigente ? 'Vigente' : 'Historial'}</Badge></td>
+                  <td>{formatDate(d.created_at)}</td>
                 </tr>
               ))}
             </tbody>
           </ResponsiveTable>
         </div>
-      </section>
+      </Card>
 
-      <section id="bitacora" className="card">
-        <h2 className="font-bold mb-3">Bitácora de acciones</h2>
+      <Card id="personal" title="Personal y boletas" subtitle="Descargue boletas de pago en PDF." icon={Users}>
+        <div className="overflow-x-auto">
+          <ResponsiveTable labels={['Nombre', 'Documento', 'Remuneración', 'Acción']} className="w-full min-w-[640px]">
+            <thead><tr><th>Nombre</th><th>Documento</th><th>Remuneración</th><th>Acción</th></tr></thead>
+            <tbody>
+              {personal.map(p => (
+                <tr key={p.id}>
+                  <td>{p.nombre}</td><td>{p.documento}</td><td>{formatMoney(p.remuneracion)}</td>
+                  <td><Button variant="secondary" icon={FileDown} onClick={() => boleta(p)}>Generar PDF</Button></td>
+                </tr>
+              ))}
+            </tbody>
+          </ResponsiveTable>
+        </div>
+      </Card>
+
+      <Card id="bitacora" title="Bitácora de acciones" subtitle="Registro de operaciones sensibles del sistema." icon={History}>
         <ResponsiveTable labels={['Acción', 'Entorno', 'Resultado', 'Fecha']} className="w-full">
           <thead><tr><th>Acción</th><th>Entorno</th><th>Resultado</th><th>Fecha</th></tr></thead>
           <tbody>
-            {bitacora.map(b => <tr key={b.id}><td>{b.accion}</td><td><Badge tone="neutral">{b.entorno}</Badge></td><td>{b.resultado}</td><td>{formatDate(b.fecha)}</td></tr>)}
+            {bitacora.map(b => (
+              <tr key={b.id}>
+                <td>{b.accion}</td>
+                <td><Badge tone={b.entorno === 'extranet' ? 'accent' : 'neutral'}>{b.entorno}</Badge></td>
+                <td><Badge tone="success" icon={CheckCircle2}>{b.resultado}</Badge></td>
+                <td>{formatDate(b.fecha)}</td>
+              </tr>
+            ))}
           </tbody>
         </ResponsiveTable>
-      </section>
+      </Card>
     </main>
   )
 }

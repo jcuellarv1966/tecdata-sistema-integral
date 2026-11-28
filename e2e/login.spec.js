@@ -8,8 +8,8 @@ test('la página pública muestra el botón de acceso', async ({ page }) => {
 
 test('la pantalla de login solicita correo y contraseña', async ({ page }) => {
   await page.goto('/login')
-  await expect(page.getByPlaceholder('Correo')).toBeVisible()
-  await expect(page.getByPlaceholder('Contraseña')).toBeVisible()
+  await expect(page.getByRole('textbox', { name: 'Correo electrónico' })).toBeVisible()
+  await expect(page.getByLabel('Contraseña')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Continuar con Google Workspace' })).toBeVisible()
 })
 
@@ -27,6 +27,6 @@ test('ruta de usuarios sin sesión redirige al login', async ({ page }) => {
 test('formulario de recuperación de contraseña', async ({ page }) => {
   await page.goto('/login')
   await page.getByRole('button', { name: '¿Olvidó su contraseña?' }).click()
-  await expect(page.getByPlaceholder('Su correo')).toBeVisible()
+  await expect(page.getByRole('textbox', { name: 'Correo para recuperación' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Enviar' })).toBeVisible()
 })

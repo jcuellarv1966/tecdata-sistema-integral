@@ -1,8 +1,16 @@
-export default function Badge({ tone = 'brand', children }) {
+export default function Badge({ tone = 'brand', icon: Icon, children, className = '' }) {
   const tones = {
-    brand: 'bg-surface text-brand',
-    accent: 'bg-[#f7efe3] text-accent-text',
+    brand: 'bg-[#DCE9E7] text-brand-dark',
+    accent: 'bg-[#F7EFE3] text-accent-text',
     neutral: 'bg-surface text-muted',
+    success: 'bg-[#E6F3EC] text-success',
+    warning: 'bg-[#FDF1E3] text-warning',
+    danger: 'bg-[#FBE9E7] text-danger',
   }
-  return <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${tones[tone]}`}>{children}</span>
+  return (
+    <span className={`inline-flex items-center gap-1 rounded-pill px-2.5 py-1 text-xs font-semibold ${tones[tone]} ${className}`}>
+      {Icon && <Icon aria-hidden="true" className="h-3.5 w-3.5" />}
+      {children}
+    </span>
+  )
 }

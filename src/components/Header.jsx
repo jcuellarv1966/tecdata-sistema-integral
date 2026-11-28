@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ChevronDown, Building2, LogOut, Mail, UserRound } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient.js'
 import Button from './Button.jsx'
 import Menu from './Menu.jsx'
@@ -22,7 +23,7 @@ export default function Header({ session, role, path, navigate }) {
         onClick={() => navigate('/')}
         className="flex items-center gap-2 font-bold tracking-wide text-base sm:text-lg whitespace-nowrap min-h-11"
       >
-        <span aria-hidden="true" className="inline-block h-4 w-4 rounded-sm border-2 border-accent" />
+        <Building2 aria-hidden="true" className="h-5 w-5 text-accent" />
         TEC DATA
       </button>
 
@@ -52,14 +53,14 @@ export default function Header({ session, role, path, navigate }) {
                 aria-expanded={accountOpen}
                 aria-haspopup="menu"
                 onClick={() => setAccountOpen(!accountOpen)}
-                className="h-11 w-11 rounded-full bg-white text-brand text-sm font-bold border-2 border-white/60"
+                className="inline-flex h-11 items-center rounded-full bg-white px-3 text-sm font-bold text-brand border-2 border-white/60"
               >
-                {iniciales}
+                {iniciales}<ChevronDown aria-hidden="true" className="ml-0.5 h-3 w-3" />
               </button>
               {accountOpen && (
                 <div role="menu" className="absolute right-0 top-full mt-2 w-56 rounded-md border border-line bg-white p-2 text-ink shadow-xl z-40">
-                  <p className="px-2 py-1 text-xs text-muted truncate" title={session.user.email}>
-                    {session.user.email}
+                  <p className="flex items-center gap-2 px-2 py-1 text-xs text-muted truncate" title={session.user.email}>
+                    <Mail aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />{session.user.email}
                   </p>
                   <button
                     role="menuitem"
@@ -67,7 +68,7 @@ export default function Header({ session, role, path, navigate }) {
                     onClick={() => { setAccountOpen(false); navigate(destino) }}
                     className="block w-full text-left px-2 py-2 text-sm rounded hover:bg-surface min-h-11"
                   >
-                    Mi cuenta
+                    <UserRound aria-hidden="true" className="h-4 w-4" />Mi cuenta
                   </button>
                   <button
                     role="menuitem"
@@ -75,7 +76,7 @@ export default function Header({ session, role, path, navigate }) {
                     onClick={logout}
                     className="block w-full text-left px-2 py-2 text-sm rounded hover:bg-surface text-red-700 min-h-11"
                   >
-                    Cerrar sesión
+                    <LogOut aria-hidden="true" className="h-4 w-4" />Cerrar sesión
                   </button>
                 </div>
               )}

@@ -1,10 +1,13 @@
-import ResponsiveTable from '../components/ResponsiveTable.jsx'
 import { useEffect, useState } from 'react'
+import { BriefcaseBusiness, CircleAlert, Clock3, Coins, FileDown, FileText, Gauge, Layers, PieChart, Search, TrendingUp, Users, Wallet } from 'lucide-react'
 import { jsPDF } from 'jspdf'
 import { supabase } from '../lib/supabaseClient.js'
-import Card from '../components/Card.jsx'
-import Button from '../components/Button.jsx'
 import Badge from '../components/Badge.jsx'
+import Button from '../components/Button.jsx'
+import Card from '../components/Card.jsx'
+import { Input } from '../components/Field.jsx'
+import ResponsiveTable from '../components/ResponsiveTable.jsx'
+import EmptyState, { TableEmpty } from '../components/EmptyState.jsx'
 import { formatDate, formatMoney } from '../lib/format.js'
 
 export default function ExtranetDashboard({ session }) {
@@ -28,8 +31,8 @@ export default function ExtranetDashboard({ session }) {
   useEffect(() => {
     if (!session?.user?.id) return
     const q = (tabla, cols) => supabase.from(tabla).select(cols).order('id', { ascending: false }).limit(20)
-      .then(({ data, error }) => {
-        if (error) setError('No fue posible cargar información del titular.')
+      .then(({ data, error: queryError }) => {
+        if (queryError) setError('No fue posible cargar información del titular.')
         return data || []
       })
     Promise.all([
@@ -56,96 +59,93 @@ export default function ExtranetDashboard({ session }) {
     pdf.save(`factura-${f.id}.pdf`)
   }
 
-  const visibles = facturas.filter(f =>
-    `${f.estado} ${f.monto}`.toLowerCase().includes(filtro.toLowerCase()))
-
+  const visibles = facturas.filter(f => `${f.estado} ${f.monto}`.toLowerCase().includes(filtro.toLowerCase()))
   const cartera = carteras[0]
 
   return (
     <main className="max-w-5xl mx-auto px-5 py-10 space-y-6">
-      <h1 className="text-2xl font-bold">Panel del titular</h1>
-      {error && <p className="text-red-700 text-sm" role="alert">{error}</p>}
+      <h1 className="text-2xl font-bold text-ink">Panel del titular</h1>
+      {error && (
+        <p className="flex items-center gap-2 rounded-card border border-danger/30 bg-danger/5 p-3 text-sm text-danger" role="alert">
+          <CircleAlert aria-hidden="true" className="h-4 w-4 shrink-0" />{error}
+        </p>
+      )}
 
-      <div className="grid sm:grid-cols-3 gap-3">
-        <Card><p className="text-xs text-muted">Facturas</p><p className="text-2xl font-bold">{facturas.length}</p></Card>
-        <Card><p className="text-xs text-muted">Pendientes</p><p className="text-2xl font-bold">{facturas.filter(f => f.estado !== 'pagada').length}</p></Card>
-        <Card><p className="text-xs text-muted">Total emitido</p><p className="text-xl font-bold">{formatMoney(facturas.reduce((s, f) => s + Number(f.monto || 0), 0))}</p></Card>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Card icon={FileText}><p className="text-xs text-muted">Facturas</p><p className="text-2xl font-bold">{facturas.length}</p></Card>
+        <Card icon={Clock3}><p className="text-xs text-muted">Pendientes</p><p className="text-2xl font-bold">{facturas.filter(f => f.estado !== 'pagada').length}</p></Card>
+        <Card icon={Coins}><p className="text-xs text-muted">Total emitido</p><p className="text-xl font-bold">{formatMoney(facturas.reduce((s, f) => s + Number(f.monto || 0), 0))}</p></Card>
       </div>
 
-      <section id="documentos" className="card">
-        <h2 className="font-bold mb-3">Mis documentos y facturas</h2>
-        <input className="w-full sm:w-64 border rounded px-3 py-2 mb-3" placeholder="Filtrar por estado o importe" value={filtro} onChange={e => setFiltro(e.target.value)} aria-label="Filtrar facturas" />
+      <Card id="documentos" title="Mis documentos y facturas" subtitle="Descargue sus comprobantes en PDF." icon={FileText}>
+        <Input label="Filtrar facturas" hideLabel icon={Search} placeholder="Filtrar por estado o importe" className="mb-3 sm:max-w-64" value={filtro} onChange={e => setFiltro(e.target.value)} />
         <div className="overflow-x-auto">
           <ResponsiveTable labels={['Cliente', 'Estado', 'Importe', 'Fecha', 'PDF']} className="w-full min-w-[600px]">
             <thead><tr><th>Cliente</th><th>Estado</th><th>Importe</th><th>Fecha</th><th>PDF</th></tr></thead>
             <tbody>
-              {visibles.length === 0 && <tr><td colSpan="5" className="text-muted">No hay facturas registradas para su cuenta.</td></tr>}
+              {visibles.length === 0 && <TableEmpty colSpan={5} title="Sin facturas" description="No hay facturas registradas para su cuenta." />}
               {visibles.map(f => (
                 <tr key={f.id}>
                   <td>{f.cliente || '—'}</td>
-                  <td><Badge tone={f.estado === 'pagada' ? 'brand' : 'accent'}>{f.estado}</Badge></td>
+                  <td><Badge tone={f.estado === 'pagada' ? 'success' : 'warning'}>{f.estado}</Badge></td>
                   <td>{formatMoney(f.monto)}</td>
                   <td>{formatDate(f.emitida_at)}</td>
-                  <td><Button variant="secondary" onClick={() => descargar(f)}>Descargar</Button></td>
+                  <td><Button variant="secondary" icon={FileDown} onClick={() => descargar(f)}>Descargar</Button></td>
                 </tr>
               ))}
             </tbody>
           </ResponsiveTable>
         </div>
-      </section>
+      </Card>
 
-      <section id="cuentas" className="card">
-        <h2 className="font-bold mb-3">Presupuestos y cuentas</h2>
+      <Card id="cuentas" title="Presupuestos y cuentas" subtitle="Detalle de conceptos aprobados." icon={Wallet}>
         <ResponsiveTable labels={['Concepto', 'Estado', 'Monto']} className="w-full">
           <thead><tr><th>Concepto</th><th>Estado</th><th>Monto</th></tr></thead>
           <tbody>
-            {cuentas.length === 0 && <tr><td colSpan="3" className="text-muted">No hay cuentas registradas.</td></tr>}
-            {cuentas.map(c => <tr key={c.id}><td>{c.concepto}</td><td>{c.estado}</td><td>{formatMoney(c.monto)}</td></tr>)}
+            {cuentas.length === 0 && <TableEmpty colSpan={3} title="Sin cuentas" description="No hay cuentas registradas." />}
+            {cuentas.map(c => <tr key={c.id}><td>{c.concepto}</td><td><Badge tone="brand">{c.estado}</Badge></td><td>{formatMoney(c.monto)}</td></tr>)}
           </tbody>
         </ResponsiveTable>
-      </section>
+      </Card>
 
-      <section id="portafolio" className="card">
-        <h2 className="font-bold mb-3">Mi portafolio</h2>
-        {!cartera && <p className="text-muted">No hay cartera registrada para su perfil.</p>}
+      <Card id="portafolio" title="Mi portafolio" subtitle="Indicadores de riesgo y rentabilidad." icon={BriefcaseBusiness}>
+        {!cartera && <EmptyState title="Sin cartera" description="No hay cartera registrada para su perfil." />}
         {cartera && (
           <div className="space-y-3">
-            <div className="grid sm:grid-cols-3 gap-3">
-              <Card><p className="text-xs text-muted">Riesgo</p><p className="text-xl font-bold">{Number(cartera.riesgo).toFixed(2)} %</p></Card>
-              <Card><p className="text-xs text-muted">Rentabilidad</p><p className="text-xl font-bold">{Number(cartera.rentabilidad).toFixed(2)} %</p></Card>
-              <Card><p className="text-xs text-muted">Composición</p><p className="text-sm">{composicionTexto(cartera.composicion)}</p></Card>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <Card icon={Gauge}><p className="text-xs text-muted">Riesgo</p><p className="text-xl font-bold">{Number(cartera.riesgo).toFixed(2)} %</p></Card>
+              <Card icon={TrendingUp}><p className="text-xs text-muted">Rentabilidad</p><p className="text-xl font-bold">{Number(cartera.rentabilidad).toFixed(2)} %</p></Card>
+              <Card icon={PieChart}><p className="text-xs text-muted">Composición</p><p className="text-sm">{composicionTexto(cartera.composicion)}</p></Card>
             </div>
             <div>
-              <div className="h-2 rounded bg-surface overflow-hidden">
-                <div className="h-full bg-brand" style={{ width: `${Math.min(Number(cartera.rentabilidad) || 0, 100)}%` }} />
+              <div className="h-2 overflow-hidden rounded bg-surface">
+                <div className="h-full rounded bg-brand" style={{ width: `${Math.min(Number(cartera.rentabilidad) || 0, 100)}%` }} />
               </div>
-              <p className="text-xs text-muted mt-1">Rentabilidad graficada sobre una escala de 0 a 100 %.</p>
+              <p className="mt-1 text-xs text-muted">Rentabilidad graficada sobre una escala de 0 a 100 %.</p>
             </div>
           </div>
         )}
-      </section>
+      </Card>
 
-      <section id="juntas" className="card">
-        <h2 className="font-bold mb-3">Juntas y aportes</h2>
+      <Card id="juntas" title="Juntas y aportes" subtitle="Aportes registrados y saldo disponible." icon={Users}>
         <ResponsiveTable labels={['Junta', 'Total aportado', 'Saldo actual']} className="w-full">
           <thead><tr><th>Junta</th><th>Total aportado</th><th>Saldo actual</th></tr></thead>
           <tbody>
-            {aportes.length === 0 && <tr><td colSpan="3" className="text-muted">No hay aportes registrados.</td></tr>}
+            {aportes.length === 0 && <TableEmpty colSpan={3} title="Sin aportes" description="No hay aportes registrados." />}
             {aportes.map((a, i) => <tr key={i}><td>Junta {a.junta_id.slice(0, 8)}</td><td>{formatMoney(a.total_aportado)}</td><td>{formatMoney(a.saldo_actual)}</td></tr>)}
           </tbody>
         </ResponsiveTable>
-      </section>
+      </Card>
 
-      <section id="suscripciones" className="card">
-        <h2 className="font-bold mb-3">Suscripciones e instrumentos</h2>
+      <Card id="suscripciones" title="Suscripciones e instrumentos" subtitle="Instrumentos vigentes del titular." icon={Layers}>
         <ResponsiveTable labels={['Instrumento', 'Emisión', 'Vencimiento', 'Monto', 'Saldo']} className="w-full">
           <thead><tr><th>Instrumento</th><th>Emisión</th><th>Vencimiento</th><th>Monto</th><th>Saldo</th></tr></thead>
           <tbody>
-            {suscripciones.length === 0 && <tr><td colSpan="5" className="text-muted">No hay suscripciones registradas.</td></tr>}
+            {suscripciones.length === 0 && <TableEmpty colSpan={5} title="Sin suscripciones" description="No hay suscripciones registradas." />}
             {suscripciones.map(s => <tr key={s.id}><td>{s.tipo}</td><td>{formatDate(s.emision)}</td><td>{formatDate(s.vencimiento)}</td><td>{formatMoney(s.monto)}</td><td>{formatMoney(s.saldo)}</td></tr>)}
           </tbody>
         </ResponsiveTable>
-      </section>
+      </Card>
     </main>
   )
 }

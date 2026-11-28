@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Menu as MenuIcon } from 'lucide-react'
 
 const ITEMS = {
   publico: [
@@ -26,15 +27,6 @@ const ITEMS = {
     { label: 'Suscripciones', to: '/extranet#suscripciones' },
     { label: 'Pagos', to: '/extranet/pagos' },
   ],
-}
-
-function MenuIcon() {
-  return (
-    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
-      stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-      <path d="M4 7h16M4 12h16M4 17h16" />
-    </svg>
-  )
 }
 
 export default function Menu({ entorno, navigate, path }) {
@@ -75,7 +67,7 @@ export default function Menu({ entorno, navigate, path }) {
               type="button"
               onClick={() => go(item.to)}
               aria-current={current(item.to) ? 'page' : undefined}
-              className={`block w-full text-left px-3 py-2 text-sm rounded-md transition-colors ${
+              className={`inline-flex min-h-11 w-full items-center gap-2 px-3 py-2 text-left text-sm rounded-md transition-colors ${
                 current(item.to) ? 'bg-brand-dark font-semibold' : 'hover:bg-brand-dark'
               }`}
             >

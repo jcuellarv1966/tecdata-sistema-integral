@@ -14,8 +14,8 @@ test('portal inmobiliario público muestra ofertas agregadas', async ({ page }) 
 
 test('formulario de contacto valida campos', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByPlaceholder('Nombre')).toBeVisible()
-  await expect(page.getByPlaceholder('Correo')).toBeVisible()
-  await expect(page.getByPlaceholder('Mensaje')).toBeVisible()
+  await expect(page.getByRole('textbox', { name: 'Nombre' })).toBeVisible()
+  await expect(page.getByRole('textbox', { name: 'Correo electrónico' })).toBeVisible()
+  await expect(page.getByRole('textbox', { name: 'Mensaje' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Enviar solicitud' })).toBeVisible()
 })
