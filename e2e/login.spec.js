@@ -19,6 +19,11 @@ test('ruta privada sin sesión redirige al login', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Iniciar sesión' })).toBeVisible()
 })
 
+test('ruta de usuarios sin sesión redirige al login', async ({ page }) => {
+  await page.goto('/intranet/usuarios')
+  await expect(page).toHaveURL(/\/login/)
+})
+
 test('formulario de recuperación de contraseña', async ({ page }) => {
   await page.goto('/login')
   await page.getByRole('button', { name: '¿Olvidó su contraseña?' }).click()

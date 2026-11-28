@@ -1,4 +1,4 @@
-const LABELS = { '/': 'Inicio', '/intranet': 'Intranet', '/extranet': 'Extranet', '/login': 'Acceso', '/auth/callback': 'Acceso' }
+const LABELS = { '/': 'Inicio', '/intranet': 'Intranet', '/intranet/usuarios': 'Usuarios y roles', '/extranet': 'Extranet', '/login': 'Acceso', '/auth/callback': 'Acceso' }
 
 export default function Breadcrumb({ path, navigate }) {
   const segments = path.split('/').filter(Boolean)

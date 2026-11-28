@@ -10,9 +10,10 @@ const ITEMS = {
   ],
   intranet: [
     { label: 'Panel', to: '/intranet' },
-    { label: 'Usuarios', to: '/intranet#usuarios' },
+    { label: 'Usuarios', to: '/intranet/usuarios' },
     { label: 'Documentos', to: '/intranet#documentos' },
-    { label: 'Aprobaciones', to: '/intranet#aprobaciones' },
+    { label: 'Personal', to: '/intranet#personal' },
+    { label: 'Bitácora', to: '/intranet#bitacora' },
   ],
   extranet: [
     { label: 'Panel', to: '/extranet' },

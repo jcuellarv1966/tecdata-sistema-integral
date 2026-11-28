@@ -9,6 +9,7 @@ import Login from './pages/Login.jsx'
 import AuthCallback from './pages/AuthCallback.jsx'
 import ExtranetDashboard from './pages/ExtranetDashboard.jsx'
 import IntranetDashboard from './pages/IntranetDashboard.jsx'
+import Usuarios from './pages/Usuarios.jsx'
 
 export default function App() {
   const [path, setPath] = useState(window.location.pathname)
@@ -44,6 +45,11 @@ export default function App() {
   else if (path === '/intranet') page = (
     <RequireAuth session={session} allow={['admin', 'empleado']} navigate={navigate}>
       <IntranetDashboard />
+    </RequireAuth>
+  )
+  else if (path === '/intranet/usuarios') page = (
+    <RequireAuth session={session} allow={['admin', 'empleado']} navigate={navigate}>
+      <Usuarios />
     </RequireAuth>
   )
   else if (path === '/extranet') page = (
