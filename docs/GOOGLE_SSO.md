@@ -18,4 +18,4 @@ El frontend ya invoca `signInWithOAuth` con flujo **PKCE** y callback en `/auth/
 8. Copiar Client ID y Client Secret al proveedor Google del panel Supabase (o a las variables `GOTRUE_EXTERNAL_GOOGLE_CLIENT_ID` / `GOTRUE_EXTERNAL_GOOGLE_CLIENT_SECRET` del compose).
 9. Verificar que `app_metadata.rol` se asigne a los usuarios autorizados para que el enrutamiento funcione.
 
-> Estado actual: el contenedor `auth` del VPS no tiene configurado el proveedor Google (`SIN_GOOGLE`). La app muestra el botón, pero el flujo no se completará hasta tener las credenciales anteriores.
+> Estado actual: **configurado**. El contenedor `auth` del VPS tiene `GOTRUE_EXTERNAL_GOOGLE_ENABLED=true`, Client ID, Client Secret y `GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI`. La verificación `GET /auth/v1/authorize?provider=google` responde `302` hacia `accounts.google.com` con el `redirect_uri` correcto.
