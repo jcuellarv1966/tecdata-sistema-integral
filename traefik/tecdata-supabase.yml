@@ -1,0 +1,22 @@
+http:
+  routers:
+    tecdata-supabase-router:
+      rule: Host(`tecdtasistemaintegral-supabase-a0f7cc-62-72-8-25.sslip.io`)
+      service: tecdata-supabase-service
+      middlewares:
+        - redirect-to-https
+      entryPoints:
+        - web
+    tecdata-supabase-router-websecure:
+      rule: Host(`tecdtasistemaintegral-supabase-a0f7cc-62-72-8-25.sslip.io`)
+      service: tecdata-supabase-service
+      entryPoints:
+        - websecure
+      tls:
+        certResolver: letsencrypt
+  services:
+    tecdata-supabase-service:
+      loadBalancer:
+        servers:
+          - url: http://tecdtasistemaintegral-supabase-obpzrp-api-gw-1:8000
+        passHostHeader: true
