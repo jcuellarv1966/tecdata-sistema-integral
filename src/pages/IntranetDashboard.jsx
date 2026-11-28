@@ -5,12 +5,15 @@ import { formatDate } from '../lib/format.js'
 export default function IntranetDashboard() {
   const [docs, setDocs] = useState([])
   const [users, setUsers] = useState(0)
+  const [pending, setPending] = useState(0)
 
   useEffect(() => {
     supabase.from('documentos').select('id, tipo, version, vigente, created_at').order('created_at', { ascending: false }).limit(10)
       .then(({ data }) => setDocs(data || []))
     supabase.from('usuarios').select('id', { count: 'exact', head: true })
       .then(({ count }) => setUsers(count || 0))
+    supabase.from('compras').select('id', { count: 'exact', head: true }).in('estado', ['registrada', 'pendiente'])
+      .then(({ count }) => setPending(count || 0))
   }, [])
 
   return (
@@ -19,7 +22,7 @@ export default function IntranetDashboard() {
       <div className="grid sm:grid-cols-3 gap-3">
         <div className="card"><p className="text-xs text-[#6b7779]">Usuarios</p><p className="text-2xl font-bold">{users}</p></div>
         <div className="card"><p className="text-xs text-[#6b7779]">Manuales vigentes</p><p className="text-2xl font-bold">{docs.filter(d => d.vigente).length}</p></div>
-        <div className="card"><p className="text-xs text-[#6b7779]">Aprobaciones pendientes</p><p className="text-2xl font-bold">0</p></div>
+        <div className="card"><p className="text-xs text-[#6b7779]">Aprobaciones pendientes</p><p className="text-2xl font-bold">{pending}</p></div>
       </div>
       <section className="card">
         <h2 className="font-bold mb-3">Gestor documental</h2>
