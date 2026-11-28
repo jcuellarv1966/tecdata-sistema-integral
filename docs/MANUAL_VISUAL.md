@@ -1,0 +1,77 @@
+# Manual visual y guía de componentes · SysTecData
+
+Versión 1.1 · 28 de noviembre de 2026 · Resultado de los Sprints S10–S16.
+
+## 1. Principios
+
+- **Minimalismo:** una idea por tarjeta, mucho espacio en blanco, pocos colores.
+- **Legibilidad:** texto ≥14 px en contenidos y 16 px en campos móviles; contraste WCAG AA.
+- **Consistencia:** un solo componente por tipo de elemento; nada de estilos ad-hoc por página.
+- **Adaptabilidad:** la interfaz se reordena en PC (≥1024 px), tablet (768–1023 px) y móvil (<768 px) sin perder acciones.
+
+## 2. Tokens
+
+Definidos en `src/index.css` (`@theme`) y `src/lib/designTokens.js`.
+
+| Grupo | Valores |
+|---|---|
+| Color | `brand #2F6B68`, `brand-dark #245451`, `accent #A98552`, `ink #1E2A33`, `muted #596467`, `surface #F4F6F5`, `line #D8DEDC` |
+| Semánticos | `success #177245`, `warning #B54708`, `danger #B42318` |
+| Tipografía | Inter · 12 / 14 / 16 / 20 / 24 / 32 px |
+| Espaciado | múltiplos de 4 px: 8, 12, 16, 24, 32 |
+| Radios | tarjeta 12 px, control 8 px, pill 999 px |
+| Sombras | `shadow-card` 0 1px 2px · `shadow-raised` 0 8px 24px |
+| Touch target | 44 px mínimo |
+
+## 3. Componentes
+
+| Componente | Uso | Regla |
+|---|---|---|
+| `Button` | primary / secondary / light / ghost / danger | Mínimo 44 px; soporta `icon`, `loading` y `disabled` |
+| `Card` | contenedor de contenido | Acepta `title`, `subtitle`, `icon`, `thumbnail`, `actions`; aplica elevación suave en hover/foco |
+| `Badge` | estados y etiquetas | Tonos `brand`, `accent`, `neutral`, `success`, `warning`, `danger`; nunca solo color |
+| `Field` (`Input`, `Select`, `Textarea`) | formularios | Etiqueta persistente o `sr-only`, `help`, `error`, `icon`, `trailing` |
+| `EmptyState` / `TableEmpty` | sin datos | Icono o ilustración, titular, descripción y acción opcional |
+| `Skeleton` / `CardSkeleton` / `TableSkeleton` | carga | Reemplaza al estado vacío mientras llegan datos |
+| `Toast` | confirmaciones | `aria-live="polite"`, auto-cierre a 5 s |
+| `ResponsiveTable` | tablas | Tabla en ≥768 px y tarjetas con rótulos por celda en móvil |
+
+### Efecto de tarjetas
+
+Todas las tarjetas usan la clase `.card-hover`: al pasar el cursor o enfocar un control interno se elevan 2 px, aumentan la sombra y el borde se torna verde, con transición de 240 ms. Con `prefers-reduced-motion: reduce` la animación se desactiva.
+
+## 4. Patrones responsive
+
+| Formato | Comportamiento |
+|---|---|
+| < 640 px | Una columna; menú de icono y avatar; tablas en tarjetas; botones de 44 px |
+| 640–1023 px | Menú colapsable, grillas de 2 columnas, formularios en 2 columnas |
+| ≥ 1024 px | Menú completo con `aria-current`, grillas de 3 columnas, ancho máximo 1200 px |
+
+## 5. Imágenes e iconos
+
+- Iconos: `lucide-react` (MIT), trazo 1,75 px, 16/20/24 px, siempre con texto o `aria-label`.
+- Imágenes: 16 WebP autocustodiados en `public/images/` (296 KB), fuentes y licencias en `docs/RECURSOS_GRAFICOS.md`.
+- Reglas: `width`/`height`, `alt` descriptivo o decorativo, `loading="lazy"` salvo la imagen LCP.
+
+## 6. Accesibilidad
+
+- axe WCAG AA en 7 rutas y estados vacíos sin violaciones graves.
+- Recorrido por teclado con foco visible (outline ámbar de 2 px).
+- Sin trampas de foco; `aria-current`, `aria-label`, `role="alert"` y `aria-live` donde corresponde.
+- Residuo menor: etiquetas secundarias de 12 px en badges/migas (sin impacto en axe).
+
+## 7. Cómo extender
+
+1. Usar los componentes del sistema; no crear clases nuevas por página.
+2. Añadir tokens en `designTokens.js` y `@theme` si aparece un color o medida nuevo.
+3. Registrar cualquier imagen nueva en `RECURSOS_GRAFICOS.md`.
+4. Ejecutar antes de publicar:
+
+```bash
+npm run build
+npm test
+npx playwright test --project=chromium
+npm run test:visual
+npm run verify:headers
+```

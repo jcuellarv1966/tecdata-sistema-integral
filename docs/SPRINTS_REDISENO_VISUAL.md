@@ -13,7 +13,7 @@ La secuencia continúa el ciclo funcional S0–S9. Cada sprint dura una semana y
 | S13 | F3.1 Superficies públicas y acceso | 4 | Ejecutado | `S13_CIERRE_UI.md` |
 | S14 | F3.2 Superficies internas | 5 | Ejecutado | `S14_CIERRE_UI.md` |
 | S15 | F4 Accesibilidad y pruebas | 6 | Ejecutado | `S15_CIERRE_UI.md` |
-| S16 | F5 Release y cierre | 7 | Planificado | Depende de S15 |
+| S16 | F5 Release y cierre | 7 | Ejecutado | `ACTA_CIERRE_REDISENO.md` |
 
 ## S10 — Correcciones críticas (ejecutado)
 
@@ -45,7 +45,9 @@ Ver `S15_CIERRE_UI.md`. Incluye axe en estados vacíos, teclado, 24 combinacione
 
 UI-19 axe en 7 rutas y estados vacíos, UI-20 teclado, UI-21 E2E responsive por ruta, UI-22 capturas de regresión. Aceptación: 0 violaciones y ≥35 E2E en verde.
 
-## S16 — Release y cierre (pendiente)
+## S16 — Release y cierre (ejecutado)
+
+Ver `ACTA_CIERRE_REDISENO.md`. Rediseño visual cerrado y publicado como versión 1.1.
 
 UI-23 build y CSP, UI-24 despliegue Dokploy, UI-25 manual visual, UI-26 acta de cierre. Aceptación: HTTPS 200, TLS válido, caché en HIT y acta aprobada.
 

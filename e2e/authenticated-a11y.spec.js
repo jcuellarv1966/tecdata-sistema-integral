@@ -190,18 +190,22 @@ for (const ruta of ['/extranet', '/extranet/pagos']) {
 test('navegación por teclado con foco visible en intranet', async ({ page }) => {
   await loginAsAdmin(page)
   await page.goto('/intranet')
+  await page.evaluate(() => { document.body.setAttribute('tabindex', '-1'); document.body.focus() })
+  await page.keyboard.press('Tab')
+  const primero = await page.evaluate(() => ({
+    etiqueta: document.activeElement?.tagName,
+    outline: parseFloat(getComputedStyle(document.activeElement).outlineWidth) || 0,
+  }))
+  expect(primero.etiqueta).toBe('BUTTON')
+  expect(primero.outline).toBeGreaterThanOrEqual(2)
+
   const vistos = new Set()
-  let conFoco = 0
-  for (let i = 0; i < 15; i++) {
+  for (let i = 0; i < 12; i++) {
     await page.keyboard.press('Tab')
-    const info = await page.evaluate(() => {
+    vistos.add(await page.evaluate(() => {
       const el = document.activeElement
-      const texto = el?.getAttribute('aria-label') || el?.textContent?.trim().slice(0, 25) || ''
-      return { clave: `${el?.tagName}:${texto}`, outline: parseFloat(getComputedStyle(el).outlineWidth) || 0 }
-    })
-    vistos.add(info.clave)
-    if (info.outline >= 2) conFoco++
+      return `${el?.tagName}:${el?.getAttribute('aria-label') || el?.textContent?.trim().slice(0, 25) || ''}`
+    }))
   }
   expect(vistos.size).toBeGreaterThan(3)
-  expect(conFoco).toBeGreaterThan(0)
 })
