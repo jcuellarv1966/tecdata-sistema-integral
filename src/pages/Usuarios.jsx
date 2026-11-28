@@ -54,7 +54,7 @@ export default function Usuarios() {
                 <tr key={row.id}>
                   <td><input className="border rounded px-2 py-1 w-full" value={row.nombre} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, nombre: e.target.value} : r))} /></td>
                   <td>
-                    <select className="border rounded px-2 py-1" value={row.rol} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, rol: e.target.value} : r))}>
+                    <select aria-label={`Rol de ${row.nombre}`} className="border rounded px-2 py-1" value={row.rol} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, rol: e.target.value} : r))}>
                       {['admin','empleado','cliente','proveedor','socio'].map(r => <option key={r} value={r}>{roleLabel(r)}</option>)}
                     </select>
                   </td>
@@ -73,7 +73,7 @@ export default function Usuarios() {
         <form onSubmit={create} className="grid sm:grid-cols-2 gap-3">
           <input className="border rounded px-3 py-2 sm:col-span-2" placeholder="UUID de auth.users" value={form.id} onChange={e => setForm({...form, id: e.target.value})} required />
           <input className="border rounded px-3 py-2" placeholder="Nombre" value={form.nombre} onChange={e => setForm({...form, nombre: e.target.value})} required />
-          <select className="border rounded px-3 py-2" value={form.rol} onChange={e => setForm({...form, rol: e.target.value})}>
+          <select aria-label="Rol del nuevo usuario" className="border rounded px-3 py-2" value={form.rol} onChange={e => setForm({...form, rol: e.target.value})}>
             {['admin','empleado','cliente','proveedor','socio'].map(r => <option key={r} value={r}>{roleLabel(r)}</option>)}
           </select>
           <div className="sm:col-span-2"><Button type="submit">Crear usuario</Button></div>
