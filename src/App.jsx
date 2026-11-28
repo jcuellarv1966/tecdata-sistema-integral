@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { supabase } from './lib/supabaseClient.js'
 import { roleFromSession } from './lib/auth.js'
 import Header from './components/Header.jsx'
+import Breadcrumb from './components/Breadcrumb.jsx'
 import RequireAuth from './components/RequireAuth.jsx'
 import PublicHome from './pages/PublicHome.jsx'
 import Login from './pages/Login.jsx'
@@ -54,9 +55,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      <Header session={session} role={role} navigate={navigate} />
+      <Header session={session} role={role} path={path} navigate={navigate} />
+      <div className="max-w-6xl mx-auto px-5 pt-6">
+        <Breadcrumb path={path} navigate={navigate} />
+      </div>
       {page}
-      <footer className="text-center text-xs text-[#6b7779] py-6">TEC DATA S.A.C. · SysTecData · Horizonte 2030</footer>
+      <footer className="text-center text-xs text-muted py-6">TEC DATA S.A.C. · SysTecData · Horizonte 2030</footer>
     </div>
   )
 }

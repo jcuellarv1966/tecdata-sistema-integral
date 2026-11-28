@@ -58,7 +58,7 @@ export default function Login({ session, navigate }) {
     <main className="max-w-md mx-auto px-5 py-12">
       <div className="card">
         <h1 className="text-2xl font-bold mb-1">Iniciar sesión</h1>
-        <p className="text-sm text-[#6b7779] mb-5">Acceso único con perfil institucional.</p>
+        <p className="text-sm text-muted mb-5">Acceso único con perfil institucional.</p>
         <form onSubmit={signInFlow} className="space-y-3">
           <input className="w-full border rounded px-3 py-2" type="email" placeholder="Correo" value={email} onChange={e => setEmail(e.target.value)} required />
           <input className="w-full border rounded px-3 py-2" type="password" placeholder="Contraseña" value={password} onChange={e => setPassword(e.target.value)} required />

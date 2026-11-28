@@ -37,7 +37,7 @@ export default function MfaPanel({ onSuccess }) {
       {qr && (
         <div className="mb-3">
           <img src={qr} alt="Código QR de autenticación" className="w-40 h-40" />
-          <p className="text-xs text-[#6b7779] mt-1">Escanee con su app de autenticación o use el secreto:</p>
+          <p className="text-xs text-muted mt-1">Escanee con su app de autenticación o use el secreto:</p>
           <code className="text-xs break-all">{secret}</code>
         </div>
       )}

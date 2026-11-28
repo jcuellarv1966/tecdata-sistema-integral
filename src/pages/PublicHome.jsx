@@ -22,23 +22,23 @@ export default function PublicHome({ navigate }) {
 
   return (
     <main className="max-w-5xl mx-auto px-5 py-10 space-y-8">
-      <section className="card">
-        <p className="text-[#a98552] font-semibold text-xs tracking-widest">ALTA TECNOLOGÍA EN INVERSIONES RENTABLES</p>
+      <section id="inicio" className="card">
+        <p className="text-accent-text font-semibold text-xs tracking-widest">ALTA TECNOLOGÍA EN INVERSIONES RENTABLES</p>
         <h1 className="text-3xl font-bold mt-2">{institucion?.razon_social || 'TEC DATA S.A.C.'}</h1>
-        <p className="mt-3 text-[#6b7779]">Información, asesoría e intermediación para PYMES, inversionistas y empresarios.</p>
+        <p className="mt-3 text-muted">Información, asesoría e intermediación para PYMES, inversionistas y empresarios.</p>
         <button onClick={() => navigate('/login')} className="btn-primary mt-5">Ingresar a los portales</button>
       </section>
 
-      <section>
+      <section id="servicios">
         <h2 className="text-xl font-bold mb-3">Productos y servicios</h2>
         <div className="grid sm:grid-cols-2 gap-3">
           {SERVICIOS.map((s) => <div key={s} className="card text-sm">{s}</div>)}
         </div>
       </section>
 
-      <section className="card">
+      <section id="contacto" className="card">
         <h2 className="text-lg font-bold">Contacto</h2>
-        <p className="text-sm text-[#6b7779] mt-1">{institucion?.sede || 'Nuevo Chimbote, Ancash, Perú'}</p>
+        <p className="text-sm text-muted mt-1">{institucion?.sede || 'Nuevo Chimbote, Ancash, Perú'}</p>
       </section>
     </main>
   )
