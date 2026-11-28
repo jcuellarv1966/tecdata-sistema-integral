@@ -1,3 +1,4 @@
+import ResponsiveTable from '../components/ResponsiveTable.jsx'
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabaseClient.js'
 import Card from '../components/Card.jsx'
@@ -41,18 +42,18 @@ export default function Usuarios() {
       <h1 className="text-2xl font-bold">Usuarios y roles</h1>
       <Card>
         <label className="text-sm font-semibold" htmlFor="buscar">Buscar por nombre o rol</label>
-        <input id="buscar" className="w-full border rounded px-3 py-2 mt-1" value={search} onChange={e => setSearch(e.target.value)} placeholder="Nombre o rol" />
+        <input id="buscar" aria-label="Buscar por nombre o rol" className="w-full border rounded px-3 py-2 mt-1" value={search} onChange={e => setSearch(e.target.value)} placeholder="Nombre o rol" />
       </Card>
 
       <Card>
         <h2 className="font-bold mb-3">Listado</h2>
         <div className="overflow-x-auto">
-          <table className="table w-full min-w-[640px]">
+          <ResponsiveTable labels={['Nombre', 'Rol', 'Activo', 'MFA', '']} className="w-full min-w-[640px]">
             <thead><tr><th>Nombre</th><th>Rol</th><th>Activo</th><th>MFA</th><th></th></tr></thead>
             <tbody>
               {visible.map(row => (
                 <tr key={row.id}>
-                  <td><input className="border rounded px-2 py-1 w-full" value={row.nombre} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, nombre: e.target.value} : r))} /></td>
+                  <td><input aria-label={`Nombre de ${row.nombre}`} className="border rounded px-2 py-1 w-full" value={row.nombre} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, nombre: e.target.value} : r))} /></td>
                   <td>
                     <select aria-label={`Rol de ${row.nombre}`} className="border rounded px-2 py-1" value={row.rol} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, rol: e.target.value} : r))}>
                       {['admin','empleado','cliente','proveedor','socio'].map(r => <option key={r} value={r}>{roleLabel(r)}</option>)}
@@ -64,15 +65,15 @@ export default function Usuarios() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </ResponsiveTable>
         </div>
       </Card>
 
       <Card>
         <h2 className="font-bold mb-3">Nuevo usuario</h2>
         <form onSubmit={create} className="grid sm:grid-cols-2 gap-3">
-          <input className="border rounded px-3 py-2 sm:col-span-2" placeholder="UUID de auth.users" value={form.id} onChange={e => setForm({...form, id: e.target.value})} required />
-          <input className="border rounded px-3 py-2" placeholder="Nombre" value={form.nombre} onChange={e => setForm({...form, nombre: e.target.value})} required />
+          <input className="border rounded px-3 py-2 sm:col-span-2" placeholder="UUID de auth.users" aria-label="UUID de auth.users" value={form.id} onChange={e => setForm({...form, id: e.target.value})} required />
+          <input className="border rounded px-3 py-2" placeholder="Nombre" aria-label="Nombre del nuevo usuario" value={form.nombre} onChange={e => setForm({...form, nombre: e.target.value})} required />
           <select aria-label="Rol del nuevo usuario" className="border rounded px-3 py-2" value={form.rol} onChange={e => setForm({...form, rol: e.target.value})}>
             {['admin','empleado','cliente','proveedor','socio'].map(r => <option key={r} value={r}>{roleLabel(r)}</option>)}
           </select>

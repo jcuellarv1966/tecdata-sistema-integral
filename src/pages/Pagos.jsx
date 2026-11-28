@@ -1,3 +1,4 @@
+import ResponsiveTable from '../components/ResponsiveTable.jsx'
 import { useEffect, useState } from 'react'
 import { jsPDF } from 'jspdf'
 import { supabase } from '../lib/supabaseClient.js'
@@ -87,7 +88,7 @@ export default function Pagos({ session }) {
       <section id="facturas" className="card">
         <h2 className="font-bold mb-3">Facturas pendientes</h2>
         <div className="overflow-x-auto">
-          <table className="table w-full min-w-[600px]">
+          <ResponsiveTable labels={['Cliente', 'Importe', 'Estado', '']} className="w-full min-w-[600px]">
             <thead><tr><th>Cliente</th><th>Importe</th><th>Estado</th><th></th></tr></thead>
             <tbody>
               {facturas.filter(f => f.estado !== 'pagada').length === 0 && <tr><td colSpan="4" className="text-muted">No hay facturas pendientes.</td></tr>}
@@ -99,19 +100,19 @@ export default function Pagos({ session }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </ResponsiveTable>
         </div>
       </section>
 
       <section id="comprobantes" className="card">
         <h2 className="font-bold mb-3">Pagos realizados</h2>
-        <table className="table w-full">
+        <ResponsiveTable labels={['Referencia', 'Importe', 'Estado', 'Fecha', '']} className="w-full">
           <thead><tr><th>Referencia</th><th>Importe</th><th>Estado</th><th>Fecha</th><th></th></tr></thead>
           <tbody>
             {pagos.length === 0 && <tr><td colSpan="5" className="text-muted">Aún no hay pagos registrados.</td></tr>}
             {pagos.map(p => <tr key={p.id}><td>{p.referencia?.slice(0, 8) || '—'}</td><td>{formatMoney(p.monto)}</td><td>{p.estado}</td><td>{formatDate(p.created_at)}</td><td><Button variant="secondary" onClick={() => comprobante(p)}>PDF</Button></td></tr>)}
           </tbody>
-        </table>
+        </ResponsiveTable>
       </section>
 
       <section id="transferencias" className="card">
@@ -121,12 +122,12 @@ export default function Pagos({ session }) {
           <input className="border rounded px-3 py-2" type="number" placeholder="Monto" value={form.monto} onChange={e => setForm({...form, monto: e.target.value})} aria-label="Monto de transferencia" />
           <Button type="submit">Solicitar remesa</Button>
         </form>
-        <table className="table w-full">
+        <ResponsiveTable labels={['Destinatario', 'Monto', 'Estado', 'Calificado']} className="w-full">
           <thead><tr><th>Destinatario</th><th>Monto</th><th>Estado</th><th>Calificado</th></tr></thead>
           <tbody>
             {transferencias.map(t => <tr key={t.id}><td>{t.destinatario}</td><td>{formatMoney(t.monto)}</td><td>{t.estado}</td><td>{t.calificado ? 'Sí' : 'No'}</td></tr>)}
           </tbody>
-        </table>
+        </ResponsiveTable>
       </section>
 
       <section id="marketplaces" className="card">
@@ -139,13 +140,13 @@ export default function Pagos({ session }) {
           <input className="border rounded px-3 py-2" placeholder="Contraparte" value={mercado.contraparte} onChange={e => setMercado({...mercado, contraparte: e.target.value})} aria-label="Contraparte" />
           <Button type="submit">Registrar</Button>
         </form>
-        <table className="table w-full">
+        <ResponsiveTable labels={['Tipo', 'Descripción', 'Contraparte', 'Monto', 'Estado']} className="w-full">
           <thead><tr><th>Tipo</th><th>Descripción</th><th>Contraparte</th><th>Monto</th><th>Estado</th></tr></thead>
           <tbody>
             {transacciones.length === 0 && <tr><td colSpan="5" className="text-muted">No hay operaciones registradas.</td></tr>}
             {transacciones.map(t => <tr key={t.id}><td>{t.tipo}</td><td>{t.descripcion}</td><td>{t.contraparte || '—'}</td><td>{formatMoney(t.monto)}</td><td>{t.estado}</td></tr>)}
           </tbody>
-        </table>
+        </ResponsiveTable>
       </section>
     </main>
   )

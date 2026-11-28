@@ -155,3 +155,25 @@ test('aislamiento de facturas entre dos titulares', async ({ request }) => {
     expect(Number(data[0].monto)).toBe(c.esperado)
   }
 })
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }]) {
+  test(`sin desbordamiento y acciones visibles en finanzas a ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await loginAsAdmin(page)
+    await page.goto('/intranet/finanzas')
+    await expect(page.getByRole('heading', { name: 'Operaciones financieras' })).toBeVisible()
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    expect(overflow).toBeLessThanOrEqual(1)
+    const aprobar = page.getByRole('button', { name: 'Aprobar' }).first()
+    if (await aprobar.count()) await expect(aprobar).toBeVisible()
+  })
+}
+
+test('formulario público de contacto registra la solicitud', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel('Nombre').fill('Auditoría UI')
+  await page.getByLabel('Correo electrónico').fill('auditoria@demo.local')
+  await page.getByLabel('Mensaje').fill('Verificación del formulario tras la corrección F0.')
+  await page.getByRole('button', { name: 'Enviar solicitud' }).click()
+  await expect(page.getByText(/Gracias. Registramos su solicitud/)).toBeVisible()
+})

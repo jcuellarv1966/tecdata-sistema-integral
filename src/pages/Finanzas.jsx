@@ -1,3 +1,4 @@
+import ResponsiveTable from '../components/ResponsiveTable.jsx'
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabaseClient.js'
 import Card from '../components/Card.jsx'
@@ -55,21 +56,24 @@ export default function Finanzas() {
       <section id="aprobaciones" className="card">
         <h2 className="font-bold mb-3">Aprobaciones pendientes</h2>
         <div className="overflow-x-auto">
-          <table className="table w-full min-w-[640px]">
+          <ResponsiveTable labels={['Concepto', 'Centro', 'Monto', 'Acciones']} className="w-full min-w-[640px]">
             <thead><tr><th>Concepto</th><th>Centro</th><th>Monto</th><th>Acciones</th></tr></thead>
             <tbody>
               {aprobaciones.length === 0 && <tr><td colSpan="4" className="text-muted">No hay aprobaciones pendientes.</td></tr>}
               {aprobaciones.map(a => (
                 <tr key={a.id}>
-                  <td>Compra {a.id.slice(0, 8)}</td><td>{a.centro_costo}</td><td>{formatMoney(a.monto)}</td>
-                  <td className="flex gap-2">
-                    <Button onClick={() => decidir(a, 'aprobada')}>Aprobar</Button>
-                    <Button variant="secondary" onClick={() => decidir(a, 'rechazada')}>Rechazar</Button>
+                  <td><div><span className="font-medium">Compra registrada</span><span className="block text-xs text-muted">Ref. {a.id.slice(0, 8)}</span></div></td>
+                  <td>{a.centro_costo}</td><td>{formatMoney(a.monto)}</td>
+                  <td>
+                    <div className="flex flex-wrap gap-2">
+                      <Button onClick={() => decidir(a, 'aprobada')}>Aprobar</Button>
+                      <Button variant="secondary" onClick={() => decidir(a, 'rechazada')}>Rechazar</Button>
+                    </div>
                   </td>
                 </tr>
               ))}
             </tbody>
-          </table>
+          </ResponsiveTable>
         </div>
       </section>
 
@@ -86,26 +90,26 @@ export default function Finanzas() {
         <div className="grid sm:grid-cols-3 gap-3 mb-4">
           {resumen.map(r => <Card key={r.tipo}><p className="text-xs text-muted">{r.tipo}</p><p className="font-bold">{formatMoney(r.total)}</p><p className="text-xs text-muted">{r.operaciones} operaciones</p></Card>)}
         </div>
-        <table className="table w-full">
+        <ResponsiveTable labels={['Tipo', 'Concepto', 'Monto', 'Fecha']} className="w-full">
           <thead><tr><th>Tipo</th><th>Concepto</th><th>Monto</th><th>Fecha</th></tr></thead>
           <tbody>
             {caja.length === 0 && <tr><td colSpan="4" className="text-muted">Sin movimientos registrados.</td></tr>}
             {caja.map(c => <tr key={c.id}><td><Badge tone={c.tipo === 'ingreso' ? 'brand' : 'accent'}>{c.tipo}</Badge></td><td>{c.concepto}</td><td>{formatMoney(c.monto)}</td><td>{formatDate(c.created_at)}</td></tr>)}
           </tbody>
-        </table>
+        </ResponsiveTable>
       </section>
 
       <section id="asientos" className="card">
         <h2 className="font-bold mb-3">Asientos y cierre contable</h2>
         <p className="text-sm text-muted mb-3">Saldo de asientos: <strong>{formatMoney(totalAsientos)}</strong>. Meta de cierre: 5 días hábiles.</p>
         <div className="overflow-x-auto">
-          <table className="table w-full min-w-[640px]">
+          <ResponsiveTable labels={['Cuenta', 'Operación', 'Cargo', 'Abono', 'Fecha']} className="w-full min-w-[640px]">
             <thead><tr><th>Cuenta</th><th>Operación</th><th>Cargo</th><th>Abono</th><th>Fecha</th></tr></thead>
             <tbody>
               {asientos.length === 0 && <tr><td colSpan="5" className="text-muted">No hay asientos registrados.</td></tr>}
               {asientos.map(a => <tr key={a.id}><td>{a.cuenta_contable}</td><td>{a.operacion_id.slice(0, 8)}</td><td>{formatMoney(a.cargo)}</td><td>{formatMoney(a.abono)}</td><td>{formatDate(a.created_at)}</td></tr>)}
             </tbody>
-          </table>
+          </ResponsiveTable>
         </div>
       </section>
 

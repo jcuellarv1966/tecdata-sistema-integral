@@ -1,3 +1,4 @@
+import ResponsiveTable from '../components/ResponsiveTable.jsx'
 import { useEffect, useState } from 'react'
 import { jsPDF } from 'jspdf'
 import { supabase } from '../lib/supabaseClient.js'
@@ -14,6 +15,15 @@ export default function ExtranetDashboard({ session }) {
   const [suscripciones, setSuscripciones] = useState([])
   const [error, setError] = useState('')
   const [filtro, setFiltro] = useState('')
+
+  const composicionTexto = (valor) => {
+    let obj = valor
+    if (typeof valor === 'string') {
+      try { obj = JSON.parse(valor) } catch { return 'Sin detalle' }
+    }
+    if (!obj || typeof obj !== 'object') return 'Sin detalle'
+    return Object.entries(obj).map(([k, v]) => `${k}: ${v} %`).join(' · ')
+  }
 
   useEffect(() => {
     if (!session?.user?.id) return
@@ -66,7 +76,7 @@ export default function ExtranetDashboard({ session }) {
         <h2 className="font-bold mb-3">Mis documentos y facturas</h2>
         <input className="w-full sm:w-64 border rounded px-3 py-2 mb-3" placeholder="Filtrar por estado o importe" value={filtro} onChange={e => setFiltro(e.target.value)} aria-label="Filtrar facturas" />
         <div className="overflow-x-auto">
-          <table className="table w-full min-w-[600px]">
+          <ResponsiveTable labels={['Cliente', 'Estado', 'Importe', 'Fecha', 'PDF']} className="w-full min-w-[600px]">
             <thead><tr><th>Cliente</th><th>Estado</th><th>Importe</th><th>Fecha</th><th>PDF</th></tr></thead>
             <tbody>
               {visibles.length === 0 && <tr><td colSpan="5" className="text-muted">No hay facturas registradas para su cuenta.</td></tr>}
@@ -80,19 +90,19 @@ export default function ExtranetDashboard({ session }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </ResponsiveTable>
         </div>
       </section>
 
       <section id="cuentas" className="card">
         <h2 className="font-bold mb-3">Presupuestos y cuentas</h2>
-        <table className="table w-full">
+        <ResponsiveTable labels={['Concepto', 'Estado', 'Monto']} className="w-full">
           <thead><tr><th>Concepto</th><th>Estado</th><th>Monto</th></tr></thead>
           <tbody>
             {cuentas.length === 0 && <tr><td colSpan="3" className="text-muted">No hay cuentas registradas.</td></tr>}
             {cuentas.map(c => <tr key={c.id}><td>{c.concepto}</td><td>{c.estado}</td><td>{formatMoney(c.monto)}</td></tr>)}
           </tbody>
-        </table>
+        </ResponsiveTable>
       </section>
 
       <section id="portafolio" className="card">
@@ -103,7 +113,7 @@ export default function ExtranetDashboard({ session }) {
             <div className="grid sm:grid-cols-3 gap-3">
               <Card><p className="text-xs text-muted">Riesgo</p><p className="text-xl font-bold">{Number(cartera.riesgo).toFixed(2)} %</p></Card>
               <Card><p className="text-xs text-muted">Rentabilidad</p><p className="text-xl font-bold">{Number(cartera.rentabilidad).toFixed(2)} %</p></Card>
-              <Card><p className="text-xs text-muted">Composición</p><p className="text-sm">{JSON.stringify(cartera.composicion)}</p></Card>
+              <Card><p className="text-xs text-muted">Composición</p><p className="text-sm">{composicionTexto(cartera.composicion)}</p></Card>
             </div>
             <div>
               <div className="h-2 rounded bg-surface overflow-hidden">
@@ -117,24 +127,24 @@ export default function ExtranetDashboard({ session }) {
 
       <section id="juntas" className="card">
         <h2 className="font-bold mb-3">Juntas y aportes</h2>
-        <table className="table w-full">
+        <ResponsiveTable labels={['Junta', 'Total aportado', 'Saldo actual']} className="w-full">
           <thead><tr><th>Junta</th><th>Total aportado</th><th>Saldo actual</th></tr></thead>
           <tbody>
             {aportes.length === 0 && <tr><td colSpan="3" className="text-muted">No hay aportes registrados.</td></tr>}
             {aportes.map((a, i) => <tr key={i}><td>Junta {a.junta_id.slice(0, 8)}</td><td>{formatMoney(a.total_aportado)}</td><td>{formatMoney(a.saldo_actual)}</td></tr>)}
           </tbody>
-        </table>
+        </ResponsiveTable>
       </section>
 
       <section id="suscripciones" className="card">
         <h2 className="font-bold mb-3">Suscripciones e instrumentos</h2>
-        <table className="table w-full">
+        <ResponsiveTable labels={['Instrumento', 'Emisión', 'Vencimiento', 'Monto', 'Saldo']} className="w-full">
           <thead><tr><th>Instrumento</th><th>Emisión</th><th>Vencimiento</th><th>Monto</th><th>Saldo</th></tr></thead>
           <tbody>
             {suscripciones.length === 0 && <tr><td colSpan="5" className="text-muted">No hay suscripciones registradas.</td></tr>}
             {suscripciones.map(s => <tr key={s.id}><td>{s.tipo}</td><td>{formatDate(s.emision)}</td><td>{formatDate(s.vencimiento)}</td><td>{formatMoney(s.monto)}</td><td>{formatMoney(s.saldo)}</td></tr>)}
           </tbody>
-        </table>
+        </ResponsiveTable>
       </section>
     </main>
   )

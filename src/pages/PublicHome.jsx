@@ -1,5 +1,6 @@
+import ResponsiveTable from '../components/ResponsiveTable.jsx'
 import { useEffect, useState } from 'react'
-import { publicSupabase } from '../lib/supabaseClient.js'
+import { supabase, publicSupabase } from '../lib/supabaseClient.js'
 import Badge from '../components/Badge.jsx'
 import Card from '../components/Card.jsx'
 import Button from '../components/Button.jsx'
@@ -88,7 +89,7 @@ export default function PublicHome({ navigate }) {
       <section id="mercado">
         <h2 className="text-xl font-bold mb-3">Información de mercado</h2>
         <Card>
-          <table className="table w-full">
+          <ResponsiveTable labels={['Instrumento', 'Valor', 'Variación', 'Fecha']} className="w-full">
             <thead><tr><th>Instrumento</th><th>Valor</th><th>Variación</th><th>Fecha</th></tr></thead>
             <tbody>
               {cotizaciones.map((c, i) => (
@@ -98,7 +99,7 @@ export default function PublicHome({ navigate }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </ResponsiveTable>
         </Card>
       </section>
 
@@ -106,10 +107,10 @@ export default function PublicHome({ navigate }) {
         <h2 className="text-lg font-bold">Contacto</h2>
         <p className="text-sm text-muted mt-1">{institucion?.sede || 'Nuevo Chimbote, Ancash, Perú'}</p>
         <form onSubmit={enviar} className="grid sm:grid-cols-2 gap-3 mt-4">
-          <input className="border rounded px-3 py-2" placeholder="Nombre" value={form.nombre} onChange={e => setForm({...form, nombre: e.target.value})} required />
-          <input className="border rounded px-3 py-2" type="email" placeholder="Correo" value={form.email} onChange={e => setForm({...form, email: e.target.value})} required />
-          <input className="border rounded px-3 py-2 sm:col-span-2" placeholder="Motivo" value={form.motivo} onChange={e => setForm({...form, motivo: e.target.value})} />
-          <textarea className="border rounded px-3 py-2 sm:col-span-2" placeholder="Mensaje" rows="3" value={form.mensaje} onChange={e => setForm({...form, mensaje: e.target.value})} required />
+          <input className="border rounded px-3 py-2" placeholder="Nombre" aria-label="Nombre" value={form.nombre} onChange={e => setForm({...form, nombre: e.target.value})} required />
+          <input className="border rounded px-3 py-2" type="email" placeholder="Correo" aria-label="Correo electrónico" value={form.email} onChange={e => setForm({...form, email: e.target.value})} required />
+          <input className="border rounded px-3 py-2 sm:col-span-2" placeholder="Motivo" aria-label="Motivo" value={form.motivo} onChange={e => setForm({...form, motivo: e.target.value})} />
+          <textarea className="border rounded px-3 py-2 sm:col-span-2" placeholder="Mensaje" aria-label="Mensaje" rows="3" value={form.mensaje} onChange={e => setForm({...form, mensaje: e.target.value})} required />
           <div className="sm:col-span-2">
             <Button type="submit" disabled={sending}>{sending ? 'Enviando…' : 'Enviar solicitud'}</Button>
             {error && <p className="text-red-700 text-sm mt-2" role="alert">{error}</p>}

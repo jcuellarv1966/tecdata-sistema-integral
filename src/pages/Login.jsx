@@ -60,8 +60,8 @@ export default function Login({ session, navigate }) {
         <h1 className="text-2xl font-bold mb-1">Iniciar sesión</h1>
         <p className="text-sm text-muted mb-5">Acceso único con perfil institucional.</p>
         <form onSubmit={signInFlow} className="space-y-3">
-          <input className="w-full border rounded px-3 py-2" type="email" placeholder="Correo" value={email} onChange={e => setEmail(e.target.value)} required />
-          <input className="w-full border rounded px-3 py-2" type="password" placeholder="Contraseña" value={password} onChange={e => setPassword(e.target.value)} required />
+          <input className="w-full border rounded px-3 py-2" type="email" placeholder="Correo" aria-label="Correo electrónico" value={email} onChange={e => setEmail(e.target.value)} required />
+          <input className="w-full border rounded px-3 py-2" type="password" placeholder="Contraseña" aria-label="Contraseña" value={password} onChange={e => setPassword(e.target.value)} required />
           {error && <p className="text-red-700 text-sm" role="alert">{error}</p>}
           {notice && <p className="text-[#2f6b68] text-sm">{notice}</p>}
           <button className="btn-primary w-full" disabled={loading}>{loading ? 'Ingresando…' : 'Ingresar'}</button>
@@ -73,7 +73,7 @@ export default function Login({ session, navigate }) {
           </button>
           {showRecovery && (
             <form onSubmit={recover} className="mt-3 flex gap-2">
-              <input className="flex-1 border rounded px-3 py-2" type="email" placeholder="Su correo" value={email} onChange={e => setEmail(e.target.value)} required />
+              <input className="flex-1 border rounded px-3 py-2" type="email" placeholder="Su correo" aria-label="Correo para recuperación" value={email} onChange={e => setEmail(e.target.value)} required />
               <button className="btn-secondary">Enviar</button>
             </form>
           )}

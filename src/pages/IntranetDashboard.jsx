@@ -1,3 +1,4 @@
+import ResponsiveTable from '../components/ResponsiveTable.jsx'
 import { useEffect, useState } from 'react'
 import { jsPDF } from 'jspdf'
 import { supabase } from '../lib/supabaseClient.js'
@@ -65,26 +66,26 @@ export default function IntranetDashboard() {
         <h2 className="font-bold mb-3">Gestor documental</h2>
         <form onSubmit={upload} className="flex flex-wrap gap-2 mb-4">
           <input type="file" onChange={e => setFile(e.target.files[0])} className="text-sm" aria-label="Archivo a cargar" />
-          <input className="border rounded px-3 py-2" value={tipo} onChange={e => setTipo(e.target.value)} placeholder="Tipo de documento" />
+          <input className="border rounded px-3 py-2" value={tipo} onChange={e => setTipo(e.target.value)} placeholder="Tipo de documento" aria-label="Tipo de documento" />
           <Button type="submit">Cargar versión 1</Button>
         </form>
         {error && <p className="text-red-700 text-sm" role="alert">{error}</p>}
         {notice && <p className="text-brand text-sm">{notice}</p>}
         <div className="overflow-x-auto">
-          <table className="table w-full min-w-[560px]">
+          <ResponsiveTable labels={['Tipo', 'Versión', 'Vigente', 'Fecha']} className="w-full min-w-[560px]">
             <thead><tr><th>Tipo</th><th>Versión</th><th>Vigente</th><th>Fecha</th></tr></thead>
             <tbody>
               {docs.length === 0 && <tr><td colSpan="4" className="text-muted">Aún no hay documentos cargados.</td></tr>}
               {docs.map(d => <tr key={d.id}><td>{d.tipo}</td><td>v{d.version}</td><td>{d.vigente ? 'Sí' : 'No'}</td><td>{formatDate(d.created_at)}</td></tr>)}
             </tbody>
-          </table>
+          </ResponsiveTable>
         </div>
       </section>
 
       <section id="personal" className="card">
         <h2 className="font-bold mb-3">Personal y boletas</h2>
         <div className="overflow-x-auto">
-          <table className="table w-full min-w-[640px]">
+          <ResponsiveTable labels={['Nombre', 'Documento', 'Remuneración', '']} className="w-full min-w-[640px]">
             <thead><tr><th>Nombre</th><th>Documento</th><th>Remuneración</th><th></th></tr></thead>
             <tbody>
               {personal.map(p => (
@@ -94,18 +95,18 @@ export default function IntranetDashboard() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </ResponsiveTable>
         </div>
       </section>
 
       <section id="bitacora" className="card">
         <h2 className="font-bold mb-3">Bitácora de acciones</h2>
-        <table className="table w-full">
+        <ResponsiveTable labels={['Acción', 'Entorno', 'Resultado', 'Fecha']} className="w-full">
           <thead><tr><th>Acción</th><th>Entorno</th><th>Resultado</th><th>Fecha</th></tr></thead>
           <tbody>
             {bitacora.map(b => <tr key={b.id}><td>{b.accion}</td><td><Badge tone="neutral">{b.entorno}</Badge></td><td>{b.resultado}</td><td>{formatDate(b.fecha)}</td></tr>)}
           </tbody>
-        </table>
+        </ResponsiveTable>
       </section>
     </main>
   )
