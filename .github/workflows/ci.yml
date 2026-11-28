@@ -29,7 +29,9 @@ jobs:
         run: npm test
 
       - name: Production build
-        run: npm run build
+        run: |
+          npm run build
+          test -f dist/images/hero-oficina.webp || { echo "Faltan recursos gráficos en dist/"; exit 1; }
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium

@@ -21,3 +21,4 @@
 - `npm test` → 5 pruebas unitarias.
 - Playwright → **32 pruebas E2E en verde**, incluida `recursos gráficos locales cargan y usan carga diferida`.
 - Revisión visual en PC (1440 px) y móvil (390 px): imágenes nítidas, sin desbordamiento y con carga diferida.
+- Corrección de despliegue: el `Dockerfile` ahora copia `public/`, sin lo cual la imagen devolvía el fallback SPA (`text/html`). CI verifica `dist/images/hero-oficina.webp` tras el build; `docker build` validado con 7 imágenes dentro de la imagen final.

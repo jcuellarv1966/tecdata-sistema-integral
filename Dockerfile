@@ -7,6 +7,7 @@ RUN npm ci
 
 COPY index.html vite.config.js ./
 COPY src ./src
+COPY public ./public
 COPY deploy/nginx.conf ./deploy/nginx.conf
 
 ARG VITE_SUPABASE_URL
