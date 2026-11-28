@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { supabase } from '../lib/supabaseClient.js'
+import { publicSupabase } from '../lib/supabaseClient.js'
 import Badge from '../components/Badge.jsx'
 import Card from '../components/Card.jsx'
 import Button from '../components/Button.jsx'
@@ -28,11 +28,11 @@ export default function PublicHome({ navigate }) {
   const [sending, setSending] = useState(false)
 
   useEffect(() => {
-    supabase.from('institucion').select('razon_social, sede').limit(1).maybeSingle()
+    publicSupabase.from('institucion').select('razon_social, sede').limit(1).maybeSingle()
       .then(({ data }) => setInstitucion(data))
-    supabase.from('v_ofertas_publicas').select('titulo, ubicacion, tipo, precio').limit(6)
+    publicSupabase.from('v_ofertas_publicas').select('titulo, ubicacion, tipo, precio').limit(6)
       .then(({ data }) => setInmuebles(data || []))
-    supabase.from('v_cotizaciones_publicas').select('instrumento, valor, variacion, fecha').limit(6)
+    publicSupabase.from('v_cotizaciones_publicas').select('instrumento, valor, variacion, fecha').limit(6)
       .then(({ data }) => setCotizaciones(data || []))
   }, [])
 

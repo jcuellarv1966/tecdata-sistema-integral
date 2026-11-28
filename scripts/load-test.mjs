@@ -1,15 +1,19 @@
 // Prueba de carga simple: 500 peticiones concurrentes contra Supabase REST.
 // Uso: node scripts/load-test.mjs [total] [concurrencia]
 import { readFileSync } from 'node:fs'
+import { Agent, setGlobalDispatcher } from 'undici'
 
 const env = {}
 for (const line of readFileSync('.env', 'utf8').split('\n')) {
   const i = line.indexOf('=')
   if (i > 0 && !line.startsWith('#')) env[line.slice(0, i)] = line.slice(i + 1)
 }
-const url = `${env.VITE_SUPABASE_URL.replace(/\/$/, '')}/rest/v1/institucion?select=id&limit=1`
+const base = (process.env.LOAD_URL || env.VITE_PUBLIC_SUPABASE_URL || env.VITE_SUPABASE_URL).replace(/\/$/, '')
+const url = `${base}/rest/v1/institucion?select=id&limit=1`
 const total = Number(process.argv[2] || 500)
 const concurrency = Number(process.argv[3] || 500)
+const sockets = Number(process.env.SOCKETS || 50)
+setGlobalDispatcher(new Agent({ pipelining: 0, keepAliveTimeout: 10000, maxSockets: sockets }))
 
 let next = 0
 let ok = 0
@@ -26,7 +30,7 @@ async function worker() {
         signal: AbortSignal.timeout(15000),
       })
       if (res.ok) ok++; else errors++
-    } catch { errors++ }
+    } catch (e) { errors++; if (errors === 1) console.error('primer_error=', e?.message || String(e), e?.cause?.message || '') }
     latencies.push(performance.now() - start)
   }
 }
