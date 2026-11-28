@@ -4,6 +4,8 @@ const ITEMS = {
   publico: [
     { label: 'Inicio', to: '/' },
     { label: 'Servicios', to: '/#servicios' },
+    { label: 'Inmuebles', to: '/#inmuebles' },
+    { label: 'Mercado', to: '/#mercado' },
     { label: 'Contacto', to: '/#contacto' },
   ],
   intranet: [
