@@ -37,16 +37,16 @@ const DESTACADOS = [
 ]
 
 const SERVICIOS = [
-  { label: 'Planes de negocios y estudios de factibilidad', icon: BriefcaseBusiness },
-  { label: 'Corretaje de inmuebles', icon: Home },
-  { label: 'Asesoría en inversiones financieras', icon: LineChart },
-  { label: 'Gestión de cartera de inversiones', icon: Landmark },
-  { label: 'Oferta de participaciones en Fondo de Inversiones', icon: Coins },
-  { label: 'Pagarés, letras de cambio e instrumentos de mesa de dinero', icon: Banknote },
-  { label: 'Organización y gestión de juntas de efectivo', icon: Users },
-  { label: 'Líneas de crédito para capital de trabajo', icon: Landmark },
-  { label: 'Oferta de criptomonedas', icon: Bitcoin },
-  { label: 'Transferencias monetarias', icon: ArrowLeftRight },
+  { label: 'Planes de negocios y estudios de factibilidad', icon: BriefcaseBusiness, image: '/images/servicio-01.webp' },
+  { label: 'Corretaje de inmuebles', icon: Home, image: '/images/servicio-02.webp' },
+  { label: 'Asesoría en inversiones financieras', icon: LineChart, image: '/images/servicio-inversiones.webp' },
+  { label: 'Gestión de cartera de inversiones', icon: Landmark, image: '/images/servicio-03.webp' },
+  { label: 'Oferta de participaciones en Fondo de Inversiones', icon: Coins, image: '/images/servicio-04.webp' },
+  { label: 'Pagarés, letras de cambio e instrumentos de mesa de dinero', icon: Banknote, image: '/images/servicio-05.webp' },
+  { label: 'Organización y gestión de juntas de efectivo', icon: Users, image: '/images/servicio-06.webp' },
+  { label: 'Líneas de crédito para capital de trabajo', icon: Landmark, image: '/images/servicio-07.webp' },
+  { label: 'Oferta de criptomonedas', icon: Bitcoin, image: '/images/servicio-08.webp' },
+  { label: 'Transferencias monetarias', icon: ArrowLeftRight, image: '/images/servicio-09.webp' },
 ]
 
 export default function PublicHome({ navigate }) {
@@ -130,8 +130,8 @@ export default function PublicHome({ navigate }) {
       <section id="servicios">
         <h2 className="mb-3 text-xl font-bold">Productos y servicios</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          {SERVICIOS.map(({ label, icon }) => (
-            <Card key={label} className="flex items-center gap-3 text-sm" icon={icon}>{label}</Card>
+          {SERVICIOS.map(({ label, icon, image }) => (
+            <Card key={label} className="flex items-center gap-3 text-sm" icon={icon} thumbnail={image}>{label}</Card>
           ))}
         </div>
       </section>

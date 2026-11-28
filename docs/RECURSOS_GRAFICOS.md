@@ -1,25 +1,66 @@
-# Recursos gráficos · SysTecData
+# Recursos gráficos y fuentes libres validadas · SysTecData
 
-Las imágenes se descargan de **Unsplash** (Unsplash License: uso gratuito, incluido uso comercial; la atribución es opcional), se convierten a **WebP** y se autocustodian en `public/images/`. No se usa hotlinking: el navegador solo solicita archivos del propio dominio, por lo que la CSP vigente (`img-src 'self' data: https:`) no necesita cambios.
+Fecha de validación: **28/11/2026**. Las páginas oficiales y las URL de imagen se verificaron con petición HTTP real (`200` y `content-type: image/jpeg` en las candidatas).
 
-| Archivo | Uso | Fuente original | Dimensiones | Peso |
-|---|---|---|---:|---:|
-| `hero-oficina.webp` | Cabecera de la portada | `https://images.unsplash.com/photo-1497366216548-37526070297c` | 1280×560 | 26,3 KB |
-| `inmueble-1.webp` | Oferta de tipo Vivienda | `https://images.unsplash.com/photo-1560448204-e02f11c3d0e2` | 800×480 | 24,5 KB |
-| `inmueble-2.webp` | Oferta de tipo Comercial | `https://images.unsplash.com/photo-1441986300917-64674bd600d8` | 800×480 | 40,6 KB |
-| `inmueble-3.webp` | Oferta de tipo Terreno | `https://images.unsplash.com/photo-1500382017468-9049fed747ef` | 800×480 | 34,3 KB |
-| `servicio-inversiones.webp` | Destacado de inversiones | `https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3` | 800×500 | 16,3 KB |
-| `servicio-inmuebles.webp` | Destacado inmobiliario | `https://images.unsplash.com/photo-1486406146926-c627a92ad1ab` | 800×500 | 53,5 KB |
-| `estado-vacio.webp` | Ilustración de estado vacío | `https://images.unsplash.com/photo-1497366754035-f200968a6e72` | 480×360 | 13,1 KB |
+## 1. Fuentes evaluadas
 
-## Reglas de uso
+| Fuente | Licencia / condiciones | Validación | Recomendación para SysTecData |
+|---|---|---|---|
+| **Unsplash** | Unsplash License: uso gratuito y comercial, sin atribución obligatoria. Las *API Guidelines* (actualizadas 27/07/2026) exigen atribución solo cuando se usa la API con hotlinking | `images.unsplash.com` → 200 `image/jpeg` | **Fuente principal**. Descargar la imagen, convertirla a WebP y autocustodiarla; así no aplican las reglas de hotlinking de la API |
+| **Pexels** | Pexels License: gratuito, sin atribución obligatoria, se permite modificar; no vender copias sin alterar ni usar marcas/personas de forma engañosa | `pexels.com/license/` → 200 | **Fuente secundaria** compatible; misma política de descarga y optimización |
+| **Pixabay** | Content License: gratuito, sin atribución obligatoria, se permite modificar; prohíbe venta standalone, uso ilícito o con marcas | `pixabay.com/service/license/` → 200 | Alternativa válida; útil para ilustraciones/vectores |
+| **Openverse** | Agrega obras CC y dominio público de >800 M de elementos; **no verifica licencias individuales**, hay que comprobar cada archivo | `openverse.org/about` → 200 | Solo para casos puntuales que requieran CC BY/CC0 con atribución |
+| **Wikimedia Commons** | Cada archivo tiene su propia licencia (CC BY, CC BY-SA, GFDL, dominio público); puede exigir atribución, enlace a licencia o compartir igual | `Commons:Reusing_content_outside_Wikimedia` → 200 (editado 02/11/2026) | No recomendado para este proyecto: la gestión de atribución por archivoaumenta la carga operativa |
 
-- Convertir a WebP con calidad 76 antes de versionar; peso objetivo < 150 KB por archivo (cumplido en los 7).
-- Declarar `width` y `height` para evitar desplazamiento de layout (CLS).
-- `loading="lazy"` en todas salvo la imagen de cabecera, que usa `fetchPriority="high"` por ser LCP.
-- `alt` descriptivo cuando la imagen comunica información; `alt=""` y `aria-hidden="true"` cuando es decorativa.
-- Para sustituir una imagen, actualizar esta tabla con la nueva fuente y licencia.
+**Decisión:** mantener Unsplash como fuente única del catálogo activo por consistencia visual y simplicidad de licencia. Pexels y Pixabay quedan aprobadas como fuentes de reemplazo; Openverse/Commons se reservan para necesidades específicas.
 
-## Iconografía
+## 2. Criterios de consistencia
 
-Los iconos son vectoriales y no requieren registro de licencia de imagen: se usa `lucide-react` (licencia MIT) con trazo de 1,75 px y tamaños 16/20/24 px, siempre acompañados de texto o `aria-label`.
+- Misma fuente y estilo: fotografía corporativa/documental de oficinas, finanzas, inmuebles y reuniones.
+- Tonos neutros y claros que no compitan con la paleta `#2F6B68` / `#A98552`.
+- Miniaturas cuadradas de 240×240 para tarjetas de servicios; imágenes de cabecera y destacados en 1280×560 y 800×500.
+- WebP calidad 76, `<150 KB` por archivo, `width`/`height` explícitos y `loading="lazy"` (excepto la imagen LCP).
+- Autocustodio en `public/images/`: sin hotlinking, sin dependencia externa y sin cambios en la CSP (`img-src 'self'`).
+
+## 3. Catálogo activo
+
+### Cabecera y destacados
+
+| Archivo | Uso | Fuente | Tamaño |
+|---|---|---|---:|
+| `hero-oficina.webp` | Cabecera de portada | `photo-1497366216548-37526070297c` | 26,3 KB |
+| `servicio-inversiones.webp` | Destacado de inversiones y tarjeta de asesoría | `photo-1611974789855-9c2a0a7236a3` | 16,3 KB |
+| `servicio-inmuebles.webp` | Destacado inmobiliario | `photo-1486406146926-c627a92ad1ab` | 53,5 KB |
+| `estado-vacio.webp` | Ilustración de estados vacíos | `photo-1497366754035-f200968a6e72` | 13,1 KB |
+
+### Ofertas inmobiliarias
+
+| Archivo | Uso | Fuente | Tamaño |
+|---|---|---|---:|
+| `inmueble-1.webp` | Vivienda | `photo-1560448204-e02f11c3d0e2` | 24,5 KB |
+| `inmueble-2.webp` | Comercial | `photo-1441986300917-64674bd600d8` | 40,6 KB |
+| `inmueble-3.webp` | Terreno | `photo-1500382017468-9049fed747ef` | 34,3 KB |
+
+### Tarjetas de productos y servicios
+
+| Archivo | Tarjeta | Fuente | Tamaño |
+|---|---|---|---:|
+| `servicio-01.webp` | Planes de negocios y factibilidad | `photo-1554224155-6726b3ff858f` | 5,8 KB |
+| `servicio-02.webp` | Corretaje de inmuebles | `photo-1560518883-ce09059eeffa` | 4,4 KB |
+| `servicio-03.webp` | Gestión de cartera | `photo-1460925895917-afdab827c52f` | 5,6 KB |
+| `servicio-04.webp` | Fondo de inversiones | `photo-1522071820081-009f0129c71c` | 8,3 KB |
+| `servicio-05.webp` | Pagarés y letras de cambio | `photo-1554224154-26032ffc0d07` | 4,3 KB |
+| `servicio-06.webp` | Juntas de efectivo | `photo-1454165804606-c3d57bc86b40` | 5,9 KB |
+| `servicio-07.webp` | Líneas de crédito | `photo-1553729459-efe14ef6055d` | 7,3 KB |
+| `servicio-08.webp` | Criptomonedas | `photo-1621761191319-c6fb62004040` | 3,6 KB |
+| `servicio-09.webp` | Transferencias monetarias | `photo-1563013544-824ae1b704d3` | 3,6 KB |
+
+Total del catálogo: **16 archivos / 296 KB**.
+
+## 4. Reglas de mantenimiento
+
+1. Para sustituir una imagen, usar una fuente de la tabla 1, verificar HTTP 200 y registrar ID/licencia en este documento.
+2. Convertir a WebP antes de versionar; peso objetivo <150 KB.
+3. Verificar que la imagen no muestre marcas o personas reconocibles en contexto comercial sensible.
+4. Si se usa Openverse/Commons, añadir una columna de atribución con autor, licencia y enlace.
+5. El comando `npm run test:visual` comprueba que las imágenes cargan y que no hay desbordamiento en los tres formatos.
