@@ -12,7 +12,7 @@ La secuencia continúa el ciclo funcional S0–S9. Cada sprint dura una semana y
 | S12 | F2 Recursos gráficos | 3 | Ejecutado | `399a093`, `c35bdbe` |
 | S13 | F3.1 Superficies públicas y acceso | 4 | Ejecutado | `S13_CIERRE_UI.md` |
 | S14 | F3.2 Superficies internas | 5 | Ejecutado | `S14_CIERRE_UI.md` |
-| S15 | F4 Accesibilidad y pruebas | 6 | Planificado | Depende de S14 |
+| S15 | F4 Accesibilidad y pruebas | 6 | Ejecutado | `S15_CIERRE_UI.md` |
 | S16 | F5 Release y cierre | 7 | Planificado | Depende de S15 |
 
 ## S10 — Correcciones críticas (ejecutado)
@@ -39,7 +39,9 @@ Ver `S14_CIERRE_UI.md`. Incluye estados de carga, validación por fila, confirma
 
 UI-15 intranet, UI-16 usuarios, UI-17 finanzas, UI-18c KPIs. Aceptación: mismos criterios visuales y navegación por teclado sin saltos en tablas convertidas.
 
-## S15 — Accesibilidad y pruebas (pendiente)
+## S15 — Accesibilidad y pruebas (ejecutado)
+
+Ver `S15_CIERRE_UI.md`. Incluye axe en estados vacíos, teclado, 24 combinaciones ruta/formato y capturas de regresión.
 
 UI-19 axe en 7 rutas y estados vacíos, UI-20 teclado, UI-21 E2E responsive por ruta, UI-22 capturas de regresión. Aceptación: 0 violaciones y ≥35 E2E en verde.
 

@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "test:load": "node scripts/load-test.mjs 500 500"
+    "test:load": "node scripts/load-test.mjs 500 500",
+    "test:visual": "node scripts/visual-capture.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.0",
