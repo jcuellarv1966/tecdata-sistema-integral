@@ -1,6 +1,6 @@
 import { supabase } from '../lib/supabaseClient.js'
 
-export default function Header({ session, profile, navigate }) {
+export default function Header({ session, role, navigate }) {
   const logout = async () => {
     await supabase.auth.signOut()
     navigate('/')
@@ -18,8 +18,8 @@ export default function Header({ session, profile, navigate }) {
           </button>
         ) : (
           <>
-            <span className="hidden sm:inline">{profile?.nombre || session.user.email}</span>
-            <button onClick={() => navigate(profile?.rol === 'admin' || profile?.rol === 'empleado' ? '/intranet' : '/extranet')} className="rounded border border-white/70 px-3 py-1">
+            <span className="hidden sm:inline">{session.user.email}</span>
+            <button onClick={() => navigate(['admin', 'empleado'].includes(role) ? '/intranet' : '/extranet')} className="rounded border border-white/70 px-3 py-1">
               Mi cuenta
             </button>
             <button onClick={logout} className="rounded bg-white text-[#2f6b68] px-3 py-1 font-semibold">

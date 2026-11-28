@@ -1,15 +1,18 @@
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from './lib/supabaseClient.js'
+import { roleFromSession } from './lib/auth.js'
 import Header from './components/Header.jsx'
+import RequireAuth from './components/RequireAuth.jsx'
 import PublicHome from './pages/PublicHome.jsx'
 import Login from './pages/Login.jsx'
+import AuthCallback from './pages/AuthCallback.jsx'
 import ExtranetDashboard from './pages/ExtranetDashboard.jsx'
 import IntranetDashboard from './pages/IntranetDashboard.jsx'
 
 export default function App() {
   const [path, setPath] = useState(window.location.pathname)
   const [session, setSession] = useState(null)
-  const [profile, setProfile] = useState(null)
+  const [ready, setReady] = useState(false)
 
   const navigate = useCallback((to) => {
     window.history.pushState({}, '', to)
@@ -23,26 +26,35 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSession(data.session))
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session)
+      setReady(true)
+    })
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, s) => setSession(s))
     return () => subscription.unsubscribe()
   }, [])
 
-  useEffect(() => {
-    if (!session?.user?.id) { setProfile(null); return }
-    supabase.from('usuarios').select('nombre, rol').eq('id', session.user.id).maybeSingle()
-      .then(({ data }) => setProfile(data))
-  }, [session])
+  if (!ready) return <div className="min-h-screen bg-[#f4f6f5]" />
 
+  const role = roleFromSession(session)
   let page
-  if (path === '/login') page = <Login navigate={navigate} />
-  else if (path === '/extranet') page = session ? <ExtranetDashboard session={session} /> : <Login navigate={navigate} />
-  else if (path === '/intranet') page = session ? <IntranetDashboard /> : <Login navigate={navigate} />
+  if (path === '/auth/callback') page = <AuthCallback navigate={navigate} />
+  else if (path === '/login') page = <Login session={session} navigate={navigate} />
+  else if (path === '/intranet') page = (
+    <RequireAuth session={session} allow={['admin', 'empleado']} navigate={navigate}>
+      <IntranetDashboard />
+    </RequireAuth>
+  )
+  else if (path === '/extranet') page = (
+    <RequireAuth session={session} navigate={navigate}>
+      <ExtranetDashboard session={session} />
+    </RequireAuth>
+  )
   else page = <PublicHome navigate={navigate} />
 
   return (
     <div className="min-h-screen">
-      <Header session={session} profile={profile} navigate={navigate} />
+      <Header session={session} role={role} navigate={navigate} />
       {page}
       <footer className="text-center text-xs text-[#6b7779] py-6">TEC DATA S.A.C. · SysTecData · Horizonte 2030</footer>
     </div>
