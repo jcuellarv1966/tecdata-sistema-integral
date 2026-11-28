@@ -46,4 +46,4 @@ Evidencia: `_Documentos_Ciclo_Software/Evidencia_UI/`
 | F4 Accesibilidad y pruebas | ≥30 E2E + axe | 0 violaciones; 100% de acciones alcanzables |
 | F5 Despliegue y cierre | Release visual 1.1 | HTTPS 200 y acta de cierre |
 
-**Estado:** plan y fuentes de imágenes aprobados el 28/11/2026. F0 y F1 ejecutados y verificados; ver `F0_CIERRE_UI.md` y `F1_CIERRE_UI.md`. F2–F5 quedan para las siguientes iteraciones.
+**Estado:** plan y fuentes de imágenes aprobados el 28/11/2026. F0, F1 y F2 ejecutados y verificados; ver `F0_CIERRE_UI.md`, `F1_CIERRE_UI.md` y `F2_CIERRE_UI.md`. F3–F5 quedan para las siguientes iteraciones.

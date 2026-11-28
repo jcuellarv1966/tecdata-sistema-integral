@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   ArrowLeftRight, Banknote, Bitcoin, BriefcaseBusiness, Building2,
-  CircleAlert, Coins, Home, Inbox, Landmark, LineChart, LogIn, Mail, Send,
+  CircleAlert, Coins, Home, Landmark, LineChart, LogIn, Mail, Send,
   Sparkles, TrendingDown, TrendingUp, Users,
 } from 'lucide-react'
 import { supabase, publicSupabase } from '../lib/supabaseClient.js'
@@ -13,6 +13,27 @@ import { Input, Textarea } from '../components/Field.jsx'
 import ResponsiveTable from '../components/ResponsiveTable.jsx'
 import { useToast } from '../components/Toast.jsx'
 import { formatMoney } from '../lib/format.js'
+
+const IMG_INMUEBLE = {
+  Vivienda: '/images/inmueble-1.webp',
+  Comercial: '/images/inmueble-2.webp',
+  Terreno: '/images/inmueble-3.webp',
+}
+
+const DESTACADOS = [
+  {
+    title: 'Inversiones con propósito',
+    text: 'Estructuramos carteras y opciones de financiamiento para PYMES e inversionistas.',
+    image: '/images/servicio-inversiones.webp',
+    alt: 'Gráfico de inversiones financieras',
+  },
+  {
+    title: 'Soluciones inmobiliarias',
+    text: 'Corretaje, tasación y gestión de propiedades con acompañamiento integral.',
+    image: '/images/servicio-inmuebles.webp',
+    alt: 'Edificios de oficinas',
+  },
+]
 
 const SERVICIOS = [
   { label: 'Planes de negocios y estudios de factibilidad', icon: BriefcaseBusiness },
@@ -66,13 +87,34 @@ export default function PublicHome({ navigate }) {
 
   return (
     <main className="max-w-5xl mx-auto px-5 py-10 space-y-8">
-      <section id="inicio" className="rounded-card border border-line bg-white p-6 shadow-sm">
-        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-text">
-          <Sparkles aria-hidden="true" className="h-4 w-4" />Alta tecnología en inversiones rentables
-        </p>
-        <h1 className="mt-2 text-3xl font-bold text-ink">{institucion?.razon_social || 'TEC DATA S.A.C.'}</h1>
-        <p className="mt-3 text-muted">Información, asesoría e intermediación para PYMES, inversionistas y empresarios.</p>
-        <Button className="mt-5" icon={LogIn} onClick={() => navigate('/login')}>Ingresar a los portales</Button>
+      <section id="inicio" className="grid gap-6 rounded-card border border-line bg-white p-6 shadow-sm md:grid-cols-[1.35fr_1fr] md:items-center">
+        <div>
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-text">
+            <Sparkles aria-hidden="true" className="h-4 w-4" />Alta tecnología en inversiones rentables
+          </p>
+          <h1 className="mt-2 text-3xl font-bold text-ink">{institucion?.razon_social || 'TEC DATA S.A.C.'}</h1>
+          <p className="mt-3 text-muted">Información, asesoría e intermediación para PYMES, inversionistas y empresarios.</p>
+          <Button className="mt-5" icon={LogIn} onClick={() => navigate('/login')}>Ingresar a los portales</Button>
+        </div>
+        <img
+          src="/images/hero-oficina.webp"
+          alt="Oficinas corporativas de TEC DATA"
+          width="1280" height="560" fetchPriority="high"
+          className="h-40 w-full rounded-control object-cover md:h-48"
+        />
+      </section>
+
+      <section aria-label="Áreas de atención" className="grid gap-4 sm:grid-cols-2">
+        {DESTACADOS.map((item) => (
+          <article key={item.title} className="overflow-hidden rounded-card border border-line bg-white shadow-sm">
+            <img src={item.image} alt={item.alt} width="800" height="500" loading="lazy"
+              className="h-40 w-full object-cover" />
+            <div className="p-4">
+              <h3 className="font-semibold text-ink">{item.title}</h3>
+              <p className="mt-1 text-sm text-muted">{item.text}</p>
+            </div>
+          </article>
+        ))}
       </section>
 
       <section id="servicios">
@@ -89,11 +131,17 @@ export default function PublicHome({ navigate }) {
         <div className="grid gap-3 sm:grid-cols-3">
           {inmuebles.length === 0 && (
             <div className="sm:col-span-3 rounded-card border border-line bg-white">
-              <EmptyState icon={Inbox} title="Sin ofertas publicadas" description="Las propiedades disponibles se mostrarán aquí." />
+              <EmptyState image="/images/estado-vacio.webp" title="Sin ofertas publicadas" description="Las propiedades disponibles se mostrarán aquí." />
             </div>
           )}
           {inmuebles.map((inm, i) => (
             <Card key={i}>
+              <img
+                src={IMG_INMUEBLE[inm.tipo] || '/images/inmueble-1.webp'}
+                alt={`${inm.tipo} en ${inm.ubicacion || 'Nuevo Chimbote'}`}
+                width="800" height="480" loading="lazy"
+                className="mb-3 h-32 w-full rounded-control object-cover"
+              />
               <Badge tone="brand" icon={Building2}>{inm.tipo}</Badge>
               <h3 className="mt-2 font-semibold">{inm.titulo}</h3>
               <p className="text-xs text-muted">{inm.ubicacion}</p>

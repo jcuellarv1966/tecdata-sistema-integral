@@ -19,3 +19,15 @@ test('formulario de contacto valida campos', async ({ page }) => {
   await expect(page.getByRole('textbox', { name: 'Mensaje' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Enviar solicitud' })).toBeVisible()
 })
+
+test('recursos gráficos locales cargan y usan carga diferida', async ({ page }) => {
+  await page.goto('/')
+  const hero = page.getByAltText('Oficinas corporativas de TEC DATA')
+  await expect(hero).toBeVisible()
+  expect(await hero.evaluate(img => img.naturalWidth)).toBeGreaterThan(0)
+
+  const images = await page.locator('img[src^="/images/"]').evaluateAll(imgs =>
+    imgs.map(img => ({ src: img.getAttribute('src'), lazy: img.getAttribute('loading') })))
+  expect(images.length).toBeGreaterThanOrEqual(3)
+  expect(images.filter(i => i.src !== '/images/hero-oficina.webp').every(i => i.lazy === 'lazy')).toBe(true)
+})
