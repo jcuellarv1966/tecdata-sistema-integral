@@ -10,8 +10,7 @@
 | Repositorio | `jcuellarv1966/tecdata-sistema-integral`, rama `main` |
 | Proveedor GitHub | GitHub App de Dokploy instalada en la cuenta (autoDeploy activo) |
 | Build | `Dockerfile` (Node 24 → nginx:alpine), `buildType=dockerfile` |
-| Dominio Dokploy | `https://systecdata-dokploy-62-72-8-25.sslip.io` (TLS Let's Encrypt) |
-| Dominio canonical | `https://systecdata-62-72-8-25.sslip.io` |
+| Dominio canonical | `https://systecdata-62-72-8-25.sslip.io` (único dominio activo, TLS Let's Encrypt) |
 
 ## Flujo automático
 
@@ -42,6 +41,6 @@ Para revertir, se usa la pestaña de despliegues de la aplicación en Dokploy y 
 ## Verificación
 
 - `docker build` validado en el VPS con los mismos `buildArgs`.
-- Dominio Dokploy responde `200` con TLS válido.
 - Dominio canonical responde `200` con TLS válido tras la migración.
+- El dominio temporal `systecdata-dokploy-62-72-8-25.sslip.io` se eliminó: responde `404` y ya no aparece en la pestaña *Domains* de Dokploy.
 - AutoDeploy: `true`; `triggerType: push`; `sourceType: github`.
