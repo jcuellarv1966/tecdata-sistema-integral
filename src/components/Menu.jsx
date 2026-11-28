@@ -45,7 +45,7 @@ export default function Menu({ entorno, navigate }) {
       <ul className={`${open ? 'flex' : 'hidden'} sm:flex flex-col sm:flex-row gap-2 sm:gap-4 absolute sm:static top-full right-0 sm:right-auto mt-2 sm:mt-0 bg-brand sm:bg-transparent p-2 sm:p-0 rounded z-20`}>
         {items.map(item => (
           <li key={item.label}>
-            <button onClick={() => go(item.to)} className="block px-2 py-1 text-sm text-white hover:bg-brand-dark sm:hover:underline rounded">
+            <button onClick={() => go(item.to)} className="block px-2 py-1 text-sm text-white hover:bg-brand-dark focus-visible:bg-brand-dark rounded">
               {item.label}
             </button>
           </li>
