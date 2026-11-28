@@ -189,3 +189,9 @@ for (const width of [390, 768, 1440]) {
     expect(pequeños).toBe(0)
   })
 }
+
+test('callback acepta sesión enviada en el hash', async ({ page }) => {
+  const s = makeSession()
+  await page.goto(`/auth/callback#access_token=${encodeURIComponent(s.access_token)}&refresh_token=${encodeURIComponent(s.refresh_token)}`)
+  await expect(page).toHaveURL(/\/intranet/)
+})
