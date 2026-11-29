@@ -11,8 +11,10 @@ export const marca = {
 export const secciones = [
   { id: 'cabecera', titulo: 'Cabecera', proposito: 'Identidad y navegación' },
   { id: 'inicio', titulo: 'TEC DATA S.A.C.', proposito: 'Comunicar el valor en 10 segundos' },
+  { id: 'about', titulo: 'Quiénes somos', proposito: 'Presentar la institución' },
   { id: 'propuesta', titulo: 'Por qué TEC DATA', proposito: 'Generar confianza' },
   { id: 'servicios', titulo: 'Servicios', proposito: 'Ordenar la oferta' },
+  { id: 'proyectos', titulo: 'Proyectos', proposito: 'Mostrar casos públicos agregados' },
   { id: 'inmuebles', titulo: 'Portal inmobiliario', proposito: 'Mostrar ofertas públicas' },
   { id: 'mercado', titulo: 'Información de mercado', proposito: 'Contextualizar cifras' },
   { id: 'contacto', titulo: 'Contacto', proposito: 'Convertir la visita' },
@@ -21,7 +23,9 @@ export const secciones = [
 
 export const navegacion = [
   { etiqueta: 'Inicio', to: '/' },
+  { etiqueta: 'Nosotros', to: '/#about' },
   { etiqueta: 'Servicios', to: '/#servicios' },
+  { etiqueta: 'Proyectos', to: '/#proyectos' },
   { etiqueta: 'Inmuebles', to: '/#inmuebles' },
   { etiqueta: 'Mercado', to: '/#mercado' },
   { etiqueta: 'Contacto', to: '/#contacto' }

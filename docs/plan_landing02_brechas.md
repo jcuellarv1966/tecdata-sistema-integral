@@ -14,7 +14,7 @@ Se verificaron título, autor, fecha, capítulos, descripción y comentarios del
 |---:|---|---|---|---|---|
 | 1 | Project Intro | 0:00 | Cubierto | Documentos corporativos y del ciclo de software aprobados | Conservar |
 | 2 | Project Setup | 3:29 | Cubierto | React + Vite + Tailwind 4, tokens en `designTokens.js` | Conservar |
-| 3 | Header | 19:29 | Cubierto | S19: logo compacto, 5 anclas, botón de acceso, menú móvil | Conservar |
+| 3 | Header | 19:29 | Cubierto | S19: logo compacto y botón de acceso; 5 anclas iniciales, ampliadas a 7 por R-05 revisada | Conservar y ampliar |
 | 4 | Hero | 33:48 | Cubierto | S19: LCP, lema, H1 y dos CTA; S21: preload de imagen | Conservar y medir |
 | 5 | About | 50:46 | **Nuevo** | La misión y visión existen solo en documentos internos | Implementar en S23 |
 | 6 | Services | 1:05:30 | Cubierto | S20: 10 servicios agrupados en 3 áreas | Conservar |

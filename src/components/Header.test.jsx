@@ -17,9 +17,9 @@ describe('cabecera de la landing (UT-19-01)', () => {
     expect(screen.getByText('TEC DATA')).toBeTruthy()
   })
 
-  it('ofrece cinco anclas públicas y marca la sección actual', () => {
+  it('ofrece siete anclas públicas y marca la sección actual (R-05)', () => {
     renderHeader()
-    ;['Inicio', 'Servicios', 'Inmuebles', 'Mercado', 'Contacto'].forEach((etiqueta) => {
+    ;['Inicio', 'Nosotros', 'Servicios', 'Proyectos', 'Inmuebles', 'Mercado', 'Contacto'].forEach((etiqueta) => {
       expect(screen.getByRole('button', { name: etiqueta })).toBeTruthy()
     })
     expect(screen.getByRole('button', { name: 'Inicio' }).getAttribute('aria-current')).toBe('page')

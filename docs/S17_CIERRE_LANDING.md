@@ -46,6 +46,10 @@
 2. La distinción entre catálogo comercial público y datos privados debe quedar explícita en el inventario.
 3. El copy de confirmación del formulario no debe prometer correo mientras las credenciales externas sigan pendientes.
 
+## Actualización de la regla R-05
+
+Tras el Sprint 23 se revisó R-05 para permitir **hasta siete etiquetas de primer nivel** (antes cinco). El mapa vigente registra diez secciones y siete anclas; los valores de este acta corresponden al estado original del Sprint 17.
+
 ## Estado
 
 **Cerrado.** Siguiente sprint: S18 — Sistema visual y activos.  

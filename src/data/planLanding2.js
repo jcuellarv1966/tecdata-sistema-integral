@@ -24,7 +24,7 @@ export const CAPITULOS_VIDEO = [
     minuto: '19:29',
     estado: 'cubierto',
     destino: 'Cabecera de la landing 1.2',
-    evidencia: 'Sprint S19: logo, 5 anclas, botón de acceso y menú móvil'
+    evidencia: 'Sprint S19: logo y botón de acceso; 7 anclas tras revisar R-05'
   },
   {
     id: 4,

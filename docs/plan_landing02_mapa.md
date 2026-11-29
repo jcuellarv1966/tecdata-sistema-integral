@@ -64,7 +64,7 @@
 ## Reglas comunes
 
 1. No se modifica intranet ni extranet.
-2. Las cinco anclas públicas y el botón de acceso único se conservan.
+2. Las siete anclas públicas permitidas por R-05 y el botón de acceso único se conservan.
 3. Toda imagen nueva debe verificarse y registrarse en `RECURSOS_GRAFICOS.md`.
 4. Cada sprint cierra con build, Prettier, Vitest, Playwright, capturas y verificación de cabeceras.
 5. Si una sección no tiene contenido aprobado, se publica con estado vacío elegante.

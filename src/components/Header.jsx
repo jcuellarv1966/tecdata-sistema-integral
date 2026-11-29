@@ -47,7 +47,7 @@ export default function Header({ session, role, path, navigate }) {
           )
         ) : (
           <>
-            <div className="hidden lg:flex items-center gap-2 min-w-0">
+            <div className="hidden xl:flex items-center gap-2 min-w-0">
               <span className="text-sm text-white/80 truncate max-w-44" title={session.user.email}>
                 {session.user.email}
               </span>
@@ -59,7 +59,7 @@ export default function Header({ session, role, path, navigate }) {
               </Button>
             </div>
 
-            <div className="relative lg:hidden">
+            <div className="relative xl:hidden">
               <button
                 type="button"
                 aria-label="Abrir menú de cuenta"

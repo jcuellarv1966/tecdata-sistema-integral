@@ -20,7 +20,9 @@ import {
 const ITEMS = {
   publico: [
     { label: 'Inicio', to: '/', icon: Home },
+    { label: 'Nosotros', to: '/#about', icon: Users },
     { label: 'Servicios', to: '/#servicios', icon: BriefcaseBusiness },
+    { label: 'Proyectos', to: '/#proyectos', icon: Layers },
     { label: 'Inmuebles', to: '/#inmuebles', icon: Building2 },
     { label: 'Mercado', to: '/#mercado', icon: TrendingUp },
     { label: 'Contacto', to: '/#contacto', icon: Mail }
@@ -69,7 +71,7 @@ export default function Menu({ entorno, navigate, path }) {
         aria-expanded={open}
         aria-controls="menu-principal"
         onClick={() => setOpen(!open)}
-        className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-md border border-white/60 text-white transition-colors duration-200 hover:bg-brand-strong"
+        className="xl:hidden inline-flex items-center justify-center h-11 w-11 rounded-md border border-white/60 text-white transition-colors duration-200 hover:bg-brand-strong"
       >
         <MenuIcon />
       </button>
@@ -79,12 +81,12 @@ export default function Menu({ entorno, navigate, path }) {
           tabIndex={-1}
           aria-label="Cerrar menú de navegación"
           onClick={() => setOpen(false)}
-          className="fixed inset-x-0 top-[68px] bottom-0 z-20 bg-ink/20 lg:hidden"
+          className="fixed inset-x-0 top-[68px] bottom-0 z-20 bg-ink/20 xl:hidden"
         />
       )}
       <ul
         id="menu-principal"
-        className={`${open ? 'flex' : 'hidden'} lg:flex flex-col lg:flex-row gap-1 lg:gap-3 fixed lg:static left-3 sm:left-4 lg:left-auto w-1/2 sm:w-80 lg:w-auto top-[72px] lg:top-auto bg-brand lg:bg-transparent p-3 lg:p-0 rounded-md shadow-lg lg:shadow-none z-30 max-h-[70vh] overflow-y-auto overscroll-contain`}
+        className={`${open ? 'flex' : 'hidden'} xl:flex flex-col xl:flex-row gap-1 xl:gap-3 fixed xl:static left-3 sm:left-4 xl:left-auto w-1/2 sm:w-80 xl:w-auto top-[72px] xl:top-auto bg-brand xl:bg-transparent p-3 xl:p-0 rounded-md shadow-lg xl:shadow-none z-30 max-h-[70vh] overflow-y-auto overscroll-contain`}
       >
         {items.map(({ label, to, icon: ItemIcon }) => (
           <li key={label}>

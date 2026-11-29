@@ -55,6 +55,10 @@
 2. Elevar la tipografía mínima a 14 px es seguro si se aplica de forma sistemática y se verifica con el reporte visual.
 3. Mantener el `alt` y la ruta de la imagen LCP evita regresiones en las pruebas de recursos gráficos.
 
+## Actualización de la regla R-05
+
+La cabecera se entregó con cinco anclas en S19. R-05 se revisó posteriormente para permitir **siete etiquetas** y en el Sprint 23 se añadieron «Nosotros» y «Proyectos», manteniendo el botón de acceso único y el foco visible.
+
 ## Estado
 
 **Cerrado.** Siguiente sprint: S20 — Servicios, inmuebles y mercado.  

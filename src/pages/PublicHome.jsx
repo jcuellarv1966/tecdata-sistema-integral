@@ -23,6 +23,7 @@ import { formatMoney } from '../lib/format.js'
 import { slugify } from '../lib/slug.js'
 import { DESTACADOS, serviciosPorGrupo } from '../data/servicios.js'
 import { contacto, cta, hero, pillares } from '../data/landingCopy.js'
+import { about } from '../data/landingAbout.js'
 import { claseVariacion, tendenciaVariacion } from '../lib/mercado.js'
 import { datosContactoValidos } from '../lib/contacto.js'
 
@@ -158,21 +159,41 @@ export default function PublicHome({ navigate }) {
         />
       </section>
 
-      <section id="propuesta" aria-labelledby="titulo-propuesta">
-        <h2 id="titulo-propuesta" className="mb-3 text-xl font-bold">
-          Por qué TEC DATA
-        </h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {pillares.map(({ titulo, descripcion }, index) => {
-            const Icono = [BriefcaseBusiness, Building2, TrendingUp][index]
-            return (
-              <article key={titulo} className="rounded-card border border-line bg-brand-soft p-4">
-                <Icono aria-hidden="true" className="h-6 w-6 text-brand" />
-                <h3 className="mt-2 font-semibold text-ink">{titulo}</h3>
-                <p className="mt-1 text-sm text-muted">{descripcion}</p>
+      <section id="about" aria-labelledby="titulo-about" className="space-y-6">
+        <div className="grid gap-6 lg:grid-cols-[4fr_8fr] lg:items-start">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-widest text-accent-text">{about.eyebrow}</p>
+            <h2 id="titulo-about" className="mt-2 text-2xl font-bold text-ink">
+              {about.titulo}
+            </h2>
+            <p className="mt-3 text-sm text-muted">{about.descripcion}</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {about.bloques.map(({ titulo, texto }) => (
+              <article key={titulo} className="rounded-card border border-line bg-white p-4">
+                <h3 className="font-semibold text-brand">{titulo}</h3>
+                <p className="mt-1 text-sm text-muted">{texto}</p>
               </article>
-            )
-          })}
+            ))}
+          </div>
+        </div>
+
+        <div id="propuesta" aria-labelledby="titulo-propuesta">
+          <h2 id="titulo-propuesta" className="mb-3 text-xl font-bold">
+            Por qué TEC DATA
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {pillares.map(({ titulo, descripcion }, index) => {
+              const Icono = [BriefcaseBusiness, Building2, TrendingUp][index]
+              return (
+                <article key={titulo} className="rounded-card border border-line bg-brand-soft p-4">
+                  <Icono aria-hidden="true" className="h-6 w-6 text-brand" />
+                  <h3 className="mt-2 font-semibold text-ink">{titulo}</h3>
+                  <p className="mt-1 text-sm text-muted">{descripcion}</p>
+                </article>
+              )
+            })}
+          </div>
         </div>
       </section>
 

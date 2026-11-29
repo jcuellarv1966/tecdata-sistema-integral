@@ -9,31 +9,35 @@
 |---:|---|---|---|---|
 | 1 | `cabecera` | Cabecera | Identidad y navegación | — |
 | 2 | `inicio` | Hero | Comunicar el valor en 10 segundos | `/` |
-| 3 | `propuesta` | Por qué TEC DATA | Generar confianza con tres pilares | — |
-| 4 | `servicios` | Servicios | Ordenar los 10 servicios en tres grupos | `/#servicios` |
-| 5 | `inmuebles` | Portal inmobiliario | Mostrar tres ofertas agregadas | `/#inmuebles` |
-| 6 | `mercado` | Información de mercado | Contextualizar tres cotizaciones | `/#mercado` |
-| 7 | `contacto` | Contacto | Convertir la visita en solicitud | `/#contacto` |
-| 8 | `pie` | Pie institucional | Legal, acceso y cierre de marca | — |
+| 3 | `about` | Quiénes somos | Presentar misión, visión 2030 y sede | `/#about` |
+| 4 | `propuesta` | Por qué TEC DATA | Generar confianza con tres pilares | — |
+| 5 | `servicios` | Servicios | Ordenar los 10 servicios en tres grupos | `/#servicios` |
+| 6 | `proyectos` | Proyectos | Mostrar casos públicos agregados | `/#proyectos` |
+| 7 | `inmuebles` | Portal inmobiliario | Mostrar tres ofertas agregadas | `/#inmuebles` |
+| 8 | `mercado` | Información de mercado | Contextualizar tres cotizaciones | `/#mercado` |
+| 9 | `contacto` | Contacto | Convertir la visita en solicitud | `/#contacto` |
+| 10 | `pie` | Pie institucional | Legal, acceso y cierre de marca | — |
 
-## 2. Navegación principal (5 etiquetas)
+## 2. Navegación principal (7 etiquetas)
 
 | Etiqueta | Destino | Icono Lucide |
 |---|---|---|
 | Inicio | `/` | `Home` |
+| Nosotros | `/#about` | `Users` |
 | Servicios | `/#servicios` | `BriefcaseBusiness` |
+| Proyectos | `/#proyectos` | `Layers` |
 | Inmuebles | `/#inmuebles` | `Building2` |
 | Mercado | `/#mercado` | `TrendingUp` |
 | Contacto | `/#contacto` | `Mail` |
 
-El botón **Acceder** permanece una sola vez en la cabecera global (R-01). Las secciones 3, 6 y 8 se alcanzan por desplazamiento y por enlaces del pie.
+El botón **Acceder** permanece una sola vez en la cabecera global (R-01). La regla R-05 permite hasta siete etiquetas de primer nivel; el resto de secciones se alcanza por desplazamiento y por enlaces del pie.
 
 ## 3. Reglas de navegación aplicadas
 
 | Regla | Aplicación |
 |---|---|
 | R-01 | Un único botón de inicio de sesión en la cabecera global. |
-| R-05 | Cinco etiquetas de primer nivel; el resto se agrupa en el pie. |
+| R-05 | Hasta siete etiquetas de primer nivel; el resto se agrupa en el pie. |
 | R-06 | Profundidad máxima de una página; sin rutas de segundo nivel en la landing. |
 | R-09 | Ninguna ruta pública enlaza directamente con una pantalla de intranet o extranet; «Acceder» abre el login. |
 | R-10 | Navegación operable por teclado, foco visible y estado de sección activa con `aria-current`. |
@@ -41,7 +45,7 @@ El botón **Acceder** permanece una sola vez en la cabecera global (R-01). Las s
 ## 4. Flujo de la página
 
 ```
-Cabecera → Hero → Propuesta de valor → Servicios → Inmuebles → Mercado → Contacto → Pie
+Cabecera → Hero → Quiénes somos → Propuesta de valor → Servicios → Proyectos → Inmuebles → Mercado → Contacto → Pie
 ```
 
 - **CTA primario:** «Solicitar información» → `#contacto`.
@@ -59,7 +63,7 @@ Cabecera → Hero → Propuesta de valor → Servicios → Inmuebles → Mercado
 
 ## 6. Criterios de aceptación del mapa
 
-1. Ocho secciones con IDs únicos y anclas funcionales.
-2. Cinco etiquetas de menú, todas con longitud ≤ 5 palabras.
+1. Diez secciones con IDs únicos y anclas funcionales.
+2. Siete etiquetas de menú como máximo, todas con longitud ≤ 5 palabras.
 3. Cero enlaces directos a intranet o extranet.
 4. Recorrido de teclado sin trampas y foco visible en los tres formatos.

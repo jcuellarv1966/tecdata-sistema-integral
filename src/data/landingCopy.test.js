@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { cta, contacto, hero, marca, navegacion, pie, pillares, secciones } from './landingCopy.js'
 
 describe('landing copy · estructura (UT-17-01)', () => {
-  it('define ocho secciones con identificadores únicos', () => {
-    expect(secciones).toHaveLength(8)
-    expect(new Set(secciones.map((s) => s.id)).size).toBe(8)
+  it('define diez secciones con identificadores únicos', () => {
+    expect(secciones).toHaveLength(10)
+    expect(new Set(secciones.map((s) => s.id)).size).toBe(10)
     secciones.forEach((s) => {
       expect(s.id).toBeTruthy()
       expect(s.titulo).toBeTruthy()
@@ -32,10 +32,10 @@ describe('landing copy · contenido público (UT-17-02)', () => {
 })
 
 describe('landing copy · navegación y CTA (UT-17-03)', () => {
-  it('mantiene cinco etiquetas cortas y destinos únicos', () => {
-    expect(navegacion).toHaveLength(5)
-    expect(new Set(navegacion.map((i) => i.etiqueta)).size).toBe(5)
-    expect(new Set(navegacion.map((i) => i.to)).size).toBe(5)
+  it('mantiene siete etiquetas cortas y destinos únicos (R-05)', () => {
+    expect(navegacion).toHaveLength(7)
+    expect(new Set(navegacion.map((i) => i.etiqueta)).size).toBe(7)
+    expect(new Set(navegacion.map((i) => i.to)).size).toBe(7)
     navegacion.forEach((item) => {
       expect(item.etiqueta.trim().split(/\s+/).length).toBeLessThanOrEqual(5)
       expect(item.to.startsWith('/')).toBe(true)
