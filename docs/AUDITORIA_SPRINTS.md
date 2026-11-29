@@ -1,8 +1,8 @@
 # Auditoría exhaustiva de sprints · SysTecData
 
 **Fecha de auditoría:** 29 de noviembre de 2026  
-**Revisión:** 4 · estado publicado en `main` (commit `a0852c0`)  
-**Alcance:** plan 01 (S0–S21) y plan 02 de reformulación (S22–S27): 28 sprints, de los cuales 24 están ejecutados  
+**Revisión:** 5 · cierre de la versión 2.0  
+**Alcance:** plan 01 (S0–S21) y plan 02 de reformulación (S22–S27): 28 sprints, todos ejecutados  
 **Fuentes consultadas:** `docs/*_CIERRE.md`, actas de cierre, `SPRINTS_REDISENO_VISUAL.md`, `AUDITORIA_UI_PLAN.md`, `AUDITORIA_RESIDUALES.md`, `PENDIENTES_EXTERNOS.md`, `GOOGLE_SSO.md`, `NOTIFICACIONES.md`, `OPTIMIZACION_RENDIMIENTO.md`, `DESPLIEGUE_AUTOMATICO.md`, `CAPACITACION.md`, `RECURSOS_GRAFICOS.md`, `MANUAL_VISUAL.md`, historial de Git, `package.json`, workflow de CI, código fuente, specs E2E y evidencia visual.
 
 ---
@@ -12,19 +12,19 @@
 | Indicador | Resultado |
 |---|---|
 | Sprints auditados | 28 (22 del plan 01 + 6 del plan 02) |
-| Sprints ejecutados / pendientes | **24 ejecutados** · 4 pendientes (S24–S27) |
+| Sprints ejecutados / pendientes | **28 ejecutados** · 0 pendientes |
 | Tareas con ID documentadas | 155 (129 del plan 01 + 26 del plan 02) |
-| Tareas cerradas | 134 · parciales 4 · pendientes 17 (LP2-08 a LP2-20 y QA-24 a QA-27) |
+| Tareas cerradas | **151** · parciales 4 · pendientes 0 |
 | Tareas abiertas que bloqueen la operación | 0 |
-| Commits en `main` | 52, sincronizado con `origin/main` |
-| Pruebas unitarias | **37/37** en verde |
-| Pruebas E2E | **89/89** en verde |
+| Commits en `main` | 56, sincronizado con `origin/main` |
+| Pruebas unitarias | **58/58** en verde |
+| Pruebas E2E | **103/103** en verde |
 | Capturas de regresión | 21, 0 fallos |
 | Build y calidad | Prettier limpio, build sin advertencias, `verify:headers` OK |
-| Estados formales | Release 1.0 (S9), rediseño 1.1 (S16), landing 1.2 (S21); landing 2.0 en curso |
-| Hallazgos de auditoría | 13 detectados → **13 resueltos**; sin hallazgos nuevos en la revisión 4 |
+| Estados formales | Release 1.0 (S9), rediseño 1.1 (S16), landing 1.2 (S21), **landing 2.0 (S27)** |
+| Hallazgos de auditoría | 13 detectados → **13 resueltos**; sin hallazgos nuevos en la revisión 5 |
 
-**Conclusión:** el plan 01 está 100 % ejecutado y cerrado. El plan 02 lleva **2 de 6 sprints ejecutados** (S22 y S23); quedan **S24–S27** para completar Projects, Testimonials, Scroll Reveal y el release 2.0. Persisten **2 pendientes externos** y **6 ítems técnicos parciales** del plan 01, y los **13 hallazgos** originales siguen resueltos y verificados.
+**Conclusión:** ambos planes están completos: **28 de 28 sprints ejecutados** y la landing 2.0 publicada. Persisten únicamente los **2 pendientes externos** y los **6 ítems técnicos parciales** del plan 01, decisiones ajenas al backlog de sprints. Los **13 hallazgos** originales siguen resueltos y verificados.
 
 ---
 
@@ -226,4 +226,28 @@ La regla de navegación R-05 se revisó de **≤5 a ≤7 etiquetas de primer niv
 
 ---
 
-**Dictamen:** el plan 01 está cerrado y operativo; el plan 02 avanza con S22 y S23 ejecutados y verificados. El proyecto no tiene bloqueos, pero sí **17 tareas pendientes** distribuidas en los sprints S24–S27, además de los pendientes externos y de hardening ya documentados. Los 13 hallazgos de la primera auditoría permanecen resueltos.
+## 9. Revisión 5 · cierre del plan 02 y versión 2.0
+
+| Sprint | Estado | Evidencia |
+|---|---|---|
+| S24 Projects | Ejecutado | Tres casos públicos agregados, `#proyectos`, acta S24 |
+| S25 Testimonials | Ejecutado | Carrusel ilustrativo con 12 avatares CC0, acta S25 |
+| S26 Scroll reveal | Ejecutado | `reveal.js`, 24 px en 700 ms, `prefers-reduced-motion`, acta S26 |
+| S27 Release 2.0 | Ejecutado | Pruebas finales, Lighthouse, acta S27 |
+
+### Verificación final
+
+| Comprobación | Resultado |
+|---|---|
+| `npm test` | 58/58 en verde |
+| `npm run test:e2e` | 103/103 en verde |
+| `npm run test:visual` | 21 capturas, 0 fallos |
+| `npm run verify:headers` | OK |
+| Lighthouse 12 (preview de producción) | Performance 96 · Accesibilidad 100 · Buenas prácticas 100 · SEO 92 |
+| LCP / TBT / CLS | 2,6 s / 0 ms / 0 |
+
+**Hallazgos de la revisión 5:** no aparecieron hallazgos nuevos. El único seguimiento sigue siendo el carácter ilustrativo de los testimonios, explícitamente avisado en la interfaz.
+
+---
+
+**Dictamen:** el proyecto está **completo y operativo**: 28 de 28 sprints ejecutados, versión 2.0 publicada, sin tareas de sprint pendientes y con los 13 hallazgos iniciales resueltos. Solo quedan los pendientes externos y de hardening del plan 01, que no bloquean la operación.
