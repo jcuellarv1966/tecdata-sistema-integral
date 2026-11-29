@@ -15,8 +15,9 @@
 | 6 | `proyectos` | Proyectos | Mostrar casos públicos agregados | `/#proyectos` |
 | 7 | `inmuebles` | Portal inmobiliario | Mostrar tres ofertas agregadas | `/#inmuebles` |
 | 8 | `mercado` | Información de mercado | Contextualizar tres cotizaciones | `/#mercado` |
-| 9 | `contacto` | Contacto | Convertir la visita en solicitud | `/#contacto` |
-| 10 | `pie` | Pie institucional | Legal, acceso y cierre de marca | — |
+| 9 | `testimonios` | Testimonios | Mostrar experiencia ilustrada con autorización | `/#testimonios` |
+| 10 | `contacto` | Contacto | Convertir la visita en solicitud | `/#contacto` |
+| 11 | `pie` | Pie institucional | Legal, acceso y cierre de marca | — |
 
 ## 2. Navegación principal (7 etiquetas)
 
@@ -45,7 +46,7 @@ El botón **Acceder** permanece una sola vez en la cabecera global (R-01). La re
 ## 4. Flujo de la página
 
 ```
-Cabecera → Hero → Quiénes somos → Propuesta de valor → Servicios → Proyectos → Inmuebles → Mercado → Contacto → Pie
+Cabecera → Hero → Quiénes somos → Propuesta de valor → Servicios → Proyectos → Inmuebles → Mercado → Testimonios → Contacto → Pie
 ```
 
 - **CTA primario:** «Solicitar información» → `#contacto`.
@@ -63,7 +64,7 @@ Cabecera → Hero → Quiénes somos → Propuesta de valor → Servicios → Pr
 
 ## 6. Criterios de aceptación del mapa
 
-1. Diez secciones con IDs únicos y anclas funcionales.
+1. Once secciones con IDs únicos y anclas funcionales.
 2. Siete etiquetas de menú como máximo, todas con longitud ≤ 5 palabras.
 3. Cero enlaces directos a intranet o extranet.
 4. Recorrido de teclado sin trampas y foco visible en los tres formatos.

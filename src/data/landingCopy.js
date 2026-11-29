@@ -17,6 +17,7 @@ export const secciones = [
   { id: 'proyectos', titulo: 'Proyectos', proposito: 'Mostrar casos públicos agregados' },
   { id: 'inmuebles', titulo: 'Portal inmobiliario', proposito: 'Mostrar ofertas públicas' },
   { id: 'mercado', titulo: 'Información de mercado', proposito: 'Contextualizar cifras' },
+  { id: 'testimonios', titulo: 'Testimonios', proposito: 'Mostrar experiencia ilustrada y autorizada' },
   { id: 'contacto', titulo: 'Contacto', proposito: 'Convertir la visita' },
   { id: 'pie', titulo: 'Pie institucional', proposito: 'Cerrar y cumplir' }
 ]

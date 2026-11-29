@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { cta, contacto, hero, marca, navegacion, pie, pillares, secciones } from './landingCopy.js'
 
 describe('landing copy · estructura (UT-17-01)', () => {
-  it('define diez secciones con identificadores únicos', () => {
-    expect(secciones).toHaveLength(10)
-    expect(new Set(secciones.map((s) => s.id)).size).toBe(10)
+  it('define once secciones con identificadores únicos', () => {
+    expect(secciones).toHaveLength(11)
+    expect(new Set(secciones.map((s) => s.id)).size).toBe(11)
     secciones.forEach((s) => {
       expect(s.id).toBeTruthy()
       expect(s.titulo).toBeTruthy()

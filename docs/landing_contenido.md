@@ -65,7 +65,7 @@ Regla: datos agregados con fecha de actualización; sin carteras ni identidad de
 | P07 | Formulario de contacto y suscripción | Sí, sin creación de acceso |
 | P10 | Aviso de privacidad, términos y acceso a login | Sí, en el pie y la cabecera |
 
-**Excluidas por BRR-05 y el criterio de cierre del entorno público:** facturas, contratos, carteras, aportes, boletas, datos de identidad de terceros y cualquier operación privada.
+**Excluidas por BRR-05 (revisada) y el criterio de cierre del entorno público:** facturas, contratos, carteras, aportes, boletas y cualquier operación privada. Los nombres e imágenes de terceros se permiten únicamente con autorización escrita y licencia de imagen válida.
 
 ## 6. Copy aprobado (versionado en `src/data/landingCopy.js`)
 

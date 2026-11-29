@@ -77,6 +77,24 @@ Los dos WebP nuevos mantienen la licencia Unsplash de sus imágenes de origen (u
 
 No se incorporaron archivos nuevos: los tres casos reutilizan WebP ya registrados, con `alt` descriptivo y carga diferida.
 
+### Reutilización en Testimonials (Sprint 25)
+
+| Archivo | Uso nuevo | Fuente / derivación |
+|---|---|---|
+| `estado-vacio.webp` | Ilustración del estado vacío de testimonios | Unsplash `photo-1497366754035-f200968a6e72` |
+
+No se incorporaron archivos nuevos: la ilustración ya estaba registrada y se usa con `alt=""` y carga diferida.
+
+**Nota sobre el carrusel (actualización posterior):** BRR-05 fue revisada y permite nombres e imágenes de terceros con autorización escrita y licencia válida. Aun así, las licencias de Pexels y Unsplash prohíben usar sus fotos de personas para sugerir respaldo comercial, por lo que no se usaron para simular clientes. El carrusel actual usa iniciales genéricas y un aviso explícito de que son testimonios ilustrativos; se sustituirá cuando se reciban testimonios reales autorizados con sus imágenes licenciadas.
+
+### Avatares ilustrados del carrusel (S25)
+
+| Fuente | Estilo | Licencia verificada | Archivos | Peso |
+|---|---|---|---|---:|
+| DiceBear HTTP API | Notionists (remix de Notionists by Zoish) | **CC0 1.0** (dominio público) | 12 SVG en `public/images/avatares/` | 180 KB |
+
+No son fotografías: son ilustraciones vectoriales generadas con semillas `testimonio-01` a `testimonio-12`, autocustodiadas y con `alt=""` por ser decorativas. No requieren atribución. Fuente verificada: https://www.dicebear.com/licenses/ (acceso 29/11/2026).
+
 Total del catálogo WebP: **18 archivos / 413,5 KB**.
 
 ## 4. Reglas de mantenimiento

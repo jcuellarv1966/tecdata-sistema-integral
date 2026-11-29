@@ -26,6 +26,7 @@ import { contacto, cta, hero, pillares } from '../data/landingCopy.js'
 import { about } from '../data/landingAbout.js'
 import { PROYECTOS } from '../data/proyectos.js'
 import Proyectos from '../components/Proyectos.jsx'
+import TestimoniosCarrusel from '../components/TestimoniosCarrusel.jsx'
 import { claseVariacion, tendenciaVariacion } from '../lib/mercado.js'
 import { datosContactoValidos } from '../lib/contacto.js'
 
@@ -327,6 +328,12 @@ export default function PublicHome({ navigate }) {
             </ResponsiveTable>
           )}
         </Card>
+      </section>
+
+      <section id="testimonios">
+        <h2 className="mb-1 text-xl font-bold">Lo que dicen nuestros clientes</h2>
+        <p className="mb-4 text-sm text-muted">Solo publicamos experiencias con autorización expresa.</p>
+        <TestimoniosCarrusel />
       </section>
 
       <Card id="contacto" title={contacto.titulo} subtitle={contacto.descripcion} icon={Mail}>
