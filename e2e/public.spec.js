@@ -31,6 +31,14 @@ test('formulario de contacto valida campos', async ({ page }) => {
 })
 
 test('recursos gráficos locales cargan y usan carga diferida', async ({ page }) => {
+  await page.route('**/rest/v1/v_ofertas_publicas*', route => route.fulfill({
+    status: 200, contentType: 'application/json',
+    body: JSON.stringify([{ titulo: 'Local comercial en Nuevo Chimbote', ubicacion: 'Nuevo Chimbote', tipo: 'Comercial', precio: 85000 }]),
+  }))
+  await page.route('**/rest/v1/v_cotizaciones_publicas*', route => route.fulfill({
+    status: 200, contentType: 'application/json',
+    body: JSON.stringify([{ instrumento: 'BVL', valor: 1250.45, variacion: 1.25, fecha: '2026-11-28' }]),
+  }))
   await page.goto('/')
   const hero = page.getByAltText('Oficinas corporativas de TEC DATA')
   await expect(hero).toBeVisible()
@@ -57,4 +65,14 @@ test('las tarjetas de contenido tienen un tamaño uniforme', async ({ page }) =>
     els.map(el => `${Math.round(el.getBoundingClientRect().width)}x${Math.round(el.getBoundingClientRect().height)}`))
   expect(new Set(tamanos).size).toBe(1)
   expect(tamanos[0]).toBe('480x280')
+})
+
+test('las imágenes de las tarjetas tienen un tamaño uniforme', async ({ page }) => {
+  await page.goto('/')
+  const tamanos = await page.locator('.card-image').evaluateAll(els =>
+    [...new Set(els.map(el => `${Math.round(el.getBoundingClientRect().width)}x${Math.round(el.getBoundingClientRect().height)}`))])
+  expect(tamanos.length).toBe(1)
+  const [ancho, alto] = tamanos[0].split('x').map(Number)
+  expect(alto).toBe(160)
+  expect(ancho).toBeGreaterThanOrEqual(470)
 })

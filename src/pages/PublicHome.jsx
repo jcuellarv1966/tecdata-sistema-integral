@@ -117,7 +117,7 @@ export default function PublicHome({ navigate }) {
         {DESTACADOS.map((item) => (
           <article key={item.title} className="card-hover card-uniform overflow-hidden rounded-card border border-line bg-white shadow-sm">
             <img src={item.image} alt={item.alt} width="800" height="500" loading="lazy"
-              className="h-40 w-full object-cover" />
+              className="card-image" />
             <div className="p-4">
               <h3 className="font-semibold text-ink">{item.title}</h3>
               <p className="mt-1 text-sm text-muted">{item.text}</p>
@@ -130,8 +130,8 @@ export default function PublicHome({ navigate }) {
         <h2 className="mb-3 text-xl font-bold">Productos y servicios</h2>
         <div className="grid gap-3 justify-items-center sm:grid-cols-2">
           {SERVICIOS.map(({ label, desc, image }) => (
-            <Card key={label} uniform className="justify-between" thumbnail={image}>
-              <div>
+            <Card key={label} uniform banner={image}>
+              <div className="mt-auto">
                 <h3 className="text-lg font-semibold leading-snug">{label}</h3>
                 <p className="mt-2 text-sm text-muted">{desc}</p>
               </div>
@@ -150,13 +150,12 @@ export default function PublicHome({ navigate }) {
             </div>
           )}
           {!cargando && inmuebles.map((inm, i) => (
-            <Card key={i} uniform>
-              <img
-                src={IMG_INMUEBLE[inm.tipo] || '/images/inmueble-1.webp'}
-                alt={`${inm.tipo} en ${inm.ubicacion || 'Nuevo Chimbote'}`}
-                width="800" height="480" loading="lazy"
-                className="mb-3 h-32 w-full rounded-control object-cover"
-              />
+            <Card
+              key={i}
+              uniform
+              banner={IMG_INMUEBLE[inm.tipo] || '/images/inmueble-1.webp'}
+              bannerAlt={`${inm.tipo} en ${inm.ubicacion || 'Nuevo Chimbote'}`}
+            >
               <Badge tone="brand" icon={Building2}>{inm.tipo}</Badge>
               <h3 className="mt-2 font-semibold">{inm.titulo}</h3>
               <p className="text-xs text-muted">{inm.ubicacion}</p>

@@ -20,6 +20,7 @@
   --shadow-raised: 0 8px 24px rgb(30 42 51 / 0.10);
   --card-content-width: 480px;
   --card-content-height: 280px;
+  --card-image-height: 160px;
 }
 
 :root {
@@ -37,6 +38,15 @@ body { margin: 0; min-width: 320px; }
 
 /* Elevación suave al pasar el cursor o al enfocar controles dentro de una tarjeta. */
 /* Tarjetas de contenido: mismo tamaño (480x280), con ancho fluido en móvil. */
+/* Imagen de tarjeta: mismo tamaño que la imagen más grande (ancho de tarjeta x 160 px). */
+.card-image {
+  display: block;
+  width: 100%;
+  height: var(--card-image-height);
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
 .card-uniform {
   box-sizing: border-box;
   display: flex;

@@ -18,7 +18,7 @@ Fecha de validación: **28/11/2026**. Las páginas oficiales y las URL de imagen
 
 - Misma fuente y estilo: fotografía corporativa/documental de oficinas, finanzas, inmuebles y reuniones.
 - Tonos neutros y claros que no compitan con la paleta `#2F6B68` / `#A98552`.
-- Miniaturas cuadradas de 240×240 para tarjetas de servicios; imágenes de cabecera y destacados en 1280×560 y 800×500.
+- Imágenes de tarjeta uniformes: 800×260 px de fuente, 480×160 px en pantalla para servicios, destacados e inmuebles; cabecera en 1280×560 y destacados en 800×500 de fuente.
 - WebP calidad 76, `<150 KB` por archivo, `width`/`height` explícitos y `loading="lazy"` (excepto la imagen LCP).
 - Autocustodio en `public/images/`: sin hotlinking, sin dependencia externa y sin cambios en la CSP (`img-src 'self'`).
 
@@ -45,17 +45,17 @@ Fecha de validación: **28/11/2026**. Las páginas oficiales y las URL de imagen
 
 | Archivo | Tarjeta | Fuente | Tamaño |
 |---|---|---|---:|
-| `servicio-01.webp` | Planes de negocios y factibilidad | `photo-1554224155-6726b3ff858f` | 5,8 KB |
-| `servicio-02.webp` | Corretaje de inmuebles | `photo-1560518883-ce09059eeffa` | 4,4 KB |
-| `servicio-03.webp` | Gestión de cartera | `photo-1460925895917-afdab827c52f` | 5,6 KB |
-| `servicio-04.webp` | Fondo de inversiones | `photo-1522071820081-009f0129c71c` | 8,3 KB |
-| `servicio-05.webp` | Pagarés y letras de cambio | `photo-1554224154-26032ffc0d07` | 4,3 KB |
-| `servicio-06.webp` | Juntas de efectivo | `photo-1454165804606-c3d57bc86b40` | 5,9 KB |
-| `servicio-07.webp` | Líneas de crédito | `photo-1553729459-efe14ef6055d` | 7,3 KB |
-| `servicio-08.webp` | Criptomonedas | `photo-1621761191319-c6fb62004040` | 3,6 KB |
-| `servicio-09.webp` | Transferencias monetarias | `photo-1563013544-824ae1b704d3` | 3,6 KB |
+| `servicio-01.webp` | Planes de negocios y factibilidad | `photo-1554224155-6726b3ff858f` | 17,7 KB |
+| `servicio-02.webp` | Corretaje de inmuebles | `photo-1560518883-ce09059eeffa` | 8,2 KB |
+| `servicio-03.webp` | Gestión de cartera | `photo-1460925895917-afdab827c52f` | 12,5 KB |
+| `servicio-04.webp` | Fondo de inversiones | `photo-1522071820081-009f0129c71c` | 18,9 KB |
+| `servicio-05.webp` | Pagarés y letras de cambio | `photo-1554224154-26032ffc0d07` | 13,6 KB |
+| `servicio-06.webp` | Juntas de efectivo | `photo-1454165804606-c3d57bc86b40` | 15,7 KB |
+| `servicio-07.webp` | Líneas de crédito | `photo-1553729459-efe14ef6055d` | 22,1 KB |
+| `servicio-08.webp` | Criptomonedas | `photo-1621761191319-c6fb62004040` | 6,1 KB |
+| `servicio-09.webp` | Transferencias monetarias | `photo-1563013544-824ae1b704d3` | 8,4 KB |
 
-Total del catálogo: **16 archivos / 296 KB**.
+Total del catálogo: **16 archivos / 372 KB**.
 
 ## 4. Reglas de mantenimiento
 
