@@ -58,7 +58,7 @@ Cabecera → Hero → Quiénes somos → Propuesta de valor → Servicios → Pr
 | Formato | Regla |
 |---|---|
 | 390 px | Una columna; menú desplegable de 190–200 px con backdrop; CTA visibles sin scroll; tarjetas apiladas; botones ≥ 44 px; campos 16 px. |
-| 768 px | Menú colapsable; grillas de 2 columnas para servicios e inmuebles; formulario en 2 columnas. |
+| 768 px | Menú completo visible en dos filas (7 anclas); grillas de 2 columnas para servicios e inmuebles; formulario en 2 columnas. |
 | 1440 px | Menú completo con `aria-current`; grillas de 3 columnas; ancho máximo 1200 px; hero dividido; secciones con 64–96 px de padding vertical. |
 
 ## 6. Criterios de aceptación del mapa

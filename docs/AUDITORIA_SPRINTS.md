@@ -1,8 +1,8 @@
 # Auditoría exhaustiva de sprints · SysTecData
 
 **Fecha de auditoría:** 29 de noviembre de 2026  
-**Revisión:** 3 · estado publicado en `main` (commit `0dfbbe5`) tras las correcciones de los 13 hallazgos  
-**Alcance:** ciclo funcional S0–S9 y ciclo de rediseño visual S10–S16 (17 sprints)  
+**Revisión:** 4 · estado publicado en `main` (commit `a0852c0`)  
+**Alcance:** plan 01 (S0–S21) y plan 02 de reformulación (S22–S27): 28 sprints, de los cuales 24 están ejecutados  
 **Fuentes consultadas:** `docs/*_CIERRE.md`, actas de cierre, `SPRINTS_REDISENO_VISUAL.md`, `AUDITORIA_UI_PLAN.md`, `AUDITORIA_RESIDUALES.md`, `PENDIENTES_EXTERNOS.md`, `GOOGLE_SSO.md`, `NOTIFICACIONES.md`, `OPTIMIZACION_RENDIMIENTO.md`, `DESPLIEGUE_AUTOMATICO.md`, `CAPACITACION.md`, `RECURSOS_GRAFICOS.md`, `MANUAL_VISUAL.md`, historial de Git, `package.json`, workflow de CI, código fuente, specs E2E y evidencia visual.
 
 ---
@@ -11,19 +11,20 @@
 
 | Indicador | Resultado |
 |---|---|
-| Sprints auditados | 17 (10 funcionales + 7 de rediseño visual) |
-| Tareas con ID documentadas | 129 (91 funcionales + 38 del rediseño; 3 IDs duplicados entre F0/F1) |
-| Tareas cerradas | 125 |
-| Tareas parciales | 4 (T-015, SP-042, SP-046, T-043) |
+| Sprints auditados | 28 (22 del plan 01 + 6 del plan 02) |
+| Sprints ejecutados / pendientes | **24 ejecutados** · 4 pendientes (S24–S27) |
+| Tareas con ID documentadas | 155 (129 del plan 01 + 26 del plan 02) |
+| Tareas cerradas | 134 · parciales 4 · pendientes 17 (LP2-08 a LP2-20 y QA-24 a QA-27) |
 | Tareas abiertas que bloqueen la operación | 0 |
-| Commits en `main` | 45, sincronizado con `origin/main` |
-| Pruebas unitarias | 5/5 en verde (verificado en esta auditoría) |
-| Pruebas E2E | **73/73 en verde**, ejecutadas el 29/11/2026 |
-| Build de producción | OK, sin advertencias de tamaño de chunk |
-| Estado formal | Release 1.0 cerrada (S9) y rediseño 1.1 cerrado (S16) |
-| Hallazgos de esta auditoría | 13 detectados → **13 resueltos y verificados** (revisión 2) |
+| Commits en `main` | 52, sincronizado con `origin/main` |
+| Pruebas unitarias | **37/37** en verde |
+| Pruebas E2E | **89/89** en verde |
+| Capturas de regresión | 21, 0 fallos |
+| Build y calidad | Prettier limpio, build sin advertencias, `verify:headers` OK |
+| Estados formales | Release 1.0 (S9), rediseño 1.1 (S16), landing 1.2 (S21); landing 2.0 en curso |
+| Hallazgos de auditoría | 13 detectados → **13 resueltos**; sin hallazgos nuevos en la revisión 4 |
 
-**Conclusión:** el 100 % de los sprints está ejecutado y cerrado documentalmente. No existen tareas de sprint pendientes de ejecución. Quedan **2 pendientes externos por decisión del usuario** y **6 ítems técnicos parciales/de mejora** (sección 4). Los **13 hallazgos detectados** fueron corregidos el 29/11/2026 (sección 5).
+**Conclusión:** el plan 01 está 100 % ejecutado y cerrado. El plan 02 lleva **2 de 6 sprints ejecutados** (S22 y S23); quedan **S24–S27** para completar Projects, Testimonials, Scroll Reveal y el release 2.0. Persisten **2 pendientes externos** y **6 ítems técnicos parciales** del plan 01, y los **13 hallazgos** originales siguen resueltos y verificados.
 
 ---
 
@@ -184,4 +185,45 @@ Se reejecutó la comprobación completa sobre el estado posterior a las correcci
 
 ---
 
-**Dictamen:** el proyecto está **funcionalmente cerrado y operativo** en sus 17 sprints, con los 13 hallazgos corregidos y verificados en dos pasadas. Las acciones restantes son decisiones externas, hardening y adopción futura de staging; no hay desarrollo funcional pendiente del backlog de sprints.
+## 8. Revisión 4 · plan 02 de reformulación
+
+### 8.1 Sprint ejecutados
+
+| Sprint | Objetivo | Estado | Evidencia |
+|---|---|---|---|
+| S22 | Auditoría visual del video y mapa LP2 | Ejecutado | `docs/plan_landing02_brechas.md`, `plan_landing02_mapa.md`, `plan_landing02_moodboard.md`, acta S22 |
+| S23 | Sección About con misión, visión 2030 y sede | Ejecutado | `src/data/landingAbout.js`, `#about`, acta S23 |
+
+### 8.2 Sprint pendientes
+
+| Sprint | Objetivo | Tareas pendientes | Entregable |
+|---|---|---|---|
+| S24 | Sección Projects | LP2-08, LP2-09, LP2-10, QA-24-01 | Galería de 3 casos públicos agregados con `#proyectos` |
+| S25 | Sección Testimonials | LP2-11, LP2-12, LP2-13, QA-25-01 | Prueba social autorizada o estado vacío |
+| S26 | Scroll reveal accesible | LP2-14, LP2-15, LP2-16, QA-26-01 | Movimiento discreto con `prefers-reduced-motion` |
+| S27 | QA final y release 2.0 | LP2-17 a LP2-20, QA-27-01 | Versión 2.0 publicada y acta firmada |
+
+### 8.3 Cambio de la regla R-05
+
+La regla de navegación R-05 se revisó de **≤5 a ≤7 etiquetas de primer nivel**. El menú público quedó con siete anclas: Inicio, Nosotros, Servicios, Proyectos, Inmuebles, Mercado y Contacto. Para evitar desbordamiento, el menú completo se muestra desde 768 px y se envuelve en dos filas hasta 1280 px; el bloque de cuenta de escritorio permanece en `xl` (1280 px) y en tablet se usa el avatar compacto.
+
+> Seguimiento: el enlace «Proyectos» apunta a `#proyectos`, ancla que se implementará en S24. Hasta entonces no desplaza, pero no bloquea ninguna acción ni rompe las pruebas.
+
+### 8.4 Verificación actual
+
+| Comprobación | Resultado |
+|---|---|
+| Historial Git | 52 commits en `main`, sincronizado con `origin/main`, árbol limpio |
+| `npm test` | 37/37 en verde |
+| `npx prettier --check` | Sin incidencias |
+| `npm run build` | OK, sin advertencias |
+| `npm run test:e2e` | 89/89 en verde |
+| `npm run test:visual` | 21 capturas, 0 fallos; `minFont=14`, `overflow=0`, `pequenos=0` |
+| `npm run verify:headers` | resultado=OK |
+| Pantallas | 16 WebP / 372 KB + 3 SVG, licencias registradas |
+
+**Hallazgos de la revisión 4:** no aparecieron hallazgos nuevos. El único seguimiento operativo es la implementación pendiente de `#proyectos` en S24.
+
+---
+
+**Dictamen:** el plan 01 está cerrado y operativo; el plan 02 avanza con S22 y S23 ejecutados y verificados. El proyecto no tiene bloqueos, pero sí **17 tareas pendientes** distribuidas en los sprints S24–S27, además de los pendientes externos y de hardening ya documentados. Los 13 hallazgos de la primera auditoría permanecen resueltos.

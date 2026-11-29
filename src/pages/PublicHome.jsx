@@ -24,6 +24,8 @@ import { slugify } from '../lib/slug.js'
 import { DESTACADOS, serviciosPorGrupo } from '../data/servicios.js'
 import { contacto, cta, hero, pillares } from '../data/landingCopy.js'
 import { about } from '../data/landingAbout.js'
+import { PROYECTOS } from '../data/proyectos.js'
+import Proyectos from '../components/Proyectos.jsx'
 import { claseVariacion, tendenciaVariacion } from '../lib/mercado.js'
 import { datosContactoValidos } from '../lib/contacto.js'
 
@@ -239,6 +241,12 @@ export default function PublicHome({ navigate }) {
             </div>
           ))}
         </div>
+      </section>
+
+      <section id="proyectos">
+        <h2 className="mb-1 text-xl font-bold">Proyectos</h2>
+        <p className="mb-4 text-sm text-muted">Tres casos públicos agregados. Sin identidad de terceros.</p>
+        <Proyectos proyectos={PROYECTOS} />
       </section>
 
       <section id="inmuebles" aria-busy={cargando}>

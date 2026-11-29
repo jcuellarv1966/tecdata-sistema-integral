@@ -67,6 +67,16 @@ Fecha de validación: **28/11/2026**. Las páginas oficiales y las URL de imagen
 
 Los dos WebP nuevos mantienen la licencia Unsplash de sus imágenes de origen (uso gratuito y comercial, sin atribución obligatoria al autocustodiarlas). Los tres SVG son creación propia del proyecto.
 
+### Reutilización en casos de Projects (Sprint 24)
+
+| Archivo | Uso nuevo | Fuente / derivación |
+|---|---|---|
+| `servicio-01.webp` | Caso «Asesoría empresarial» | Unsplash `photo-1554224155-6726b3ff858f` |
+| `servicio-02.webp` | Caso «Soluciones inmobiliarias» | Unsplash `photo-1560518883-ce09059eeffa` |
+| `servicio-04.webp` | Caso «Mercado de capitales» | Unsplash `photo-1522071820081-009f0129c71c` |
+
+No se incorporaron archivos nuevos: los tres casos reutilizan WebP ya registrados, con `alt` descriptivo y carga diferida.
+
 Total del catálogo WebP: **18 archivos / 413,5 KB**.
 
 ## 4. Reglas de mantenimiento
