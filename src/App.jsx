@@ -53,7 +53,7 @@ export default function App() {
 
   const rutaPublica =
     path === '/' || path === '/login' || path.startsWith('/servicios/') || path.startsWith('/inmuebles/')
-  if (!ready && !rutaPublica) return <div className="min-h-screen bg-[#f4f6f5]" />
+  if (!ready && !rutaPublica) return <div className="min-h-screen bg-surface" />
 
   const role = roleFromSession(session)
   let page

@@ -117,7 +117,7 @@ export default function Finanzas() {
       )}
 
       {confirmar && (
-        <div className="rounded-card border border-accent bg-[#FDF8F1] p-4" role="status">
+        <div className="rounded-card border border-accent bg-brand-soft p-4" role="status">
           <p className="text-sm font-semibold text-accent-text">
             {confirmar.estado === 'aprobada'
               ? `Va a aprobar la compra por ${formatMoney(confirmar.row.monto)}. Se generarán egreso, asiento y movimiento.`

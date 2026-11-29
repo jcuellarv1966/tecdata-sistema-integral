@@ -1,11 +1,11 @@
 export default function Badge({ tone = 'brand', icon: Icon, children, className = '' }) {
   const tones = {
-    brand: 'bg-[#DCE9E7] text-brand-dark',
-    accent: 'bg-[#F7EFE3] text-accent-text',
+    brand: 'bg-brand-soft text-brand-dark',
+    accent: 'bg-[#E6F6F4] text-accent-text',
     neutral: 'bg-surface text-muted',
-    success: 'bg-[#E6F3EC] text-success',
-    warning: 'bg-[#FDF1E3] text-warning',
-    danger: 'bg-[#FBE9E7] text-danger'
+    success: 'bg-[#E7F7F0] text-success',
+    warning: 'bg-[#FEF3C7] text-warning',
+    danger: 'bg-[#FEE2E2] text-danger'
   }
   return (
     <span

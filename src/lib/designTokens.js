@@ -2,18 +2,26 @@
 // Fuente única para estilos en JS (iconos, barras, gráficos) y documentación.
 export const tokens = {
   color: {
-    brand: '#2F6B68',
-    brandDark: '#245451',
-    brandStrong: '#1D4744',
-    brandSoft: '#DCE9E7',
-    accent: '#A98552',
-    ink: '#1E2A33',
-    muted: '#596467',
-    surface: '#F4F6F5',
-    line: '#D8DEDC',
-    success: '#177245',
-    warning: '#B54708',
-    danger: '#B42318'
+    brand: '#0F3D91',
+    brandDark: '#0A2963',
+    brandStrong: '#071C45',
+    brandSoft: '#EBF1FC',
+    accent: '#0D9488',
+    accentText: '#0B6E66',
+    ink: '#0F172A',
+    muted: '#475569',
+    surface: '#F8FAFC',
+    line: '#E2E8F0',
+    // Texto accesible sobre superficies claras
+    success: '#047857',
+    warning: '#B45309',
+    danger: '#B91C1C',
+    // Gráficos y métricas de inversión
+    capital: '#0F3D91',
+    rentabilidad: '#10B981',
+    proyeccion: '#38BDF8',
+    alerta: '#F59E0B',
+    riesgo: '#EF4444'
   },
   radius: { card: '12px', control: '8px', pill: '999px' },
   space: [0, 4, 8, 12, 16, 24, 32, 48],

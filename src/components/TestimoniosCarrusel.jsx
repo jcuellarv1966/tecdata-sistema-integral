@@ -16,10 +16,12 @@ export default function TestimoniosCarrusel({ testimonios = TESTIMONIOS_ILUSTRAT
 
   return (
     <div role="region" aria-label="Carrusel de testimonios ilustrativos">
-      <div className="rounded-card border border-line bg-white p-4">
+      <div className="group rounded-card border border-slate-200 bg-white p-4 transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:border-blue-500/50 hover:shadow-xl focus-within:outline-none focus-within:ring-2 focus-within:ring-blue-500">
         <div aria-live="polite" className="transition-opacity duration-200 motion-reduce:transition-none">
           <Quote aria-hidden="true" className="h-6 w-6 text-accent" />
-          <p className="mt-2 text-base text-ink">«{actual.texto}»</p>
+          <p className="mt-2 text-base text-ink transition-colors duration-200 group-hover:text-blue-600">
+            «{actual.texto}»
+          </p>
           <div className="mt-3 flex items-center gap-2">
             <img
               src={actual.imagen}

@@ -3,10 +3,12 @@ import { tokens } from './designTokens.js'
 
 describe('tokens de diseño', () => {
   it('conserva la paleta institucional y los colores semánticos', () => {
-    expect(tokens.color.brand).toBe('#2F6B68')
-    expect(tokens.color.accent).toBe('#A98552')
-    expect(tokens.color.success).toBe('#177245')
-    expect(tokens.color.danger).toBe('#B42318')
+    expect(tokens.color.brand).toBe('#0F3D91')
+    expect(tokens.color.accent).toBe('#0D9488')
+    expect(tokens.color.ink).toBe('#0F172A')
+    expect(tokens.color.success).toBe('#047857')
+    expect(tokens.color.danger).toBe('#B91C1C')
+    expect(tokens.color.rentabilidad).toBe('#10B981')
   })
 
   it('garantiza objetivos táctiles y breakpoints acordados', () => {

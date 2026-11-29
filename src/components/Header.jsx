@@ -141,7 +141,7 @@ export default function Header({ session, role, path, navigate, transparente = f
                       role="menuitem"
                       type="button"
                       onClick={logout}
-                      className="block w-full text-left px-2 py-2 text-sm rounded text-red-700 min-h-11 transition-colors duration-200 hover:bg-brand-soft"
+                      className="block w-full text-left px-2 py-2 text-sm rounded text-danger min-h-11 transition-colors duration-200 hover:bg-brand-soft"
                     >
                       <LogOut aria-hidden="true" className="h-4 w-4" />
                       Cerrar sesión

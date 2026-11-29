@@ -26,7 +26,7 @@
 | Criterio | Aplicación en TEC DATA |
 |---|---|
 | Espacio en blanco generoso | Secciones con 64 px en móvil y 96 px en PC; una idea por tarjeta |
-| Paleta sobria | Verde `#2F6B68`, tinta `#1E2A33`, superficie `#F4F6F5` y un solo acento cálido `#A98552` |
+| Paleta sobria | Azul real `#0F3D91`, tinta `#0F172A`, superficie `#F8FAFC` y acento teal `#0D9488` (revisión de paleta 29/11/2026) |
 | Tipografía editorial | Inter variable con H1 `clamp(32,4vw,48)` y H2 `clamp(24,3vw,32)`; cuerpo 16 px, etiquetas 14 px |
 | Jerarquía clara | H1 por página, H2 por sección, H3 por bloque; CTA primario y secundario bien diferenciados |
 | Iconografía coherente | Lucide con trazo 1,75 px, siempre acompañado de texto o `aria-label` |

@@ -69,9 +69,9 @@ test('recursos gráficos locales cargan y usan carga diferida', async ({ page })
 test('las tarjetas elevan suavemente al pasar el cursor', async ({ page }) => {
   await page.goto('/')
   const tarjeta = page.locator('#servicios section').first()
-  const antes = await tarjeta.evaluate((el) => getComputedStyle(el).transform)
+  const antes = await tarjeta.evaluate((el) => getComputedStyle(el).translate)
   await tarjeta.hover()
-  await expect.poll(() => tarjeta.evaluate((el) => getComputedStyle(el).transform)).not.toBe(antes)
+  await expect.poll(() => tarjeta.evaluate((el) => getComputedStyle(el).translate)).not.toBe(antes)
 })
 
 test('las tarjetas de contenido tienen un tamaño uniforme', async ({ page }) => {

@@ -202,7 +202,7 @@ export default function Pagos({ session }) {
       )}
 
       {confirmar && (
-        <div className="rounded-card border border-accent bg-[#FDF8F1] p-4" role="status">
+        <div className="rounded-card border border-accent bg-brand-soft p-4" role="status">
           <p className="text-sm font-semibold text-accent-text">
             {confirmar.tipo === 'pago'
               ? `Va a pagar ${formatMoney(confirmar.factura.monto)}. Esta acción es irreversible.`

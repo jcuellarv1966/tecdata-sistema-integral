@@ -10,7 +10,7 @@ export default function Button({
   ...props
 }) {
   const base =
-    'inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 disabled:cursor-not-allowed'
+    'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 disabled:cursor-not-allowed'
   const styles = {
     primary: 'bg-brand text-white hover:bg-brand-dark',
     secondary: 'border border-brand text-brand bg-white hover:bg-surface',

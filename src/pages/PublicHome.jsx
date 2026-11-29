@@ -143,7 +143,7 @@ export default function PublicHome({ navigate, session, role }) {
         <HeroCarrusel imagenes={HERO_IMAGENES} />
         <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-10 pt-24 sm:px-8 sm:pt-28">
           <div className="max-w-2xl">
-            <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-[#F1E4C9]">
+            <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-[#BFDBFE]">
               <Sparkles aria-hidden="true" className="h-4 w-4" />
               {hero.eyebrow}
             </p>
@@ -175,8 +175,13 @@ export default function PublicHome({ navigate, session, role }) {
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               {about.bloques.map(({ titulo, texto }) => (
-                <article key={titulo} className="rounded-card border border-line bg-white p-4">
-                  <h3 className="font-semibold text-brand">{titulo}</h3>
+                <article
+                  key={titulo}
+                  className="group rounded-card border border-slate-200 bg-white p-4 transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:border-blue-500/50 hover:shadow-xl focus-within:outline-none focus-within:ring-2 focus-within:ring-blue-500"
+                >
+                  <h3 className="font-semibold text-brand transition-colors duration-200 group-hover:text-blue-600">
+                    {titulo}
+                  </h3>
                   <p className="mt-1 text-sm text-muted">{texto}</p>
                 </article>
               ))}
@@ -191,9 +196,14 @@ export default function PublicHome({ navigate, session, role }) {
               {pillares.map(({ titulo, descripcion }, index) => {
                 const Icono = [BriefcaseBusiness, Building2, TrendingUp][index]
                 return (
-                  <article key={titulo} className="rounded-card border border-line bg-brand-soft p-4">
+                  <article
+                    key={titulo}
+                    className="group rounded-card border border-slate-200 bg-brand-soft p-4 transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:border-blue-500/50 hover:shadow-xl focus-within:outline-none focus-within:ring-2 focus-within:ring-blue-500"
+                  >
                     <Icono aria-hidden="true" className="h-6 w-6 text-brand" />
-                    <h3 className="mt-2 font-semibold text-ink">{titulo}</h3>
+                    <h3 className="mt-2 font-semibold text-ink transition-colors duration-200 group-hover:text-blue-600">
+                      {titulo}
+                    </h3>
                     <p className="mt-1 text-sm text-muted">{descripcion}</p>
                   </article>
                 )
@@ -207,11 +217,22 @@ export default function PublicHome({ navigate, session, role }) {
             <article
               key={item.slug}
               {...propsTarjeta(item.slug, item.title)}
-              className="card-hover card-uniform cursor-pointer overflow-hidden rounded-card border border-line bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-accent"
+              className="group card-uniform cursor-pointer overflow-hidden rounded-card border border-slate-200 bg-white shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:border-blue-500/50 hover:shadow-xl focus-within:outline-none focus-within:ring-2 focus-within:ring-blue-500"
             >
-              <img src={item.image} alt={item.alt} width="800" height="500" loading="lazy" className="card-image" />
+              <div className="overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                  className="card-image transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
               <div className="p-4">
-                <h3 className="font-semibold text-ink">{item.title}</h3>
+                <h3 className="font-semibold text-ink transition-colors duration-200 group-hover:text-blue-600">
+                  {item.title}
+                </h3>
                 <p className="mt-1 text-sm text-muted">{item.text}</p>
               </div>
             </article>
@@ -227,15 +248,11 @@ export default function PublicHome({ navigate, session, role }) {
                 <h3 className="mb-2 text-base font-semibold text-brand">{grupo.titulo}</h3>
                 <div className="grid gap-3 justify-items-center sm:grid-cols-2">
                   {grupo.servicios.map(({ slug, label, desc, image }) => (
-                    <Card
-                      key={slug}
-                      uniform
-                      banner={image}
-                      {...propsTarjeta(slug, label)}
-                      className="cursor-pointer focus-visible:outline-2 focus-visible:outline-accent"
-                    >
+                    <Card key={slug} uniform banner={image} {...propsTarjeta(slug, label)} className="cursor-pointer">
                       <div className="mt-auto">
-                        <h4 className="text-lg font-semibold leading-snug">{label}</h4>
+                        <h4 className="text-lg font-semibold leading-snug transition-colors duration-200 group-hover:text-blue-600">
+                          {label}
+                        </h4>
                         <p className="mt-2 text-sm text-muted">{desc}</p>
                       </div>
                     </Card>
@@ -258,7 +275,7 @@ export default function PublicHome({ navigate, session, role }) {
           <div className="grid gap-3 justify-items-center sm:grid-cols-2">
             {cargando && [0, 1, 2].map((i) => <CardSkeleton key={i} rows={4} />)}
             {!cargando && inmuebles.length === 0 && (
-              <div className="card-hover sm:col-span-3 rounded-card border border-line bg-white">
+              <div className="group sm:col-span-3 rounded-card border border-slate-200 bg-white transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:border-blue-500/50 hover:shadow-xl focus-within:outline-none focus-within:ring-2 focus-within:ring-blue-500">
                 <EmptyState
                   image="/images/estado-vacio.webp"
                   title="Sin ofertas publicadas"
@@ -274,12 +291,14 @@ export default function PublicHome({ navigate, session, role }) {
                   banner={IMG_INMUEBLE[inm.tipo] || '/images/inmueble-1.webp'}
                   bannerAlt={`${inm.tipo} en ${inm.ubicacion || 'Nuevo Chimbote'}`}
                   {...propsInmueble(inm)}
-                  className="cursor-pointer focus-visible:outline-2 focus-visible:outline-accent"
+                  className="cursor-pointer"
                 >
                   <Badge tone="brand" icon={Building2}>
                     {inm.tipo}
                   </Badge>
-                  <h3 className="mt-2 font-semibold">{inm.titulo}</h3>
+                  <h3 className="mt-2 font-semibold transition-colors duration-200 group-hover:text-blue-600">
+                    {inm.titulo}
+                  </h3>
                   <p className="text-sm text-muted">{inm.ubicacion}</p>
                   <p className="mt-1 font-bold text-brand">{formatMoney(inm.precio)}</p>
                 </Card>

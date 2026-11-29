@@ -17,7 +17,7 @@ Fecha de validación: **28/11/2026**. Las páginas oficiales y las URL de imagen
 ## 2. Criterios de consistencia
 
 - Misma fuente y estilo: fotografía corporativa/documental de oficinas, finanzas, inmuebles y reuniones.
-- Tonos neutros y claros que no compitan con la paleta `#2F6B68` / `#A98552`.
+- Tonos neutros y claros que no compitan con la paleta `#0F3D91` / `#0D9488`.
 - Imágenes de tarjeta uniformes: 800×260 px de fuente, 480×160 px en pantalla para servicios, destacados e inmuebles; cabecera en 1280×560 y destacados en 800×500 de fuente.
 - WebP calidad 76, `<150 KB` por archivo, `width`/`height` explícitos y `loading="lazy"` (excepto la imagen LCP).
 - Autocustodio en `public/images/`: sin hotlinking, sin dependencia externa y sin cambios en la CSP (`img-src 'self'`).

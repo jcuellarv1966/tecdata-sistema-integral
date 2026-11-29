@@ -15,8 +15,9 @@ Definidos en `src/index.css` (`@theme`) y `src/lib/designTokens.js`.
 
 | Grupo | Valores |
 |---|---|
-| Color | `brand #2F6B68`, `brand-dark #245451`, `accent #A98552`, `ink #1E2A33`, `muted #596467`, `surface #F4F6F5`, `line #D8DEDC` |
-| Semánticos | `success #177245`, `warning #B54708`, `danger #B42318` |
+| Color | `brand #0F3D91`, `brand-dark #0A2963`, `brand-soft #EBF1FC`, `accent #0D9488`, `accent-text #0B6E66`, `ink #0F172A`, `muted #475569`, `surface #F8FAFC`, `line #E2E8F0` |
+| Semánticos (texto AA) | `success #047857`, `warning #B45309`, `danger #B91C1C` |
+| Gráficos y métricas | `capital #0F3D91`, `rentabilidad #10B981`, `proyección #38BDF8`, `alerta #F59E0B`, `riesgo #EF4444` |
 | Tipografía | Inter · 12 / 14 / 16 / 20 / 24 / 32 px |
 | Espaciado | múltiplos de 4 px: 8, 12, 16, 24, 32 |
 | Radios | tarjeta 12 px, control 8 px, pill 999 px |
@@ -44,7 +45,7 @@ Definidos en `src/index.css` (`@theme`) y `src/lib/designTokens.js`.
 
 Las opciones del encabezado (menú, cuenta, acceso y logo) usan un fondo más cargado al pasar el cursor (`brand-strong` / `brand-soft`) y vuelven a su color original al retirarlo, con transición de 200 ms.
 
-Todas las tarjetas usan la clase `.card-hover`: al pasar el cursor o enfocar un control interno se elevan 2 px, aumentan la sombra y el borde se torna verde, con transición de 240 ms. Con `prefers-reduced-motion: reduce` la animación se desactiva.
+Todas las tarjetas usan la clase `.card-hover`: al pasar el cursor o enfocar un control interno se elevan 2 px, aumentan la sombra y el borde se torna azul institucional, con transición de 240 ms. Con `prefers-reduced-motion: reduce` la animación se desactiva.
 
 Las secciones marcadas con `data-reveal` entran con opacidad y un desplazamiento de 24 px durante 700 ms (`ease-out`) cuando cruzan el 15 % del viewport. `src/lib/reveal.js` añade la clase `reveal-visible` y deja el contenido visible de forma permanente. Si el usuario prefiere movimiento reducido o el módulo no puede iniciarse, el contenido se muestra sin ocultarse.
 
