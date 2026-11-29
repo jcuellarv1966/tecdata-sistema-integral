@@ -93,6 +93,25 @@ body {
   }
 }
 
+/* Scroll reveal (S26): el contenido es visible por defecto y solo se oculta
+   cuando reveal.js activa el observador y el usuario no prefiere menos movimiento. */
+.js-reveal [data-reveal]:not(.reveal-visible) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.js-reveal [data-reveal] {
+  transition:
+    opacity 700ms ease-out,
+    transform 700ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 .table th,
 .table td {
   border-bottom: 1px solid #e3e8e6;

@@ -25,6 +25,7 @@ Definidos en `src/index.css` (`@theme`) y `src/lib/designTokens.js`.
 | Tarjeta de contenido | 480 × 280 px (ancho fluido en móvil) |
 | Imagen de tarjeta | 480 × 160 px en pantalla (800 × 260 px de fuente) |
 | Escala landing (S18) | H1 `clamp(32, 4vw, 48)` · H2 `clamp(24, 3vw, 32)` · cuerpo 16 · etiquetas 14 · secciones 64/96 px · ancho máximo 1200 px · grillas 1/2/3 columnas |
+| Scroll reveal (S26, ajustado) | Umbral `0,15` · desplazamiento 24 px · transición 700 ms `ease-out` · contenido visible por defecto · se desactiva con `prefers-reduced-motion: reduce` |
 
 ## 3. Componentes
 
@@ -44,6 +45,8 @@ Definidos en `src/index.css` (`@theme`) y `src/lib/designTokens.js`.
 Las opciones del encabezado (menú, cuenta, acceso y logo) usan un fondo más cargado al pasar el cursor (`brand-strong` / `brand-soft`) y vuelven a su color original al retirarlo, con transición de 200 ms.
 
 Todas las tarjetas usan la clase `.card-hover`: al pasar el cursor o enfocar un control interno se elevan 2 px, aumentan la sombra y el borde se torna verde, con transición de 240 ms. Con `prefers-reduced-motion: reduce` la animación se desactiva.
+
+Las secciones marcadas con `data-reveal` entran con opacidad y un desplazamiento de 24 px durante 700 ms (`ease-out`) cuando cruzan el 15 % del viewport. `src/lib/reveal.js` añade la clase `reveal-visible` y deja el contenido visible de forma permanente. Si el usuario prefiere movimiento reducido o el módulo no puede iniciarse, el contenido se muestra sin ocultarse.
 
 ## 4. Patrones responsive
 

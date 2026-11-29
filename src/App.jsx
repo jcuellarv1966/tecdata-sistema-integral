@@ -17,6 +17,7 @@ import { ToastProvider } from './components/Toast.jsx'
 import DetalleServicio from './pages/DetalleServicio.jsx'
 import DetalleInmueble from './pages/DetalleInmueble.jsx'
 import { pie } from './data/landingCopy.js'
+import { activarReveal } from './lib/reveal.js'
 
 export default function App() {
   const [path, setPath] = useState(window.location.pathname)
@@ -44,6 +45,11 @@ export default function App() {
     } = supabase.auth.onAuthStateChange((_e, s) => setSession(s))
     return () => subscription.unsubscribe()
   }, [])
+
+  useEffect(() => {
+    if (!ready) return undefined
+    return activarReveal()
+  }, [ready, path])
 
   const rutaPublica =
     path === '/' || path === '/login' || path.startsWith('/servicios/') || path.startsWith('/inmuebles/')

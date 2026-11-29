@@ -162,7 +162,7 @@ export default function PublicHome({ navigate }) {
         />
       </section>
 
-      <section id="about" aria-labelledby="titulo-about" className="space-y-6">
+      <section id="about" aria-labelledby="titulo-about" data-reveal className="space-y-6">
         <div className="grid gap-6 lg:grid-cols-[4fr_8fr] lg:items-start">
           <div>
             <p className="text-sm font-semibold uppercase tracking-widest text-accent-text">{about.eyebrow}</p>
@@ -181,7 +181,7 @@ export default function PublicHome({ navigate }) {
           </div>
         </div>
 
-        <div id="propuesta" aria-labelledby="titulo-propuesta">
+        <div id="propuesta" aria-labelledby="titulo-propuesta" data-reveal>
           <h2 id="titulo-propuesta" className="mb-3 text-xl font-bold">
             Por qué TEC DATA
           </h2>
@@ -216,7 +216,7 @@ export default function PublicHome({ navigate }) {
         ))}
       </section>
 
-      <section id="servicios">
+      <section id="servicios" data-reveal>
         <h2 className="mb-1 text-xl font-bold">Productos y servicios</h2>
         <p className="mb-4 text-sm text-muted">Diez soluciones organizadas por área de atención.</p>
         <div className="space-y-6">
@@ -244,13 +244,13 @@ export default function PublicHome({ navigate }) {
         </div>
       </section>
 
-      <section id="proyectos">
+      <section id="proyectos" data-reveal>
         <h2 className="mb-1 text-xl font-bold">Proyectos</h2>
         <p className="mb-4 text-sm text-muted">Tres casos públicos agregados. Sin identidad de terceros.</p>
         <Proyectos proyectos={PROYECTOS} />
       </section>
 
-      <section id="inmuebles" aria-busy={cargando}>
+      <section id="inmuebles" aria-busy={cargando} data-reveal>
         <h2 className="mb-1 text-xl font-bold">Portal inmobiliario</h2>
         <p className="mb-4 text-sm text-muted">Ofertas públicas agregadas. Sin datos de propietarios.</p>
         <div className="grid gap-3 justify-items-center sm:grid-cols-2">
@@ -285,7 +285,7 @@ export default function PublicHome({ navigate }) {
         </div>
       </section>
 
-      <section id="mercado" aria-busy={cargando}>
+      <section id="mercado" aria-busy={cargando} data-reveal>
         <h2 className="mb-3 text-xl font-bold">Información de mercado</h2>
         <Card title="Cotizaciones de referencia" subtitle="Actualización diaria · solo lectura" icon={LineChart}>
           {cargando ? (
@@ -330,13 +330,13 @@ export default function PublicHome({ navigate }) {
         </Card>
       </section>
 
-      <section id="testimonios">
+      <section id="testimonios" data-reveal>
         <h2 className="mb-1 text-xl font-bold">Lo que dicen nuestros clientes</h2>
         <p className="mb-4 text-sm text-muted">Solo publicamos experiencias con autorización expresa.</p>
         <TestimoniosCarrusel />
       </section>
 
-      <Card id="contacto" title={contacto.titulo} subtitle={contacto.descripcion} icon={Mail}>
+      <Card id="contacto" title={contacto.titulo} subtitle={contacto.descripcion} icon={Mail} data-reveal>
         <p className="mt-3 text-sm text-muted">{institucion?.sede || contacto.sede}</p>
         <form onSubmit={enviar} noValidate className="mt-4 grid gap-3 sm:grid-cols-2">
           <Input
