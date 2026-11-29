@@ -15,7 +15,7 @@ Se declara cerrado el rediseño visual ejecutado en los sprints **S10 a S16**, d
 | S12 Recursos gráficos | 16 WebP autocustodiadas y licencias registradas |
 | S13 Superficies públicas | Skeletons, contraseña visible, confirmación de pago |
 | S14 Superficies internas | Validación por fila, confirmaciones y contexto de KPIs |
-| S15 Accesibilidad y pruebas | 66 E2E, axe limpio y 21 capturas de regresión |
+| S15 Accesibilidad y pruebas | 65 E2E al cierre del sprint (66 en el acta original); 73 en la verificación del 29/11, axe limpio y 21 capturas |
 | S16 Release y cierre | Build, CSP, despliegue, manual visual y esta acta |
 
 ## Verificación final
@@ -24,7 +24,7 @@ Se declara cerrado el rediseño visual ejecutado en los sprints **S10 a S16**, d
 |---|---|
 | Build de producción | OK |
 | Pruebas unitarias | 5 |
-| Pruebas E2E | 66 en verde |
+| Pruebas E2E | 73 declaradas en 5 archivos (66 al cierre del acta; +7 de mejoras posteriores a S16), **73/73 en verde el 29/11/2026** |
 | Capturas de regresión | 21, 0 fallos (`npm run test:visual`) |
 | axe WCAG AA | 0 violaciones graves en 7 rutas y estados vacíos |
 | OWASP ZAP baseline | 0 fallos, 8 advertencias informativas |
@@ -45,6 +45,10 @@ Se declara cerrado el rediseño visual ejecutado en los sprints **S10 a S16**, d
 2. Las tablas densas deben convertirse en tarjetas en móvil para no ocultar acciones críticas.
 3. Los estados de carga evitan confundir “cargando” con “sin datos”.
 4. Un único componente por tipo de elemento reduce drásticamente las regresiones visuales.
+
+## Mejoras posteriores al acta (29/11/2026)
+
+Con posterioridad a la firma se integraron, sobre `main`, ajustes visuales menores que no reabren los sprints: `c5b5706` (tipografía secundaria y CSP), `6f5baa7` (tarjetas 480×280), `2b13cf1` (imágenes 480×160), `aba0336` (hover del encabezado), `cb49013` y `f703c6a` (vistas de detalle con botón Volver), `01ee70b` y `0d98b41` (menú móvil) y `8ed9231` (iconos del menú). Añadieron 7 E2E: conteo vigente 73, catálogo 16 WebP / 372 KB. Detalle en `SPRINTS_REDISENO_VISUAL.md`.
 
 ## Pendientes para el siguiente ciclo
 

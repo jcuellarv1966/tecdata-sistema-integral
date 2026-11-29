@@ -19,7 +19,7 @@
 | Desbordamiento horizontal máximo | 0 px |
 | Elementos fuera de viewport | 0 |
 | Botones < 44 px | 0 |
-| Pruebas E2E Playwright | **65 en verde** |
+| Pruebas E2E Playwright | **65 en verde al cierre del sprint; 73/73 en verde el 29/11/2026** |
 | Pruebas unitarias | 5 |
 | Capturas de regresión | 21 (0 fallos) |
 

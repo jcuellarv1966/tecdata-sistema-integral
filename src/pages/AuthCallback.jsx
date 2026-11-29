@@ -10,7 +10,10 @@ export default function AuthCallback({ navigate }) {
     const hash = new URLSearchParams(window.location.hash.slice(1))
 
     const finish = (session) => {
-      if (!session) { setError('No se pudo completar el inicio de sesión.'); return }
+      if (!session) {
+        setError('No se pudo completar el inicio de sesión.')
+        return
+      }
       navigate(destinationForRole(roleFromSession(session)))
     }
 
@@ -18,7 +21,10 @@ export default function AuthCallback({ navigate }) {
     const code = query.get('code')
     if (code) {
       exchangeCodeForSession(code).then(async ({ error: exchangeError }) => {
-        if (exchangeError) { setError('No se pudo completar el inicio de sesión.'); return }
+        if (exchangeError) {
+          setError('No se pudo completar el inicio de sesión.')
+          return
+        }
         const { data } = await supabase.auth.getSession()
         finish(data.session)
       })
@@ -30,9 +36,13 @@ export default function AuthCallback({ navigate }) {
     const refreshToken = hash.get('refresh_token')
     if (accessToken && refreshToken) {
       window.history.replaceState({}, '', window.location.pathname)
-      supabase.auth.setSession({ access_token: accessToken, refresh_token: refreshToken })
+      supabase.auth
+        .setSession({ access_token: accessToken, refresh_token: refreshToken })
         .then(({ data, error: sessionError }) => {
-          if (sessionError) { setError('No se pudo completar el inicio de sesión.'); return }
+          if (sessionError) {
+            setError('No se pudo completar el inicio de sesión.')
+            return
+          }
           finish(data.session)
         })
       return
@@ -44,7 +54,11 @@ export default function AuthCallback({ navigate }) {
   return (
     <main className="max-w-md mx-auto px-5 py-16 text-center">
       <h1 className="text-xl font-bold">Procesando acceso…</h1>
-      {error && <p className="mt-3 text-sm text-danger" role="alert">{error}</p>}
+      {error && (
+        <p className="mt-3 text-sm text-danger" role="alert">
+          {error}
+        </p>
+      )}
     </main>
   )
 }

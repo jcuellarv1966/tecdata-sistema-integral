@@ -56,3 +56,21 @@ UI-23 build y CSP, UI-24 despliegue Dokploy, UI-25 manual visual, UI-26 acta de 
 - Sin cambios funcionales durante el rediseño; solo presentación, estados y microinteracciones.
 - Push a `main` previa aprobación del Product Owner al cierre de cada sprint.
 - Cada sprint adjunta capturas en los tres formatos a su acta.
+
+## Estado verificado y mejoras posteriores al cierre (29/11/2026)
+
+Tras la firma del acta de S16 se integraron mejoras visuales menores sobre la misma rama `main`. Se registran aquí para mantener trazabilidad; no reabren ningún sprint:
+
+| Commit | Mejora |
+|---|---|
+| `c5b5706` | Tipografía secundaria y refuerzo de cabeceras CSP |
+| `6f5baa7` | Tarjetas de contenido uniformes de 480 × 280 px |
+| `2b13cf1` | Imágenes de tarjeta uniformes de 480 × 160 px |
+| `aba0336` | Hover uniforme de las opciones del encabezado |
+| `cb49013` | Vistas de detalle de tarjetas con botón Volver |
+| `f703c6a` | Detalle de inmuebles con botón Volver |
+| `01ee70b` | Ancho del menú móvil corregido y backdrop |
+| `0d98b41` | Reducción a la mitad del ancho del menú móvil |
+| `8ed9231` | Iconos en las opciones del menú del encabezado |
+
+Estas mejoras añadieron 7 pruebas E2E: el conteo vigente es **73 pruebas en 5 archivos** (frente a las 66 del acta), **73/73 en verde el 29/11/2026**. El catálogo gráfico quedó en **16 WebP / 372 KB**.

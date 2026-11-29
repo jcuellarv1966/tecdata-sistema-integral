@@ -1,6 +1,7 @@
 import { useId } from 'react'
 
-const control = 'min-h-11 w-full rounded-control border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/70 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20'
+const control =
+  'min-h-11 w-full rounded-control border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/70 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20'
 
 function FieldLabel({ id, label, hideLabel }) {
   if (!label) return null
@@ -12,8 +13,18 @@ function FieldLabel({ id, label, hideLabel }) {
 }
 
 function FieldMessage({ id, help, error }) {
-  if (error) return <p id={id} className="mt-1 text-xs text-danger" role="alert">{error}</p>
-  if (help) return <p id={id} className="mt-1 text-xs text-muted">{help}</p>
+  if (error)
+    return (
+      <p id={id} className="mt-1 text-xs text-danger" role="alert">
+        {error}
+      </p>
+    )
+  if (help)
+    return (
+      <p id={id} className="mt-1 text-xs text-muted">
+        {help}
+      </p>
+    )
   return null
 }
 
@@ -24,7 +35,12 @@ export function Input({ label, hideLabel = false, help, error, id, icon: Icon, t
     <div className={className}>
       <FieldLabel id={inputId} label={label} hideLabel={hideLabel} />
       <div className="relative">
-        {Icon && <Icon aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />}
+        {Icon && (
+          <Icon
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+          />
+        )}
         <input
           id={inputId}
           aria-label={props['aria-label'] || (!hideLabel ? undefined : label)}

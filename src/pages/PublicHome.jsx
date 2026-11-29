@@ -1,8 +1,5 @@
 import { useEffect, useState } from 'react'
-import {
-  Building2, CircleAlert, LineChart, LogIn, Mail, Send,
-  Sparkles, TrendingDown, TrendingUp,
-} from 'lucide-react'
+import { Building2, CircleAlert, LineChart, LogIn, Mail, Send, Sparkles, TrendingDown, TrendingUp } from 'lucide-react'
 import { supabase, publicSupabase } from '../lib/supabaseClient.js'
 import Badge from '../components/Badge.jsx'
 import Button from '../components/Button.jsx'
@@ -19,7 +16,7 @@ import { DESTACADOS, SERVICIOS } from '../data/servicios.js'
 const IMG_INMUEBLE = {
   Vivienda: '/images/inmueble-1.webp',
   Comercial: '/images/inmueble-2.webp',
-  Terreno: '/images/inmueble-3.webp',
+  Terreno: '/images/inmueble-3.webp'
 }
 
 export default function PublicHome({ navigate }) {
@@ -50,7 +47,7 @@ export default function PublicHome({ navigate }) {
         e.preventDefault()
         abrirInmueble(inmueble)
       }
-    },
+    }
   })
 
   const propsTarjeta = (slug, etiqueta) => ({
@@ -63,17 +60,27 @@ export default function PublicHome({ navigate }) {
         e.preventDefault()
         abrirDetalle(slug)
       }
-    },
+    }
   })
 
   useEffect(() => {
     Promise.all([
-      publicSupabase.from('institucion').select('razon_social, sede').limit(1).maybeSingle()
+      publicSupabase
+        .from('institucion')
+        .select('razon_social, sede')
+        .limit(1)
+        .maybeSingle()
         .then(({ data }) => setInstitucion(data)),
-      publicSupabase.from('v_ofertas_publicas').select('titulo, ubicacion, tipo, precio').limit(6)
+      publicSupabase
+        .from('v_ofertas_publicas')
+        .select('titulo, ubicacion, tipo, precio')
+        .limit(6)
         .then(({ data }) => setInmuebles(data || [])),
-      publicSupabase.from('v_cotizaciones_publicas').select('instrumento, valor, variacion, fecha').limit(6)
-        .then(({ data }) => setCotizaciones(data || [])),
+      publicSupabase
+        .from('v_cotizaciones_publicas')
+        .select('instrumento, valor, variacion, fecha')
+        .limit(6)
+        .then(({ data }) => setCotizaciones(data || []))
     ]).finally(() => setCargando(false))
   }, [])
 
@@ -86,10 +93,16 @@ export default function PublicHome({ navigate }) {
     }
     setSending(true)
     const { error: dbError } = await supabase.from('contactos').insert({
-      nombre: form.nombre.trim(), email: form.email.trim(),
-      motivo: form.motivo || 'general', mensaje: form.mensaje.trim(),
+      nombre: form.nombre.trim(),
+      email: form.email.trim(),
+      motivo: form.motivo || 'general',
+      mensaje: form.mensaje.trim()
     })
-    if (dbError) { setSending(false); setError('No se pudo registrar su solicitud.'); return }
+    if (dbError) {
+      setSending(false)
+      setError('No se pudo registrar su solicitud.')
+      return
+    }
     await supabase.functions.invoke('notify-contact', { body: form }).catch(() => {})
     setSending(false)
     setForm({ nombre: '', email: '', motivo: '', mensaje: '' })
@@ -98,17 +111,28 @@ export default function PublicHome({ navigate }) {
 
   return (
     <main className="max-w-5xl mx-auto px-5 py-10 space-y-8">
-      <section id="inicio" className="card-hover grid gap-6 rounded-card border border-line bg-white p-6 shadow-sm md:grid-cols-[1.35fr_1fr] md:items-center">
+      <section
+        id="inicio"
+        className="card-hover grid gap-6 rounded-card border border-line bg-white p-6 shadow-sm md:grid-cols-[1.35fr_1fr] md:items-center"
+      >
         <div>
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-text">
-            <Sparkles aria-hidden="true" className="h-4 w-4" />Alta tecnología en inversiones rentables
+            <Sparkles aria-hidden="true" className="h-4 w-4" />
+            Alta tecnología en inversiones rentables
           </p>
           <h1 className="mt-2 text-3xl font-bold text-ink">{institucion?.razon_social || 'TEC DATA S.A.C.'}</h1>
-          <p className="mt-3 text-muted">Información, asesoría e intermediación para PYMES, inversionistas y empresarios.</p>
+          <p className="mt-3 text-muted">
+            Información, asesoría e intermediación para PYMES, inversionistas y empresarios.
+          </p>
           <div className="mt-5 flex flex-wrap gap-2">
-            <Button icon={LogIn} onClick={() => navigate('/login')}>Ingresar a los portales</Button>
-            <Button variant="secondary" icon={Mail}
-              onClick={() => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })}>
+            <Button icon={LogIn} onClick={() => navigate('/login')}>
+              Ingresar a los portales
+            </Button>
+            <Button
+              variant="secondary"
+              icon={Mail}
+              onClick={() => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })}
+            >
               Enviar un mensaje
             </Button>
           </div>
@@ -116,7 +140,9 @@ export default function PublicHome({ navigate }) {
         <img
           src="/images/hero-oficina.webp"
           alt="Oficinas corporativas de TEC DATA"
-          width="1280" height="560" fetchPriority="high"
+          width="1280"
+          height="560"
+          fetchPriority="high"
           className="h-40 w-full rounded-control object-cover md:h-48"
         />
       </section>
@@ -128,8 +154,7 @@ export default function PublicHome({ navigate }) {
             {...propsTarjeta(item.slug, item.title)}
             className="card-hover card-uniform cursor-pointer overflow-hidden rounded-card border border-line bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-accent"
           >
-            <img src={item.image} alt={item.alt} width="800" height="500" loading="lazy"
-              className="card-image" />
+            <img src={item.image} alt={item.alt} width="800" height="500" loading="lazy" className="card-image" />
             <div className="p-4">
               <h3 className="font-semibold text-ink">{item.title}</h3>
               <p className="mt-1 text-sm text-muted">{item.text}</p>
@@ -161,45 +186,71 @@ export default function PublicHome({ navigate }) {
       <section id="inmuebles">
         <h2 className="mb-3 text-xl font-bold">Portal inmobiliario</h2>
         <div className="grid gap-3 justify-items-center sm:grid-cols-2">
-          {cargando && [0, 1, 2].map(i => <CardSkeleton key={i} rows={4} />)}
+          {cargando && [0, 1, 2].map((i) => <CardSkeleton key={i} rows={4} />)}
           {!cargando && inmuebles.length === 0 && (
             <div className="card-hover sm:col-span-3 rounded-card border border-line bg-white">
-              <EmptyState image="/images/estado-vacio.webp" title="Sin ofertas publicadas" description="Las propiedades disponibles se mostrarán aquí." />
+              <EmptyState
+                image="/images/estado-vacio.webp"
+                title="Sin ofertas publicadas"
+                description="Las propiedades disponibles se mostrarán aquí."
+              />
             </div>
           )}
-          {!cargando && inmuebles.map((inm) => (
-            <Card
-              key={inm.titulo}
-              uniform
-              banner={IMG_INMUEBLE[inm.tipo] || '/images/inmueble-1.webp'}
-              bannerAlt={`${inm.tipo} en ${inm.ubicacion || 'Nuevo Chimbote'}`}
-              {...propsInmueble(inm)}
-              className="cursor-pointer focus-visible:outline-2 focus-visible:outline-accent"
-            >
-              <Badge tone="brand" icon={Building2}>{inm.tipo}</Badge>
-              <h3 className="mt-2 font-semibold">{inm.titulo}</h3>
-              <p className="text-xs text-muted">{inm.ubicacion}</p>
-              <p className="mt-1 font-bold text-brand">{formatMoney(inm.precio)}</p>
-            </Card>
-          ))}
+          {!cargando &&
+            inmuebles.map((inm) => (
+              <Card
+                key={inm.titulo}
+                uniform
+                banner={IMG_INMUEBLE[inm.tipo] || '/images/inmueble-1.webp'}
+                bannerAlt={`${inm.tipo} en ${inm.ubicacion || 'Nuevo Chimbote'}`}
+                {...propsInmueble(inm)}
+                className="cursor-pointer focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                <Badge tone="brand" icon={Building2}>
+                  {inm.tipo}
+                </Badge>
+                <h3 className="mt-2 font-semibold">{inm.titulo}</h3>
+                <p className="text-xs text-muted">{inm.ubicacion}</p>
+                <p className="mt-1 font-bold text-brand">{formatMoney(inm.precio)}</p>
+              </Card>
+            ))}
         </div>
       </section>
 
       <section id="mercado">
         <h2 className="mb-3 text-xl font-bold">Información de mercado</h2>
         <Card title="Cotizaciones de referencia" subtitle="Actualización diaria" icon={LineChart}>
-          {cargando ? <TableSkeleton rows={4} /> : (
+          {cargando ? (
+            <TableSkeleton rows={4} />
+          ) : (
             <ResponsiveTable labels={['Instrumento', 'Valor', 'Variación', 'Fecha']} className="w-full">
-              <thead><tr><th>Instrumento</th><th>Valor</th><th>Variación</th><th>Fecha</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Instrumento</th>
+                  <th>Valor</th>
+                  <th>Variación</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
               <tbody>
                 {cotizaciones.length === 0 && (
-                  <TableEmpty colSpan={4} title="Sin cotizaciones" description="No hay datos publicados para hoy." image="/images/estado-vacio.webp" />
+                  <TableEmpty
+                    colSpan={4}
+                    title="Sin cotizaciones"
+                    description="No hay datos publicados para hoy."
+                    image="/images/estado-vacio.webp"
+                  />
                 )}
                 {cotizaciones.map((c, i) => (
                   <tr key={i}>
-                    <td>{c.instrumento}</td><td>{Number(c.valor).toFixed(2)}</td>
+                    <td>{c.instrumento}</td>
+                    <td>{Number(c.valor).toFixed(2)}</td>
                     <td className={Number(c.variacion) >= 0 ? 'text-success' : 'text-danger'}>
-                      {Number(c.variacion) >= 0 ? <TrendingUp aria-hidden="true" className="mr-1 inline h-3.5 w-3.5" /> : <TrendingDown aria-hidden="true" className="mr-1 inline h-3.5 w-3.5" />}
+                      {Number(c.variacion) >= 0 ? (
+                        <TrendingUp aria-hidden="true" className="mr-1 inline h-3.5 w-3.5" />
+                      ) : (
+                        <TrendingDown aria-hidden="true" className="mr-1 inline h-3.5 w-3.5" />
+                      )}
                       {Number(c.variacion).toFixed(2)} %
                     </td>
                     <td>{c.fecha}</td>
@@ -213,13 +264,46 @@ export default function PublicHome({ navigate }) {
 
       <Card id="contacto" title="Contacto" subtitle={institucion?.sede || 'Nuevo Chimbote, Ancash, Perú'} icon={Mail}>
         <form onSubmit={enviar} className="mt-4 grid gap-3 sm:grid-cols-2">
-          <Input label="Nombre" placeholder="Nombre completo" value={form.nombre} onChange={e => setForm({ ...form, nombre: e.target.value })} required />
-          <Input label="Correo electrónico" type="email" placeholder="nombre@empresa.com" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required />
-          <Input label="Motivo" placeholder="Motivo de la solicitud" className="sm:col-span-2" value={form.motivo} onChange={e => setForm({ ...form, motivo: e.target.value })} />
-          <Textarea label="Mensaje" placeholder="Cuéntenos en qué podemos ayudarle" className="sm:col-span-2" value={form.mensaje} onChange={e => setForm({ ...form, mensaje: e.target.value })} required />
+          <Input
+            label="Nombre"
+            placeholder="Nombre completo"
+            value={form.nombre}
+            onChange={(e) => setForm({ ...form, nombre: e.target.value })}
+            required
+          />
+          <Input
+            label="Correo electrónico"
+            type="email"
+            placeholder="nombre@empresa.com"
+            value={form.email}
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            required
+          />
+          <Input
+            label="Motivo"
+            placeholder="Motivo de la solicitud"
+            className="sm:col-span-2"
+            value={form.motivo}
+            onChange={(e) => setForm({ ...form, motivo: e.target.value })}
+          />
+          <Textarea
+            label="Mensaje"
+            placeholder="Cuéntenos en qué podemos ayudarle"
+            className="sm:col-span-2"
+            value={form.mensaje}
+            onChange={(e) => setForm({ ...form, mensaje: e.target.value })}
+            required
+          />
           <div className="sm:col-span-2">
-            <Button type="submit" icon={Send} loading={sending}>Enviar solicitud</Button>
-            {error && <p className="mt-2 flex items-center gap-2 text-sm text-danger" role="alert"><CircleAlert aria-hidden="true" className="h-4 w-4" />{error}</p>}
+            <Button type="submit" icon={Send} loading={sending}>
+              Enviar solicitud
+            </Button>
+            {error && (
+              <p className="mt-2 flex items-center gap-2 text-sm text-danger" role="alert">
+                <CircleAlert aria-hidden="true" className="h-4 w-4" />
+                {error}
+              </p>
+            )}
           </div>
         </form>
       </Card>

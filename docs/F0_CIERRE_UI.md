@@ -8,9 +8,11 @@ Plan aprobado por el usuario el 28 de noviembre de 2026, incluidas las fuentes d
 | UI-02 | Tablas adaptativas | Cerrado | `ResponsiveTable` apila 16 tablas como tarjetas con rótulos por celda en <768 px |
 | UI-03 | Cabecera adaptable | Cerrado | Menú colapsable hasta 1024 px, avatar con menú de cuenta, logo sin salto de línea |
 | UI-04 | Controles táctiles y etiquetas | Cerrado | `aria-label` en todos los campos; min-height 44 px y 16 px de fuente en móvil |
-| UI-05 | Doble cliente GoTrue | Cerrado | `storageKey` propio para el cliente público |
-| UI-06 | Legibilidad de datos | Cerrado | Composición del portafolio en texto; referencias de compra con etiqueta |
-| UI-07 | Contraste del menú activo | Cerrado | `bg-brand-dark` en el elemento activo (4.4 → >4.5:1) |
+| UI-05a | Doble cliente GoTrue | Cerrado | `storageKey` propio para el cliente público |
+| UI-06a | Legibilidad de datos | Cerrado | Composición del portafolio en texto; referencias de compra con etiqueta |
+| UI-07a | Contraste del menú activo | Cerrado | `bg-brand-dark` en el elemento activo (4.4 → >4.5:1) |
+
+> Nota de auditoría (29/11/2026): los IDs UI-05 a UI-07 de esta fase se renombraron a UI-05a–UI-07a para evitar la colisión con los IDs UI-05…08 del sistema de diseño (F1/S11).
 
 ## Métricas antes / después
 

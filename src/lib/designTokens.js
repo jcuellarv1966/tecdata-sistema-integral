@@ -13,12 +13,12 @@ export const tokens = {
     line: '#D8DEDC',
     success: '#177245',
     warning: '#B54708',
-    danger: '#B42318',
+    danger: '#B42318'
   },
   radius: { card: '12px', control: '8px', pill: '999px' },
   space: [0, 4, 8, 12, 16, 24, 32, 48],
   font: [12, 14, 16, 20, 24, 32],
   touchTarget: 44,
   contentCard: { width: 480, height: 280, imageHeight: 160 },
-  breakpoints: { sm: 640, md: 768, lg: 1024 },
+  breakpoints: { sm: 640, md: 768, lg: 1024 }
 }

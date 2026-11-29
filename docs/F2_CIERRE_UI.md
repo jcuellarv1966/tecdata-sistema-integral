@@ -22,4 +22,4 @@
 - Playwright → **32 pruebas E2E en verde**, incluida `recursos gráficos locales cargan y usan carga diferida`.
 - Revisión visual en PC (1440 px) y móvil (390 px): imágenes nítidas, sin desbordamiento y con carga diferida.
 - Corrección de despliegue: el `Dockerfile` ahora copia `public/`, sin lo cual la imagen devolvía el fallback SPA (`text/html`). CI verifica `dist/images/hero-oficina.webp` tras el build; `docker build` validado con imágenes dentro de la imagen final.
-- Ampliación posterior (28/11/2026): catálogo ampliado a **16 WebP / 296 KB** con 9 miniaturas nuevas para las tarjetas de servicios. Fuentes validadas y criterios en `docs/RECURSOS_GRAFICOS.md` y en `_Documentos_Ciclo_Software/Fuentes_Imagenes_Gratuitas_TECDATA.pdf`.
+- Ampliación posterior (28/11/2026): catálogo ampliado a **16 WebP / 372 KB** con 9 miniaturas nuevas para las tarjetas de servicios. Fuentes validadas y criterios en `docs/RECURSOS_GRAFICOS.md` y en `_Documentos_Ciclo_Software/Fuentes_Imagenes_Gratuitas_TECDATA.pdf`.

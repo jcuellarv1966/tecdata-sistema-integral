@@ -1,8 +1,20 @@
 import { useState } from 'react'
 import {
-  BarChart3, BriefcaseBusiness, Building2, CreditCard, FileText, History,
-  Home, IdCard, Layers, Mail, Menu as MenuIcon, TrendingUp, Users, Wallet,
-  LayoutDashboard,
+  BarChart3,
+  BriefcaseBusiness,
+  Building2,
+  CreditCard,
+  FileText,
+  History,
+  Home,
+  IdCard,
+  Layers,
+  Mail,
+  Menu as MenuIcon,
+  TrendingUp,
+  Users,
+  Wallet,
+  LayoutDashboard
 } from 'lucide-react'
 
 const ITEMS = {
@@ -11,7 +23,7 @@ const ITEMS = {
     { label: 'Servicios', to: '/#servicios', icon: BriefcaseBusiness },
     { label: 'Inmuebles', to: '/#inmuebles', icon: Building2 },
     { label: 'Mercado', to: '/#mercado', icon: TrendingUp },
-    { label: 'Contacto', to: '/#contacto', icon: Mail },
+    { label: 'Contacto', to: '/#contacto', icon: Mail }
   ],
   intranet: [
     { label: 'Panel', to: '/intranet', icon: LayoutDashboard },
@@ -20,7 +32,7 @@ const ITEMS = {
     { label: 'KPIs', to: '/intranet/kpis', icon: BarChart3 },
     { label: 'Documentos', to: '/intranet#documentos', icon: FileText },
     { label: 'Personal', to: '/intranet#personal', icon: IdCard },
-    { label: 'Bitácora', to: '/intranet#bitacora', icon: History },
+    { label: 'Bitácora', to: '/intranet#bitacora', icon: History }
   ],
   extranet: [
     { label: 'Panel', to: '/extranet', icon: LayoutDashboard },
@@ -29,8 +41,8 @@ const ITEMS = {
     { label: 'Portafolio', to: '/extranet#portafolio', icon: BriefcaseBusiness },
     { label: 'Juntas', to: '/extranet#juntas', icon: Users },
     { label: 'Suscripciones', to: '/extranet#suscripciones', icon: Layers },
-    { label: 'Pagos', to: '/extranet/pagos', icon: CreditCard },
-  ],
+    { label: 'Pagos', to: '/extranet/pagos', icon: CreditCard }
+  ]
 }
 
 export default function Menu({ entorno, navigate, path }) {

@@ -7,4 +7,4 @@
 | Optimización de latencia a 500 concurrentes | Ejecutar | Resuelta parcialmente con caché pública; ver `OPTIMIZACION_RENDIMIENTO.md` |
 | Despliegue automatizado en Dokploy | Ejecutar | Aplicación GitHub con autoDeploy y `Dockerfile`; ver `DESPLIEGUE_AUTOMATICO.md` |
 
-Estos tres puntos no bloquean la operación actual del sistema y quedan documentados para el siguiente ciclo de gobierno.
+Estos cuatro puntos no bloquean la operación actual del sistema y quedan documentados para el siguiente ciclo de gobierno.

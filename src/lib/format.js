@@ -1,7 +1,9 @@
 export function formatMoney(value, currency = 'PEN') {
   const n = Number(value || 0)
   return new Intl.NumberFormat('es-PE', {
-    style: 'currency', currency, minimumFractionDigits: 2,
+    style: 'currency',
+    currency,
+    minimumFractionDigits: 2
   }).format(n)
 }
 
@@ -11,11 +13,15 @@ export function formatDate(value) {
 }
 
 export function roleLabel(role) {
-  return {
-    admin: 'Administrador',
-    empleado: 'Empleado',
-    cliente: 'Cliente',
-    proveedor: 'Proveedor',
-    socio: 'Socio estratégico',
-  }[role] || role || 'Sin rol'
+  return (
+    {
+      admin: 'Administrador',
+      empleado: 'Empleado',
+      cliente: 'Cliente',
+      proveedor: 'Proveedor',
+      socio: 'Socio estratégico'
+    }[role] ||
+    role ||
+    'Sin rol'
+  )
 }

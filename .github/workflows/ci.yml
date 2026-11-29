@@ -22,8 +22,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint/Format check
-        run: npx prettier --check "src/**/*.{js,jsx,css}" || true
+      - name: Lint/Format check (bloqueante)
+        run: npx prettier --check "src/**/*.{js,jsx,css}"
 
       - name: Unit tests
         run: npm test
@@ -36,15 +36,18 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
-      - name: Pruebas RLS (pgTAP, opcional)
+      - name: Pruebas RLS (pgTAP, obligatorias si hay DATABASE_URL)
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
+          test -f supabase/tests/0002_rls_test.sql
+          test -f supabase/tests/0006_mfa_rls_test.sql
           if [ -n "$DATABASE_URL" ]; then
+            echo "DATABASE_URL disponible: ejecutando pgTAP (cualquier fallo falla el CI)"
             psql "$DATABASE_URL" -f supabase/tests/0002_rls_test.sql
             psql "$DATABASE_URL" -f supabase/tests/0006_mfa_rls_test.sql
           else
-            echo "DATABASE_URL no configurado; se omiten pruebas RLS"
+            echo "::warning::DATABASE_URL no configurado; pgTAP omitido. Configure el secreto para habilitar la compuerta de RLS."
           fi
 
       - name: E2E tests

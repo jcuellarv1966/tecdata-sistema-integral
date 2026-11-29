@@ -38,7 +38,9 @@ export default function App() {
       setSession(data.session)
       setReady(true)
     })
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, s) => setSession(s))
+    const {
+      data: { subscription }
+    } = supabase.auth.onAuthStateChange((_e, s) => setSession(s))
     return () => subscription.unsubscribe()
   }, [])
 
@@ -47,43 +49,45 @@ export default function App() {
   const role = roleFromSession(session)
   let page
   if (path === '/auth/callback') page = <AuthCallback navigate={navigate} />
-  else if (path.startsWith('/servicios/')) page = (
-    <DetalleServicio slug={path.split('/')[2]} navigate={navigate} />
-  )
-  else if (path.startsWith('/inmuebles/')) page = (
-    <DetalleInmueble slug={path.split('/')[2]} navigate={navigate} />
-  )
+  else if (path.startsWith('/servicios/')) page = <DetalleServicio slug={path.split('/')[2]} navigate={navigate} />
+  else if (path.startsWith('/inmuebles/')) page = <DetalleInmueble slug={path.split('/')[2]} navigate={navigate} />
   else if (path === '/login') page = <Login session={session} navigate={navigate} />
-  else if (path === '/intranet') page = (
-    <RequireAuth session={session} allow={['admin', 'empleado']} navigate={navigate}>
-      <IntranetDashboard />
-    </RequireAuth>
-  )
-  else if (path === '/intranet/usuarios') page = (
-    <RequireAuth session={session} allow={['admin', 'empleado']} navigate={navigate}>
-      <Usuarios />
-    </RequireAuth>
-  )
-  else if (path === '/intranet/finanzas') page = (
-    <RequireAuth session={session} allow={['admin', 'empleado']} navigate={navigate}>
-      <Finanzas />
-    </RequireAuth>
-  )
-  else if (path === '/intranet/kpis') page = (
-    <RequireAuth session={session} allow={['admin', 'empleado']} navigate={navigate}>
-      <Kpis />
-    </RequireAuth>
-  )
-  else if (path === '/extranet/pagos') page = (
-    <RequireAuth session={session} navigate={navigate}>
-      <Pagos session={session} />
-    </RequireAuth>
-  )
-  else if (path === '/extranet') page = (
-    <RequireAuth session={session} navigate={navigate}>
-      <ExtranetDashboard session={session} />
-    </RequireAuth>
-  )
+  else if (path === '/intranet')
+    page = (
+      <RequireAuth session={session} allow={['admin', 'empleado']} navigate={navigate}>
+        <IntranetDashboard />
+      </RequireAuth>
+    )
+  else if (path === '/intranet/usuarios')
+    page = (
+      <RequireAuth session={session} allow={['admin', 'empleado']} navigate={navigate}>
+        <Usuarios />
+      </RequireAuth>
+    )
+  else if (path === '/intranet/finanzas')
+    page = (
+      <RequireAuth session={session} allow={['admin', 'empleado']} navigate={navigate}>
+        <Finanzas />
+      </RequireAuth>
+    )
+  else if (path === '/intranet/kpis')
+    page = (
+      <RequireAuth session={session} allow={['admin', 'empleado']} navigate={navigate}>
+        <Kpis />
+      </RequireAuth>
+    )
+  else if (path === '/extranet/pagos')
+    page = (
+      <RequireAuth session={session} navigate={navigate}>
+        <Pagos session={session} />
+      </RequireAuth>
+    )
+  else if (path === '/extranet')
+    page = (
+      <RequireAuth session={session} navigate={navigate}>
+        <ExtranetDashboard session={session} />
+      </RequireAuth>
+    )
   else page = <PublicHome navigate={navigate} />
 
   return (

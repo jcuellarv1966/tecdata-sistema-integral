@@ -18,16 +18,30 @@ export default function Card({
       {...props}
     >
       {banner && (
-        <img src={banner} alt={bannerAlt} aria-hidden={bannerAlt ? undefined : true} width="800" height="160"
-          loading="lazy" className="card-image" />
+        <img
+          src={banner}
+          alt={bannerAlt}
+          aria-hidden={bannerAlt ? undefined : true}
+          width="800"
+          height="160"
+          loading="lazy"
+          className="card-image"
+        />
       )}
       <div className={`${banner ? 'flex min-h-0 flex-1 flex-col p-3' : ''} ${bodyClassName}`}>
         {(title || subtitle || actions || Icon || thumbnail) && (
           <div className="mb-3 flex items-start justify-between gap-3">
             <div className="flex items-start gap-2">
               {thumbnail ? (
-                <img src={thumbnail} alt="" aria-hidden="true" width="240" height="240" loading="lazy"
-                  className="h-10 w-10 shrink-0 rounded-control object-cover" />
+                <img
+                  src={thumbnail}
+                  alt=""
+                  aria-hidden="true"
+                  width="240"
+                  height="240"
+                  loading="lazy"
+                  className="h-10 w-10 shrink-0 rounded-control object-cover"
+                />
               ) : Icon ? (
                 <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
               ) : null}

@@ -1,6 +1,6 @@
 # Configuración de SSO con Google Workspace
 
-El frontend ya invoca `signInWithOAuth` con flujo **PKCE** y callback en `/auth/callback`. Falta únicamente la configuración externa del proveedor en Supabase Auth.
+El frontend invoca `signInWithOAuth` con flujo **PKCE** y callback en `/auth/callback`. El proveedor de Google en Supabase Auth quedó **configurado y verificado el 28/11/2026**; los pasos siguientes documentan la configuración aplicada y sirven como guía de recreación en otro entorno.
 
 ## Pasos pendientes (requieren credenciales de Google Cloud)
 

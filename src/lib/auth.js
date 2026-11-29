@@ -10,14 +10,14 @@ export async function signInWithGoogle() {
     options: {
       flowType: 'pkce',
       redirectTo: `${window.location.origin}/auth/callback`,
-      queryParams: { access_type: 'offline', prompt: 'consent' },
-    },
+      queryParams: { access_type: 'offline', prompt: 'consent' }
+    }
   })
 }
 
 export async function recoverPassword(email) {
   return supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${window.location.origin}/auth/callback`,
+    redirectTo: `${window.location.origin}/auth/callback`
   })
 }
 
@@ -37,7 +37,7 @@ export async function verifyTotp(factorId, code) {
   return supabase.auth.mfa.verify({
     factorId,
     challengeId: challenge.data.id,
-    code,
+    code
   })
 }
 

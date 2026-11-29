@@ -55,7 +55,7 @@ Todas las tarjetas usan la clase `.card-hover`: al pasar el cursor o enfocar un 
 ## 5. Imágenes e iconos
 
 - Iconos: `lucide-react` (MIT), trazo 1,75 px, 16/20/24 px, siempre con texto o `aria-label`. Cada opción del menú del encabezado incluye un icono a la izquierda del texto.
-- Imágenes: 16 WebP autocustodiados en `public/images/` (296 KB), fuentes y licencias en `docs/RECURSOS_GRAFICOS.md`.
+- Imágenes: 16 WebP autocustodiados en `public/images/` (372 KB), fuentes y licencias en `docs/RECURSOS_GRAFICOS.md`.
 - Reglas: `width`/`height`, `alt` descriptivo o decorativo, `loading="lazy"` salvo la imagen LCP.
 
 ## 6. Accesibilidad
@@ -63,7 +63,7 @@ Todas las tarjetas usan la clase `.card-hover`: al pasar el cursor o enfocar un 
 - axe WCAG AA en 7 rutas y estados vacíos sin violaciones graves.
 - Recorrido por teclado con foco visible (outline ámbar de 2 px).
 - Sin trampas de foco; `aria-current`, `aria-label`, `role="alert"` y `aria-live` donde corresponde.
-- Residuo menor: etiquetas secundarias de 12 px en badges/migas (sin impacto en axe).
+- Residuo cerrado: etiquetas secundarias (badges, migas y celdas de tabla) elevadas a 14 px en S15; sin violaciones axe.
 
 ## 7. Cómo extender
 
@@ -75,11 +75,12 @@ Todas las tarjetas usan la clase `.card-hover`: al pasar el cursor o enfocar un 
 ```bash
 npm run build
 npm test
+npx prettier --check "src/**/*.{js,jsx,css}"
 npx playwright test --project=chromium
 npm run test:visual
 npm run verify:headers
 ```
 
-## 9. Vistas de detalle
+## 8. Vistas de detalle
 
 Las tarjetas de la portada son interactivas: al hacer clic o pulsar Enter/Espacio abren `/servicios/{slug}` (servicios y destacados) o `/inmuebles/{slug}` (portal inmobiliario) dentro de la misma SPA. La vista muestra imagen, descripción, beneficios y un botón **Volver** que regresa al historial anterior (o al inicio si no hay historial). El contenido de servicios se define en `src/data/servicios.js`; las ofertas se guardan temporalmente en `sessionStorage` para sostener la vista de detalle tras una recarga.
