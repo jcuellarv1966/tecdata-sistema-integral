@@ -20,5 +20,19 @@ export const tokens = {
   font: [12, 14, 16, 20, 24, 32],
   touchTarget: 44,
   contentCard: { width: 480, height: 280, imageHeight: 160 },
-  breakpoints: { sm: 640, md: 768, lg: 1024 }
+  breakpoints: { sm: 640, md: 768, lg: 1024 },
+  // Extensión de la landing page (Sprint 18). Mantiene la escala base y añade
+  // tipografía fluida, ritmo vertical y un contenedor máximo de 1200 px.
+  landing: {
+    fontScale: {
+      h1: 'clamp(32px, 4vw, 48px)',
+      h2: 'clamp(24px, 3vw, 32px)',
+      body: '16px',
+      label: '14px'
+    },
+    roles: ['display', 'headline', 'title', 'body', 'label'],
+    spacing: { sectionMobile: 64, sectionDesktop: 96, gutter: 24 },
+    maxWidth: 1200,
+    grid: { mobile: 1, tablet: 2, desktop: 3 }
+  }
 }

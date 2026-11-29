@@ -24,6 +24,7 @@ Definidos en `src/index.css` (`@theme`) y `src/lib/designTokens.js`.
 | Touch target | 44 px mínimo |
 | Tarjeta de contenido | 480 × 280 px (ancho fluido en móvil) |
 | Imagen de tarjeta | 480 × 160 px en pantalla (800 × 260 px de fuente) |
+| Escala landing (S18) | H1 `clamp(32, 4vw, 48)` · H2 `clamp(24, 3vw, 32)` · cuerpo 16 · etiquetas 14 · secciones 64/96 px · ancho máximo 1200 px · grillas 1/2/3 columnas |
 
 ## 3. Componentes
 
@@ -54,7 +55,7 @@ Todas las tarjetas usan la clase `.card-hover`: al pasar el cursor o enfocar un 
 
 ## 5. Imágenes e iconos
 
-- Iconos: `lucide-react` (MIT), trazo 1,75 px, 16/20/24 px, siempre con texto o `aria-label`. Cada opción del menú del encabezado incluye un icono a la izquierda del texto.
+- Iconos: `lucide-react` (ISC License, con subconjunto derivado de Feather bajo MIT), trazo 1,75 px, 16/20/24 px, siempre con texto o `aria-label`. Cada opción del menú del encabezado incluye un icono a la izquierda del texto.
 - Imágenes: 16 WebP autocustodiados en `public/images/` (372 KB), fuentes y licencias en `docs/RECURSOS_GRAFICOS.md`.
 - Reglas: `width`/`height`, `alt` descriptivo o decorativo, `loading="lazy"` salvo la imagen LCP.
 

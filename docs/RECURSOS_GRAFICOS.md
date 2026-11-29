@@ -55,7 +55,19 @@ Fecha de validación: **28/11/2026**. Las páginas oficiales y las URL de imagen
 | `servicio-08.webp` | Criptomonedas | `photo-1621761191319-c6fb62004040` | 6,1 KB |
 | `servicio-09.webp` | Transferencias monetarias | `photo-1563013544-824ae1b704d3` | 8,4 KB |
 
-Total del catálogo: **16 archivos / 372 KB**.
+### Activos nuevos de la landing (Sprint 18)
+
+| Archivo | Uso | Fuente / derivación | Tamaño |
+|---|---|---|---:|
+| `og-landing.webp` | Imagen Open Graph (1200 × 630) | Derivado de `hero-oficina.webp`, Unsplash `photo-1497366216548-37526070297c` | 24,1 KB |
+| `cierre-institucional.webp` | Imagen de cierre visual (1200 × 480) | Derivado de `servicio-inmuebles.webp`, Unsplash `photo-1486406146926-c627a92ad1ab` | 59,5 KB |
+| `logo.svg` | Logotipo completo para cabecera y pie | Diseño vectorial propio con colores institucionales | 0,6 KB |
+| `logo-compacto.svg` | Versión compacta para móvil | Diseño vectorial propio | 0,3 KB |
+| `favicon.svg` | Icono de pestaña | Diseño vectorial propio | 0,2 KB |
+
+Los dos WebP nuevos mantienen la licencia Unsplash de sus imágenes de origen (uso gratuito y comercial, sin atribución obligatoria al autocustodiarlas). Los tres SVG son creación propia del proyecto.
+
+Total del catálogo WebP: **18 archivos / 413,5 KB**.
 
 ## 4. Reglas de mantenimiento
 

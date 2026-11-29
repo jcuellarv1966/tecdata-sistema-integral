@@ -13,4 +13,13 @@ describe('tokens de diseño', () => {
     expect(tokens.touchTarget).toBe(44)
     expect(tokens.breakpoints).toEqual({ sm: 640, md: 768, lg: 1024 })
   })
+
+  it('expone la escala de la landing page añadida en el Sprint 18', () => {
+    expect(tokens.landing.fontScale.h1).toBe('clamp(32px, 4vw, 48px)')
+    expect(tokens.landing.fontScale.body).toBe('16px')
+    expect(tokens.landing.roles).toEqual(['display', 'headline', 'title', 'body', 'label'])
+    expect(tokens.landing.spacing).toEqual({ sectionMobile: 64, sectionDesktop: 96, gutter: 24 })
+    expect(tokens.landing.maxWidth).toBe(1200)
+    expect(tokens.landing.grid).toEqual({ mobile: 1, tablet: 2, desktop: 3 })
+  })
 })

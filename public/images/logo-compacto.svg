@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" role="img" aria-labelledby="titulo">
+  <title id="titulo">TEC DATA</title>
+  <rect x="4" y="4" width="48" height="48" rx="10" fill="#2F6B68" />
+  <path d="M16 17h24v6H28v20h-6V23H16z" fill="#FFFFFF" />
+  <circle cx="38" cy="42" r="4" fill="#A98552" />
+</svg>
