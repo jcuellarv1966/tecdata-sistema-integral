@@ -22,8 +22,9 @@ import { useToast } from '../components/Toast.jsx'
 import { formatMoney } from '../lib/format.js'
 import { slugify } from '../lib/slug.js'
 import { DESTACADOS, serviciosPorGrupo } from '../data/servicios.js'
-import { cta, hero, pillares } from '../data/landingCopy.js'
+import { contacto, cta, hero, pillares } from '../data/landingCopy.js'
 import { claseVariacion, tendenciaVariacion } from '../lib/mercado.js'
+import { datosContactoValidos } from '../lib/contacto.js'
 
 const IMG_INMUEBLE = {
   Vivienda: '/images/inmueble-1.webp',
@@ -103,7 +104,7 @@ export default function PublicHome({ navigate }) {
   const enviar = async (e) => {
     e.preventDefault()
     setError('')
-    if (!form.nombre || !form.email.includes('@') || !form.mensaje) {
+    if (!datosContactoValidos(form)) {
       setError('Complete nombre, correo válido y mensaje.')
       return
     }
@@ -122,7 +123,7 @@ export default function PublicHome({ navigate }) {
     await supabase.functions.invoke('notify-contact', { body: form }).catch(() => {})
     setSending(false)
     setForm({ nombre: '', email: '', motivo: '', mensaje: '' })
-    toast('Registramos su solicitud. Le contactaremos pronto.')
+    toast(contacto.confirmacion)
   }
 
   return (
@@ -299,8 +300,9 @@ export default function PublicHome({ navigate }) {
         </Card>
       </section>
 
-      <Card id="contacto" title="Contacto" subtitle={institucion?.sede || 'Nuevo Chimbote, Ancash, Perú'} icon={Mail}>
-        <form onSubmit={enviar} className="mt-4 grid gap-3 sm:grid-cols-2">
+      <Card id="contacto" title={contacto.titulo} subtitle={contacto.descripcion} icon={Mail}>
+        <p className="mt-3 text-sm text-muted">{institucion?.sede || contacto.sede}</p>
+        <form onSubmit={enviar} noValidate className="mt-4 grid gap-3 sm:grid-cols-2">
           <Input
             label="Nombre"
             placeholder="Nombre completo"

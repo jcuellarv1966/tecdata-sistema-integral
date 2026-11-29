@@ -20,6 +20,7 @@ export default function Header({ session, role, path, navigate }) {
     <header className="bg-brand text-white px-4 py-3 flex items-center justify-between gap-3">
       <button
         type="button"
+        aria-label="TEC DATA, ir al inicio"
         onClick={() => navigate('/')}
         className="flex items-center gap-2 rounded-md px-2 font-bold tracking-wide text-base sm:text-lg whitespace-nowrap min-h-11 transition-colors duration-200 hover:bg-brand-strong"
       >
@@ -32,7 +33,7 @@ export default function Header({ session, role, path, navigate }) {
           loading="lazy"
           className="h-8 w-8 shrink-0 rounded-md ring-1 ring-white/50"
         />
-        <span>TEC DATA</span>
+        <span className="hidden sm:inline">TEC DATA</span>
       </button>
 
       <div className="flex items-center gap-2 min-w-0">

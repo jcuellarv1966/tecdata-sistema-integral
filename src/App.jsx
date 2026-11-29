@@ -16,6 +16,7 @@ import Kpis from './pages/Kpis.jsx'
 import { ToastProvider } from './components/Toast.jsx'
 import DetalleServicio from './pages/DetalleServicio.jsx'
 import DetalleInmueble from './pages/DetalleInmueble.jsx'
+import { pie } from './data/landingCopy.js'
 
 export default function App() {
   const [path, setPath] = useState(window.location.pathname)
@@ -44,7 +45,9 @@ export default function App() {
     return () => subscription.unsubscribe()
   }, [])
 
-  if (!ready) return <div className="min-h-screen bg-[#f4f6f5]" />
+  const rutaPublica =
+    path === '/' || path === '/login' || path.startsWith('/servicios/') || path.startsWith('/inmuebles/')
+  if (!ready && !rutaPublica) return <div className="min-h-screen bg-[#f4f6f5]" />
 
   const role = roleFromSession(session)
   let page
@@ -106,7 +109,45 @@ export default function App() {
         <div id="contenido" tabIndex={-1}>
           {page}
         </div>
-        <footer className="text-center text-sm text-muted py-6">TEC DATA S.A.C. · SysTecData · Horizonte 2030</footer>
+        <footer className="border-t border-line bg-surface">
+          <div className="max-w-6xl mx-auto px-5 py-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-muted">TEC DATA S.A.C. · SysTecData · Horizonte 2030</p>
+              <nav aria-label="Enlaces legales" className="flex flex-wrap gap-3">
+                {pie.enlaces.slice(0, 2).map((etiqueta) => (
+                  <a
+                    key={etiqueta}
+                    href={`#legal-${etiqueta.toLowerCase()}`}
+                    className="min-h-11 inline-flex items-center text-sm font-semibold text-brand underline-offset-4 hover:underline"
+                  >
+                    {etiqueta}
+                  </a>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => navigate('/login')}
+                  className="min-h-11 inline-flex items-center text-sm font-semibold text-brand underline-offset-4 hover:underline"
+                >
+                  {pie.enlaces[2]}
+                </button>
+              </nav>
+            </div>
+            <p className="mt-2 text-sm text-muted">{pie.nota}</p>
+            <div id="legal-privacidad" className="mt-4 max-w-3xl text-sm text-muted">
+              <h2 className="font-semibold text-ink">Privacidad</h2>
+              <p className="mt-1">
+                La web pública solo muestra información institucional y datos agregados. No publica identidad de
+                terceros ni operaciones privadas.
+              </p>
+            </div>
+            <div id="legal-terminos" className="mt-3 max-w-3xl text-sm text-muted">
+              <h2 className="font-semibold text-ink">Términos</h2>
+              <p className="mt-1">
+                Las cotizaciones y ofertas son referenciales y no constituyen una oferta comercial vinculante.
+              </p>
+            </div>
+          </div>
+        </footer>
       </div>
     </ToastProvider>
   )
