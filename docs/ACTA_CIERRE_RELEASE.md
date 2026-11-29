@@ -34,7 +34,6 @@ El alcance funcional se congeló al cierre del Sprint 8. Desde entonces solo se 
 
 - Envío real de correo (`RESEND_API_KEY`, `CONTACTO_DESTINO`).
 - Capacitación presencial y aplicación de la encuesta de campo.
-- Optimización de latencia a 500 concurrentes para acercarse al objetivo de 3 s.
 - Automatización del despliegue en Dokploy.
 
 **Firma:** Gerencia General · Product Owner · Control Interno

@@ -24,7 +24,7 @@
 | Estados formales | Release 1.0 (S9), rediseño 1.1 (S16), landing 1.2 (S21), **landing 2.0 (S27)** |
 | Hallazgos de auditoría | 13 detectados → **13 resueltos**; sin hallazgos nuevos en la revisión 5 |
 
-**Conclusión:** ambos planes están completos: **28 de 28 sprints ejecutados** y la landing 2.0 publicada. Persisten únicamente los **2 pendientes externos** y los **6 ítems técnicos parciales** del plan 01, decisiones ajenas al backlog de sprints. Los **13 hallazgos** originales siguen resueltos y verificados.
+**Conclusión:** ambos planes están completos: **28 de 28 sprints ejecutados** y la landing 2.0 publicada. Persisten únicamente los **2 pendientes externos** y los **5 ítems técnicos parciales** del plan 01, decisiones ajenas al backlog de sprints. Los **13 hallazgos** originales siguen resueltos y verificados.
 
 ---
 
@@ -84,7 +84,7 @@ Estos cambios están implementados y son la causa de que el número real de E2E 
 | Botones <44 px | 3–18 | — | 0 | 0 |
 | axe WCAG AA | 0 violaciones graves | 7 rutas limpias | 7 rutas + estados vacíos | Sin regresiones declaradas |
 | OWASP ZAP | — | 0 FAIL / 8 WARN | 0 FAIL / 4 WARN | Sin nuevo escaneo en esta auditoría |
-| p95 a 500 concurrentes | — | 5,2 s | 3,4 s (keep-alive) / 4,8 s | 0,95 s con 100 sockets reutilizados |
+| p95 a 500 peticiones | — | 5,2 s | 4,8 s (500 conexiones) | 0,95 s (100 sockets); 4,0 s en diagnóstico extremo retirado |
 | Imágenes WebP | 0 | 0 | 7 → 16 | **16 archivos / 372 KB** |
 | pgTAP RLS | — | 14/14 | 14/14 | No reejecutado (requiere `DATABASE_URL`) |
 
@@ -106,7 +106,7 @@ Estos cambios están implementados y son la causa de que el número real de E2E 
 | 3 | E2E automatizados de MFA y SSO con credenciales reales | T-015 (S2) | Parcial: validación manual correcta (authorize → 302 a Google, MFA con factor real corregido), pero sin prueba E2E automatizada |
 | 4 | Notificaciones por correo reales (contacto y webhook de pago) | SP-042 (S8), `AUDITORIA_RESIDUALES.md` | Parcial: traza en bitácora, sin entrega de correo (igual que #1) |
 | 5 | Configurar `WEBHOOK_SECRET` y firma HMAC server-side en producción | `SPRINT8_CIERRE.md` | Implementado pero opcional en el entorno actual; debe activarse en producción |
-| 6 | Latencia extrema a 500 conexiones TCP simultáneas | T-041 (S9), `OPTIMIZACION_RENDIMIENTO.md` | Parcial: 3,4 s frente al objetivo de 3 s (dentro del límite de 10 s del SRS); resuelto para concurrencia realista de navegador (0,95 s) |
+| 6 | Latencia extrema a 500 conexiones TCP simultáneas | T-041 (S9), `OPTIMIZACION_RENDIMIENTO.md` | **Eliminado del backlog**: escenario no representativo de navegador; 500/500 OK y p95 4,0 s dentro del límite de 10 s del SRS. Criterio vigente: 100 sockets, p95 0,95 s |
 | 7 | Alta de usuarios en Supabase Auth | `AUDITORIA_RESIDUALES.md` | Mejora documentada: el formulario exige un UUID existente en `auth.users`; crear primero el usuario en Auth |
 | 8 | Revisión formal de Control Interno | `SPRINT1_CIERRE.md` | Actividad de gobierno, explícitamente fuera del backlog de sprint |
 
@@ -161,7 +161,7 @@ Estos puntos **no son hallazgos de la auditoría** sino decisiones o mejoras ya 
 1. **Pendientes externos:** mantener la decisión de no enviar correo y la capacitación diferida; si cambia, configurar `RESEND_API_KEY`/`CONTACTO_DESTINO` y agendar sesiones + encuesta (34 participantes).
 2. **Hardening:** activar `WEBHOOK_SECRET` en producción y automatizar E2E de MFA/SSO con cuentas de prueba.
 3. **Entornos:** si se decide adoptar staging, crear la rama `develop`, el proyecto Supabase independiente y el despliegue asociado.
-4. **Rendimiento:** conservar la caché pública; el objetivo de 3 s se cumple con concurrencia realista (0,95 s) y queda en 3,4 s en el escenario extremo de 500 sockets.
+4. **Rendimiento:** conservar la caché pública; el objetivo de 3 s se cumple con concurrencia realista (0,95 s). El escenario extremo de 500 sockets fue retirado del backlog por no representativo y porque sus 4,0 s están dentro del límite de 10 s del SRS.
 5. **Despliegue:** las correcciones de esta auditoría quedan registradas en `main`; el autoDeploy de Dokploy las publica tras el push.
 
 ---

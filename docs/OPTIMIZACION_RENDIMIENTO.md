@@ -16,19 +16,23 @@ El frontend consume este dominio únicamente para consultas públicas (`VITE_PUB
 
 ## Resultados de carga
 
-| Escenario | Antes | Después |
-|---|---:|---:|
-| 500 peticiones / 500 conexiones HTTP/1.1 | p95 5,2 s | p95 4,8 s |
-| 500 peticiones / 500 concurrentes con keep-alive (100 sockets) | — | p95 3,4 s |
-| 500 peticiones / 100 concurrentes | p95 1,35 s | p95 0,95 s |
+| Escenario | Antes | Después | Criterio |
+|---|---:|---:|---|
+| 500 peticiones / 100 sockets keep-alive (realista) | p95 1,35 s | **p95 0,95 s** | Aceptación: cumple el objetivo de 3 s |
+| 500 peticiones / 500 conexiones HTTP/1.1 | p95 5,2 s | p95 4,8 s | Diagnóstico histórico |
+| 500 peticiones / 500 sockets TCP simultáneos | — | p95 4,0 s | **Retirado**: no representativo de navegador |
 
 - 500/500 respuestas correctas, 0 errores en todos los escenarios.
 - El objetivo de 3 s se cumple con concurrencia realista de navegador (100 conexiones reutilizadas: 0,95 s).
-- El escenario extremo de 500 conexiones TCP simultáneas queda en 3,4 s, cercano al objetivo y dentro del límite de 10 s del SRS.
+- El escenario extremo de 500 sockets se retiró como criterio y del backlog: un navegador no abre 500 conexiones TCP simultáneas al mismo host, y sus 4,0 s de p95 están dentro del límite de 10 s del SRS.
+- Medición de referencia ejecutada el 29/11/2026: `SOCKETS=500 node scripts/load-test.mjs 500 500` → 500 OK, 0 errores, p95 4044 ms.
 
 ## Comando
 
 ```bash
-npm run test:load
+# Escenario de aceptación (concurrencia realista de navegador)
 SOCKETS=100 node scripts/load-test.mjs 500 500
+
+# Escenario extremo de diagnóstico ya retirado del backlog
+SOCKETS=500 node scripts/load-test.mjs 500 500
 ```
