@@ -209,3 +209,13 @@ test('navegación por teclado con foco visible en intranet', async ({ page }) =>
   }
   expect(vistos.size).toBeGreaterThan(3)
 })
+test('las opciones del menú oscurecen al hover y vuelven al salir', async ({ page }) => {
+  await loginAsAdmin(page)
+  await page.goto('/intranet')
+  const opcion = page.getByRole('button', { name: 'Panel' })
+  const original = await opcion.evaluate(el => getComputedStyle(el).backgroundColor)
+  await opcion.hover()
+  await expect.poll(() => opcion.evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe(original)
+  await page.mouse.move(1200, 700)
+  await expect.poll(() => opcion.evaluate(el => getComputedStyle(el).backgroundColor)).toBe(original)
+})

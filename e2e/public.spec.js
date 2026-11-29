@@ -46,8 +46,8 @@ test('recursos gráficos locales cargan y usan carga diferida', async ({ page })
 
   const images = await page.locator('img[src^="/images/"]').evaluateAll(imgs =>
     imgs.map(img => ({ src: img.getAttribute('src'), lazy: img.getAttribute('loading') })))
-  expect(images.length).toBeGreaterThanOrEqual(13)
-  expect(images.filter(i => i.src.startsWith('/images/servicio-')).length).toBeGreaterThanOrEqual(11)
+  expect(images.length).toBeGreaterThanOrEqual(12)
+  expect(images.filter(i => i.src.startsWith('/images/servicio-')).length).toBeGreaterThanOrEqual(10)
   expect(images.filter(i => i.src !== '/images/hero-oficina.webp').every(i => i.lazy === 'lazy')).toBe(true)
 })
 

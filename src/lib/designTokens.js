@@ -4,6 +4,8 @@ export const tokens = {
   color: {
     brand: '#2F6B68',
     brandDark: '#245451',
+    brandStrong: '#1D4744',
+    brandSoft: '#DCE9E7',
     accent: '#A98552',
     ink: '#1E2A33',
     muted: '#596467',

@@ -53,7 +53,7 @@ export default function Menu({ entorno, navigate, path }) {
         aria-expanded={open}
         aria-controls="menu-principal"
         onClick={() => setOpen(!open)}
-        className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-md border border-white/60 text-white hover:bg-brand-dark"
+        className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-md border border-white/60 text-white transition-colors duration-200 hover:bg-brand-strong"
       >
         <MenuIcon />
       </button>
@@ -67,8 +67,8 @@ export default function Menu({ entorno, navigate, path }) {
               type="button"
               onClick={() => go(item.to)}
               aria-current={current(item.to) ? 'page' : undefined}
-              className={`inline-flex min-h-11 w-full items-center gap-2 px-3 py-2 text-left text-sm rounded-md transition-colors ${
-                current(item.to) ? 'bg-brand-dark font-semibold' : 'hover:bg-brand-dark'
+              className={`inline-flex min-h-11 w-full items-center gap-2 px-3 py-2 text-left text-sm rounded-md transition-colors duration-200 hover:bg-brand-strong ${
+                current(item.to) ? 'bg-brand-dark font-semibold' : ''
               }`}
             >
               {item.label}

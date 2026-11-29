@@ -21,7 +21,7 @@ export default function Header({ session, role, path, navigate }) {
       <button
         type="button"
         onClick={() => navigate('/')}
-        className="flex items-center gap-2 font-bold tracking-wide text-base sm:text-lg whitespace-nowrap min-h-11"
+        className="flex items-center gap-2 rounded-md px-2 font-bold tracking-wide text-base sm:text-lg whitespace-nowrap min-h-11 transition-colors duration-200 hover:bg-brand-strong"
       >
         <Building2 aria-hidden="true" className="h-5 w-5 text-accent" />
         TEC DATA
@@ -53,7 +53,7 @@ export default function Header({ session, role, path, navigate }) {
                 aria-expanded={accountOpen}
                 aria-haspopup="menu"
                 onClick={() => setAccountOpen(!accountOpen)}
-                className="inline-flex h-11 items-center rounded-full bg-white px-3 text-sm font-bold text-brand border-2 border-white/60"
+                className="inline-flex h-11 items-center rounded-full bg-white px-3 text-sm font-bold text-brand border-2 border-white/60 transition-colors duration-200 hover:bg-brand-soft"
               >
                 {iniciales}<ChevronDown aria-hidden="true" className="ml-0.5 h-3 w-3" />
               </button>
@@ -66,7 +66,7 @@ export default function Header({ session, role, path, navigate }) {
                     role="menuitem"
                     type="button"
                     onClick={() => { setAccountOpen(false); navigate(destino) }}
-                    className="block w-full text-left px-2 py-2 text-sm rounded hover:bg-surface min-h-11"
+                    className="block w-full text-left px-2 py-2 text-sm rounded min-h-11 transition-colors duration-200 hover:bg-brand-soft"
                   >
                     <UserRound aria-hidden="true" className="h-4 w-4" />Mi cuenta
                   </button>
@@ -74,7 +74,7 @@ export default function Header({ session, role, path, navigate }) {
                     role="menuitem"
                     type="button"
                     onClick={logout}
-                    className="block w-full text-left px-2 py-2 text-sm rounded hover:bg-surface text-red-700 min-h-11"
+                    className="block w-full text-left px-2 py-2 text-sm rounded text-red-700 min-h-11 transition-colors duration-200 hover:bg-brand-soft"
                   >
                     <LogOut aria-hidden="true" className="h-4 w-4" />Cerrar sesión
                   </button>

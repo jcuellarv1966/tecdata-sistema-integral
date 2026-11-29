@@ -40,6 +40,8 @@ Definidos en `src/index.css` (`@theme`) y `src/lib/designTokens.js`.
 
 ### Efecto de tarjetas
 
+Las opciones del encabezado (menú, cuenta, acceso y logo) usan un fondo más cargado al pasar el cursor (`brand-strong` / `brand-soft`) y vuelven a su color original al retirarlo, con transición de 200 ms.
+
 Todas las tarjetas usan la clase `.card-hover`: al pasar el cursor o enfocar un control interno se elevan 2 px, aumentan la sombra y el borde se torna verde, con transición de 240 ms. Con `prefers-reduced-motion: reduce` la animación se desactiva.
 
 ## 4. Patrones responsive

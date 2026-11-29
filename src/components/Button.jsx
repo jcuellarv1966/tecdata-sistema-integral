@@ -13,7 +13,7 @@ export default function Button({
   const styles = {
     primary: 'bg-brand text-white hover:bg-brand-dark',
     secondary: 'border border-brand text-brand bg-white hover:bg-surface',
-    light: 'bg-white text-brand border border-white/60 hover:bg-surface',
+    light: 'bg-white text-brand border border-white/60 transition-colors duration-200 hover:bg-brand-soft',
     ghost: 'text-brand hover:bg-surface',
     danger: 'border border-danger text-danger bg-white hover:bg-danger/10',
   }
