@@ -13,6 +13,7 @@ import ResponsiveTable from '../components/ResponsiveTable.jsx'
 import { CardSkeleton, TableSkeleton } from '../components/Skeleton.jsx'
 import { useToast } from '../components/Toast.jsx'
 import { formatMoney } from '../lib/format.js'
+import { slugify } from '../lib/slug.js'
 import { DESTACADOS, SERVICIOS } from '../data/servicios.js'
 
 const IMG_INMUEBLE = {
@@ -32,6 +33,25 @@ export default function PublicHome({ navigate }) {
   const [cargando, setCargando] = useState(true)
 
   const abrirDetalle = (slug) => navigate(`/servicios/${slug}`)
+
+  const abrirInmueble = (inmueble) => {
+    const slug = slugify(inmueble.titulo)
+    sessionStorage.setItem(`inmueble:${slug}`, JSON.stringify(inmueble))
+    navigate(`/inmuebles/${slug}`)
+  }
+
+  const propsInmueble = (inmueble) => ({
+    role: 'button',
+    tabIndex: 0,
+    'aria-label': `Ver detalle de ${inmueble.titulo}`,
+    onClick: () => abrirInmueble(inmueble),
+    onKeyDown: (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        abrirInmueble(inmueble)
+      }
+    },
+  })
 
   const propsTarjeta = (slug, etiqueta) => ({
     role: 'button',
@@ -147,12 +167,14 @@ export default function PublicHome({ navigate }) {
               <EmptyState image="/images/estado-vacio.webp" title="Sin ofertas publicadas" description="Las propiedades disponibles se mostrarán aquí." />
             </div>
           )}
-          {!cargando && inmuebles.map((inm, i) => (
+          {!cargando && inmuebles.map((inm) => (
             <Card
-              key={i}
+              key={inm.titulo}
               uniform
               banner={IMG_INMUEBLE[inm.tipo] || '/images/inmueble-1.webp'}
               bannerAlt={`${inm.tipo} en ${inm.ubicacion || 'Nuevo Chimbote'}`}
+              {...propsInmueble(inm)}
+              className="cursor-pointer focus-visible:outline-2 focus-visible:outline-accent"
             >
               <Badge tone="brand" icon={Building2}>{inm.tipo}</Badge>
               <h3 className="mt-2 font-semibold">{inm.titulo}</h3>

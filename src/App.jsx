@@ -15,6 +15,7 @@ import Pagos from './pages/Pagos.jsx'
 import Kpis from './pages/Kpis.jsx'
 import { ToastProvider } from './components/Toast.jsx'
 import DetalleServicio from './pages/DetalleServicio.jsx'
+import DetalleInmueble from './pages/DetalleInmueble.jsx'
 
 export default function App() {
   const [path, setPath] = useState(window.location.pathname)
@@ -48,6 +49,9 @@ export default function App() {
   if (path === '/auth/callback') page = <AuthCallback navigate={navigate} />
   else if (path.startsWith('/servicios/')) page = (
     <DetalleServicio slug={path.split('/')[2]} navigate={navigate} />
+  )
+  else if (path.startsWith('/inmuebles/')) page = (
+    <DetalleInmueble slug={path.split('/')[2]} navigate={navigate} />
   )
   else if (path === '/login') page = <Login session={session} navigate={navigate} />
   else if (path === '/intranet') page = (

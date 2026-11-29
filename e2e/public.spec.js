@@ -86,3 +86,23 @@ test('una tarjeta abre su detalle y el botón Volver regresa', async ({ page }) 
   await page.getByRole('button', { name: 'Volver', exact: true }).click()
   await expect(page).toHaveURL(/\/$/)
 })
+
+test('una tarjeta de inmueble abre su detalle y el botón Volver regresa', async ({ page }) => {
+  await page.route('**/rest/v1/v_ofertas_publicas*', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify([{
+      titulo: 'Local comercial en Nuevo Chimbote',
+      ubicacion: 'Nuevo Chimbote, Ancash',
+      tipo: 'Comercial',
+      precio: 85000,
+    }]),
+  }))
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Ver detalle de Local comercial en Nuevo Chimbote' }).click()
+  await expect(page).toHaveURL(/\/inmuebles\/local-comercial-en-nuevo-chimbote/)
+  await expect(page.getByRole('heading', { name: 'Local comercial en Nuevo Chimbote' })).toBeVisible()
+  await expect(page.getByText('Nuevo Chimbote, Ancash')).toBeVisible()
+  await page.getByRole('button', { name: 'Volver', exact: true }).click()
+  await expect(page).toHaveURL(/\/$/)
+})
