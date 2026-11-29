@@ -54,7 +54,7 @@ Todas las tarjetas usan la clase `.card-hover`: al pasar el cursor o enfocar un 
 
 ## 5. Imágenes e iconos
 
-- Iconos: `lucide-react` (MIT), trazo 1,75 px, 16/20/24 px, siempre con texto o `aria-label`.
+- Iconos: `lucide-react` (MIT), trazo 1,75 px, 16/20/24 px, siempre con texto o `aria-label`. Cada opción del menú del encabezado incluye un icono a la izquierda del texto.
 - Imágenes: 16 WebP autocustodiados en `public/images/` (296 KB), fuentes y licencias en `docs/RECURSOS_GRAFICOS.md`.
 - Reglas: `width`/`height`, `alt` descriptivo o decorativo, `loading="lazy"` salvo la imagen LCP.
 

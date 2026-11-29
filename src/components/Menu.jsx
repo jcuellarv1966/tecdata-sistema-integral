@@ -1,31 +1,35 @@
 import { useState } from 'react'
-import { Menu as MenuIcon } from 'lucide-react'
+import {
+  BarChart3, BriefcaseBusiness, Building2, CreditCard, FileText, History,
+  Home, IdCard, Layers, Mail, Menu as MenuIcon, TrendingUp, Users, Wallet,
+  LayoutDashboard,
+} from 'lucide-react'
 
 const ITEMS = {
   publico: [
-    { label: 'Inicio', to: '/' },
-    { label: 'Servicios', to: '/#servicios' },
-    { label: 'Inmuebles', to: '/#inmuebles' },
-    { label: 'Mercado', to: '/#mercado' },
-    { label: 'Contacto', to: '/#contacto' },
+    { label: 'Inicio', to: '/', icon: Home },
+    { label: 'Servicios', to: '/#servicios', icon: BriefcaseBusiness },
+    { label: 'Inmuebles', to: '/#inmuebles', icon: Building2 },
+    { label: 'Mercado', to: '/#mercado', icon: TrendingUp },
+    { label: 'Contacto', to: '/#contacto', icon: Mail },
   ],
   intranet: [
-    { label: 'Panel', to: '/intranet' },
-    { label: 'Usuarios', to: '/intranet/usuarios' },
-    { label: 'Finanzas', to: '/intranet/finanzas' },
-    { label: 'KPIs', to: '/intranet/kpis' },
-    { label: 'Documentos', to: '/intranet#documentos' },
-    { label: 'Personal', to: '/intranet#personal' },
-    { label: 'Bitácora', to: '/intranet#bitacora' },
+    { label: 'Panel', to: '/intranet', icon: LayoutDashboard },
+    { label: 'Usuarios', to: '/intranet/usuarios', icon: Users },
+    { label: 'Finanzas', to: '/intranet/finanzas', icon: Wallet },
+    { label: 'KPIs', to: '/intranet/kpis', icon: BarChart3 },
+    { label: 'Documentos', to: '/intranet#documentos', icon: FileText },
+    { label: 'Personal', to: '/intranet#personal', icon: IdCard },
+    { label: 'Bitácora', to: '/intranet#bitacora', icon: History },
   ],
   extranet: [
-    { label: 'Panel', to: '/extranet' },
-    { label: 'Documentos', to: '/extranet#documentos' },
-    { label: 'Cuentas', to: '/extranet#cuentas' },
-    { label: 'Portafolio', to: '/extranet#portafolio' },
-    { label: 'Juntas', to: '/extranet#juntas' },
-    { label: 'Suscripciones', to: '/extranet#suscripciones' },
-    { label: 'Pagos', to: '/extranet/pagos' },
+    { label: 'Panel', to: '/extranet', icon: LayoutDashboard },
+    { label: 'Documentos', to: '/extranet#documentos', icon: FileText },
+    { label: 'Cuentas', to: '/extranet#cuentas', icon: Wallet },
+    { label: 'Portafolio', to: '/extranet#portafolio', icon: BriefcaseBusiness },
+    { label: 'Juntas', to: '/extranet#juntas', icon: Users },
+    { label: 'Suscripciones', to: '/extranet#suscripciones', icon: Layers },
+    { label: 'Pagos', to: '/extranet/pagos', icon: CreditCard },
   ],
 }
 
@@ -70,17 +74,18 @@ export default function Menu({ entorno, navigate, path }) {
         id="menu-principal"
         className={`${open ? 'flex' : 'hidden'} lg:flex flex-col lg:flex-row gap-1 lg:gap-3 fixed lg:static left-3 sm:left-4 lg:left-auto w-1/2 sm:w-80 lg:w-auto top-[72px] lg:top-auto bg-brand lg:bg-transparent p-3 lg:p-0 rounded-md shadow-lg lg:shadow-none z-30 max-h-[70vh] overflow-y-auto overscroll-contain`}
       >
-        {items.map((item) => (
-          <li key={item.label}>
+        {items.map(({ label, to, icon: ItemIcon }) => (
+          <li key={label}>
             <button
               type="button"
-              onClick={() => go(item.to)}
-              aria-current={current(item.to) ? 'page' : undefined}
+              onClick={() => go(to)}
+              aria-current={current(to) ? 'page' : undefined}
               className={`inline-flex min-h-11 w-full items-center gap-2 px-3 py-2 text-left text-sm rounded-md transition-colors duration-200 hover:bg-brand-strong ${
-                current(item.to) ? 'bg-brand-dark font-semibold' : ''
+                current(to) ? 'bg-brand-dark font-semibold' : ''
               }`}
             >
-              {item.label}
+              <ItemIcon aria-hidden="true" className="h-4 w-4 shrink-0 text-white/80" />
+              {label}
             </button>
           </li>
         ))}

@@ -77,3 +77,13 @@ test('el menú móvil muestra las opciones completas', async ({ page }) => {
   expect(cajas.length).toBeGreaterThan(5)
   expect(cajas.every(c => c.derecha <= 390 && c.ancho > 140)).toBe(true)
 })
+
+test('cada opción del menú del encabezado muestra un icono', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await loginAsAdmin(page)
+  await page.goto('/intranet')
+  const iconos = await page.locator('#menu-principal button').evaluateAll(els =>
+    els.map(el => el.querySelectorAll('svg').length))
+  expect(iconos.length).toBeGreaterThan(5)
+  expect(iconos.every(n => n === 1)).toBe(true)
+})
