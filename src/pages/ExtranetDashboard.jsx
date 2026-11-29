@@ -116,15 +116,15 @@ export default function ExtranetDashboard({ session }) {
         ) : (
           <>
             <Card icon={FileText}>
-              <p className="text-xs text-muted">Facturas</p>
+              <p className="text-sm text-muted">Facturas</p>
               <p className="text-2xl font-bold">{facturas.length}</p>
             </Card>
             <Card icon={Clock3}>
-              <p className="text-xs text-muted">Pendientes</p>
+              <p className="text-sm text-muted">Pendientes</p>
               <p className="text-2xl font-bold">{facturas.filter((f) => f.estado !== 'pagada').length}</p>
             </Card>
             <Card icon={Coins}>
-              <p className="text-xs text-muted">Total emitido</p>
+              <p className="text-sm text-muted">Total emitido</p>
               <p className="text-xl font-bold">{formatMoney(facturas.reduce((s, f) => s + Number(f.monto || 0), 0))}</p>
             </Card>
           </>
@@ -233,15 +233,15 @@ export default function ExtranetDashboard({ session }) {
           <div className="space-y-3">
             <div className="grid gap-3 sm:grid-cols-3">
               <Card icon={Gauge}>
-                <p className="text-xs text-muted">Riesgo</p>
+                <p className="text-sm text-muted">Riesgo</p>
                 <p className="text-xl font-bold">{Number(cartera.riesgo).toFixed(2)} %</p>
               </Card>
               <Card icon={TrendingUp}>
-                <p className="text-xs text-muted">Rentabilidad</p>
+                <p className="text-sm text-muted">Rentabilidad</p>
                 <p className="text-xl font-bold">{Number(cartera.rentabilidad).toFixed(2)} %</p>
               </Card>
               <Card icon={PieChart}>
-                <p className="text-xs text-muted">Composición</p>
+                <p className="text-sm text-muted">Composición</p>
                 <p className="text-sm">{composicionTexto(cartera.composicion)}</p>
               </Card>
             </div>
@@ -252,7 +252,7 @@ export default function ExtranetDashboard({ session }) {
                   style={{ width: `${Math.min(Number(cartera.rentabilidad) || 0, 100)}%` }}
                 />
               </div>
-              <p className="mt-1 text-xs text-muted">Rentabilidad graficada sobre una escala de 0 a 100 %.</p>
+              <p className="mt-1 text-sm text-muted">Rentabilidad graficada sobre una escala de 0 a 100 %.</p>
             </div>
           </div>
         )}

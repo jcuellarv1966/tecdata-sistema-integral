@@ -6,7 +6,7 @@ const control =
 function FieldLabel({ id, label, hideLabel }) {
   if (!label) return null
   return (
-    <label htmlFor={id} className={hideLabel ? 'sr-only' : 'mb-1 block text-xs font-semibold text-muted'}>
+    <label htmlFor={id} className={hideLabel ? 'sr-only' : 'mb-1 block text-sm font-semibold text-muted'}>
       {label}
     </label>
   )
@@ -15,13 +15,13 @@ function FieldLabel({ id, label, hideLabel }) {
 function FieldMessage({ id, help, error }) {
   if (error)
     return (
-      <p id={id} className="mt-1 text-xs text-danger" role="alert">
+      <p id={id} className="mt-1 text-sm text-danger" role="alert">
         {error}
       </p>
     )
   if (help)
     return (
-      <p id={id} className="mt-1 text-xs text-muted">
+      <p id={id} className="mt-1 text-sm text-muted">
         {help}
       </p>
     )

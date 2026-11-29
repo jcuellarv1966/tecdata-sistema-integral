@@ -44,7 +44,7 @@ export default function DetalleServicio({ slug, navigate }) {
           className="h-72 w-full object-cover"
         />
         <div className="space-y-5 p-6">
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-text">
+          <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-accent-text">
             <Sparkles aria-hidden="true" className="h-4 w-4" />
             Servicio TEC DATA
           </p>

@@ -93,12 +93,20 @@ export default function App() {
   return (
     <ToastProvider>
       <div className="min-h-screen">
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-control focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-brand focus:outline-2 focus:outline-accent"
+        >
+          Saltar al contenido
+        </a>
         <Header session={session} role={role} path={path} navigate={navigate} />
         <div className="max-w-6xl mx-auto px-5 pt-6">
           <Breadcrumb path={path} navigate={navigate} />
         </div>
-        {page}
-        <footer className="text-center text-xs text-muted py-6">TEC DATA S.A.C. · SysTecData · Horizonte 2030</footer>
+        <div id="contenido" tabIndex={-1}>
+          {page}
+        </div>
+        <footer className="text-center text-sm text-muted py-6">TEC DATA S.A.C. · SysTecData · Horizonte 2030</footer>
       </div>
     </ToastProvider>
   )

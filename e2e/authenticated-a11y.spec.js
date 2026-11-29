@@ -6,9 +6,13 @@ for (const path of ['/intranet', '/intranet/usuarios', '/intranet/finanzas', '/i
   test(`axe WCAG AA en ${path}`, async ({ page }) => {
     await loginAsAdmin(page)
     await page.goto(path)
-    await expect(page.getByRole('heading', { name: /Panel de intranet|Usuarios y roles|Operaciones financieras|Panel de KPIs operativos|Pagos y servicios/ })).toBeVisible()
+    await expect(
+      page.getByRole('heading', {
+        name: /Panel de intranet|Usuarios y roles|Operaciones financieras|Panel de KPIs operativos|Pagos y servicios/
+      })
+    ).toBeVisible()
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
-    const graves = results.violations.filter(v => ['serious', 'critical'].includes(v.impact))
+    const graves = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact))
     expect(graves).toEqual([])
   })
 }
@@ -19,7 +23,7 @@ test('carga de documento al bucket privado con sesión admin', async ({ page }) 
   await page.locator('input[type="file"]').setInputFiles({
     name: 'manual-auditoria.txt',
     mimeType: 'text/plain',
-    buffer: Buffer.from('Contenido de prueba de auditoría'),
+    buffer: Buffer.from('Contenido de prueba de auditoría')
   })
   await page.getByRole('button', { name: 'Cargar versión 1' }).click()
   await expect(page.getByText(/Documento cargado y versionado/)).toBeVisible()
@@ -41,12 +45,14 @@ test('aprobación de compra genera asiento y egreso', async ({ page, request }) 
       apikey: envValue('VITE_SUPABASE_ANON_KEY'),
       Authorization: `Bearer ${session.access_token}`,
       'Content-Type': 'application/json',
-      Prefer: 'return=minimal',
+      Prefer: 'return=minimal'
     },
     data: {
-      centro_costo: 'Operaciones', monto: 175, estado: 'registrada',
-      registrado_por: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
-    },
+      centro_costo: 'Operaciones',
+      monto: 175,
+      estado: 'registrada',
+      registrado_por: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
+    }
   })
   await loginAsAdmin(page)
   await page.goto('/intranet/finanzas')
@@ -63,17 +69,17 @@ test('payment webhook es idempotente', async ({ request }) => {
     const res = await request.post(`${supabaseUrl}/functions/v1/payment-webhook`, {
       headers: {
         apikey: envValue('VITE_SUPABASE_ANON_KEY'),
-        'Content-Type': 'application/json',
+        'Content-Type': 'application/json'
       },
-      data: body,
+      data: body
     })
     expect(res.status()).toBe(200)
   }
   const count = await request.get(`${supabaseUrl}/rest/v1/webhook_eventos?id=eq.${eventId}&select=id`, {
     headers: {
       apikey: envValue('SUPABASE_SERVICE_ROLE_KEY'),
-      Authorization: `Bearer ${envValue('SUPABASE_SERVICE_ROLE_KEY')}`,
-    },
+      Authorization: `Bearer ${envValue('SUPABASE_SERVICE_ROLE_KEY')}`
+    }
   })
   expect((await count.json()).length).toBe(1)
 })
@@ -83,7 +89,7 @@ test('pago desde extranet confirma factura', async ({ page }) => {
   await page.goto('/extranet/pagos')
   await expect(page.getByRole('heading', { name: 'Pagos y servicios' })).toBeVisible()
   const botones = page.getByRole('button', { name: 'Pagar' })
-  if (await botones.count() > 0) {
+  if ((await botones.count()) > 0) {
     await botones.first().click()
     await expect(page.getByRole('button', { name: 'Confirmar pago' })).toBeVisible()
     await page.getByRole('button', { name: 'Confirmar pago' }).click()
@@ -94,15 +100,15 @@ test('pago desde extranet confirma factura', async ({ page }) => {
 test('aislamiento de facturas entre dos titulares', async ({ request }) => {
   const clientes = [
     { id: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', esperado: 450 },
-    { id: 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', esperado: 275 },
+    { id: 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', esperado: 275 }
   ]
   for (const c of clientes) {
     const session = makeSession(c.id, 'cliente')
     const res = await request.get(`${supabaseUrl}/rest/v1/facturas?select=id,monto`, {
       headers: {
         apikey: envValue('VITE_SUPABASE_ANON_KEY'),
-        Authorization: `Bearer ${session.access_token}`,
-      },
+        Authorization: `Bearer ${session.access_token}`
+      }
     })
     expect(res.status()).toBe(200)
     const data = await res.json()
@@ -111,7 +117,10 @@ test('aislamiento de facturas entre dos titulares', async ({ request }) => {
   }
 })
 
-for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }]) {
+for (const viewport of [
+  { width: 390, height: 844 },
+  { width: 768, height: 1024 }
+]) {
   test(`sin desbordamiento y acciones visibles en finanzas a ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport)
     await loginAsAdmin(page)
@@ -138,16 +147,21 @@ for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     await loginAsAdmin(page)
     await page.goto('/intranet/finanzas')
-    const pequeños = await page.evaluate(() =>
-      [...document.querySelectorAll('button')]
-        .filter(b => b.offsetParent !== null && b.getBoundingClientRect().height < 44).length)
+    const pequeños = await page.evaluate(
+      () =>
+        [...document.querySelectorAll('button')].filter(
+          (b) => b.offsetParent !== null && b.getBoundingClientRect().height < 44
+        ).length
+    )
     expect(pequeños).toBe(0)
   })
 }
 
 test('callback acepta sesión enviada en el hash', async ({ page }) => {
   const s = makeSession()
-  await page.goto(`/auth/callback#access_token=${encodeURIComponent(s.access_token)}&refresh_token=${encodeURIComponent(s.refresh_token)}`)
+  await page.goto(
+    `/auth/callback#access_token=${encodeURIComponent(s.access_token)}&refresh_token=${encodeURIComponent(s.refresh_token)}`
+  )
   await expect(page).toHaveURL(/\/intranet/)
 })
 
@@ -176,13 +190,17 @@ test('la confirmación de aprobación puede cancelarse', async ({ page }) => {
 
 for (const ruta of ['/extranet', '/extranet/pagos']) {
   test(`axe WCAG AA en estado vacío de ${ruta}`, async ({ page }) => {
-    await page.route('**/rest/v1/**', route => route.fulfill({
-      status: 200, contentType: 'application/json', body: '[]',
-    }))
+    await page.route('**/rest/v1/**', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: '[]'
+      })
+    )
     await loginAsAdmin(page)
     await page.goto(ruta)
     const resultados = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
-    const graves = resultados.violations.filter(v => ['serious', 'critical'].includes(v.impact))
+    const graves = resultados.violations.filter((v) => ['serious', 'critical'].includes(v.impact))
     expect(graves).toEqual([])
   })
 }
@@ -190,22 +208,28 @@ for (const ruta of ['/extranet', '/extranet/pagos']) {
 test('navegación por teclado con foco visible en intranet', async ({ page }) => {
   await loginAsAdmin(page)
   await page.goto('/intranet')
-  await page.evaluate(() => { document.body.setAttribute('tabindex', '-1'); document.body.focus() })
+  await page.evaluate(() => {
+    document.body.setAttribute('tabindex', '-1')
+    document.body.focus()
+  })
   await page.keyboard.press('Tab')
   const primero = await page.evaluate(() => ({
     etiqueta: document.activeElement?.tagName,
-    outline: parseFloat(getComputedStyle(document.activeElement).outlineWidth) || 0,
+    outline: parseFloat(getComputedStyle(document.activeElement).outlineWidth) || 0
   }))
-  expect(primero.etiqueta).toBe('BUTTON')
+  // El primer foco es el skip link añadido en S19; después vienen los controles.
+  expect(['A', 'BUTTON']).toContain(primero.etiqueta)
   expect(primero.outline).toBeGreaterThanOrEqual(2)
 
   const vistos = new Set()
   for (let i = 0; i < 12; i++) {
     await page.keyboard.press('Tab')
-    vistos.add(await page.evaluate(() => {
-      const el = document.activeElement
-      return `${el?.tagName}:${el?.getAttribute('aria-label') || el?.textContent?.trim().slice(0, 25) || ''}`
-    }))
+    vistos.add(
+      await page.evaluate(() => {
+        const el = document.activeElement
+        return `${el?.tagName}:${el?.getAttribute('aria-label') || el?.textContent?.trim().slice(0, 25) || ''}`
+      })
+    )
   }
   expect(vistos.size).toBeGreaterThan(3)
 })
@@ -213,9 +237,9 @@ test('las opciones del menú oscurecen al hover y vuelven al salir', async ({ pa
   await loginAsAdmin(page)
   await page.goto('/intranet')
   const opcion = page.getByRole('button', { name: 'Panel' })
-  const original = await opcion.evaluate(el => getComputedStyle(el).backgroundColor)
+  const original = await opcion.evaluate((el) => getComputedStyle(el).backgroundColor)
   await opcion.hover()
-  await expect.poll(() => opcion.evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe(original)
+  await expect.poll(() => opcion.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(original)
   await page.mouse.move(1200, 700)
-  await expect.poll(() => opcion.evaluate(el => getComputedStyle(el).backgroundColor)).toBe(original)
+  await expect.poll(() => opcion.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(original)
 })

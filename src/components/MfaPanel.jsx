@@ -63,11 +63,11 @@ export default function MfaPanel({ onSuccess }) {
             className="h-40 w-40 max-w-full rounded-control border border-line bg-white object-contain"
           />
           <div className="w-full text-center">
-            <p className="text-xs text-muted">
+            <p className="text-sm text-muted">
               Escanee el código con su app de autenticación. Si no puede hacerlo, copie el secreto:
             </p>
             <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
-              <code className="break-all rounded bg-white px-2 py-1 text-xs">{secret}</code>
+              <code className="break-all rounded bg-white px-2 py-1 text-sm">{secret}</code>
               <Button
                 variant="secondary"
                 icon={copiado ? Check : Copy}

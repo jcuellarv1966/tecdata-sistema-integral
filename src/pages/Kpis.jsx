@@ -52,14 +52,14 @@ export default function Kpis() {
             const pct = Math.min((Number(value) / meta) * 100, 100)
             return (
               <Card key={key} uniform icon={icon}>
-                <p className="text-xs text-muted capitalize">{key.replaceAll('_', ' ')}</p>
-                <p className="mt-0.5 text-xs text-muted">{desc}</p>
+                <p className="text-sm text-muted capitalize">{key.replaceAll('_', ' ')}</p>
+                <p className="mt-0.5 text-sm text-muted">{desc}</p>
                 <p className="mt-2 text-3xl font-bold">{value}</p>
                 <div className="mt-2 h-2 overflow-hidden rounded bg-surface">
                   <div className="h-full rounded bg-brand transition-all" style={{ width: `${pct}%` }} />
                 </div>
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs text-muted">
+                  <p className="text-sm text-muted">
                     Meta referencial: {meta} · {Math.round(pct)} % alcanzado
                   </p>
                   <Badge tone={Number(value) >= meta ? 'success' : Number(value) === 0 ? 'neutral' : 'accent'}>

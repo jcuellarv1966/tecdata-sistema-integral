@@ -194,3 +194,8 @@ body {
     font-size: 18px;
   }
 }
+
+/* Anclas bajo la cabecera: evita que el foco quede oculto (WCAG 2.2 2.4.11). */
+[id] {
+  scroll-margin-top: 5.5rem;
+}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, Building2, LogOut, Mail, UserRound } from 'lucide-react'
+import { ChevronDown, LogOut, Mail, UserRound } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient.js'
 import Button from './Button.jsx'
 import Menu from './Menu.jsx'
@@ -23,8 +23,16 @@ export default function Header({ session, role, path, navigate }) {
         onClick={() => navigate('/')}
         className="flex items-center gap-2 rounded-md px-2 font-bold tracking-wide text-base sm:text-lg whitespace-nowrap min-h-11 transition-colors duration-200 hover:bg-brand-strong"
       >
-        <Building2 aria-hidden="true" className="h-5 w-5 text-accent" />
-        TEC DATA
+        <img
+          src="/images/logo-compacto.svg"
+          alt=""
+          aria-hidden="true"
+          width="32"
+          height="32"
+          loading="lazy"
+          className="h-8 w-8 shrink-0 rounded-md ring-1 ring-white/50"
+        />
+        <span>TEC DATA</span>
       </button>
 
       <div className="flex items-center gap-2 min-w-0">
@@ -68,7 +76,7 @@ export default function Header({ session, role, path, navigate }) {
                   className="absolute right-0 top-full mt-2 w-56 rounded-md border border-line bg-white p-2 text-ink shadow-xl z-40"
                 >
                   <p
-                    className="flex items-center gap-2 px-2 py-1 text-xs text-muted truncate"
+                    className="flex items-center gap-2 px-2 py-1 text-sm text-muted truncate"
                     title={session.user.email}
                   >
                     <Mail aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />

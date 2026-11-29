@@ -1,5 +1,15 @@
 import { useEffect, useState } from 'react'
-import { Building2, CircleAlert, LineChart, LogIn, Mail, Send, Sparkles, TrendingDown, TrendingUp } from 'lucide-react'
+import {
+  BriefcaseBusiness,
+  Building2,
+  CircleAlert,
+  LineChart,
+  Mail,
+  Send,
+  Sparkles,
+  TrendingDown,
+  TrendingUp
+} from 'lucide-react'
 import { supabase, publicSupabase } from '../lib/supabaseClient.js'
 import Badge from '../components/Badge.jsx'
 import Button from '../components/Button.jsx'
@@ -12,6 +22,7 @@ import { useToast } from '../components/Toast.jsx'
 import { formatMoney } from '../lib/format.js'
 import { slugify } from '../lib/slug.js'
 import { DESTACADOS, SERVICIOS } from '../data/servicios.js'
+import { cta, hero, pillares } from '../data/landingCopy.js'
 
 const IMG_INMUEBLE = {
   Vivienda: '/images/inmueble-1.webp',
@@ -30,6 +41,8 @@ export default function PublicHome({ navigate }) {
   const [cargando, setCargando] = useState(true)
 
   const abrirDetalle = (slug) => navigate(`/servicios/${slug}`)
+
+  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
   const abrirInmueble = (inmueble) => {
     const slug = slugify(inmueble.titulo)
@@ -116,24 +129,18 @@ export default function PublicHome({ navigate }) {
         className="card-hover grid gap-6 rounded-card border border-line bg-white p-6 shadow-sm md:grid-cols-[1.35fr_1fr] md:items-center"
       >
         <div>
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-text">
+          <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-accent-text">
             <Sparkles aria-hidden="true" className="h-4 w-4" />
-            Alta tecnología en inversiones rentables
+            {hero.eyebrow}
           </p>
-          <h1 className="mt-2 text-3xl font-bold text-ink">{institucion?.razon_social || 'TEC DATA S.A.C.'}</h1>
-          <p className="mt-3 text-muted">
-            Información, asesoría e intermediación para PYMES, inversionistas y empresarios.
-          </p>
+          <h1 className="mt-2 text-3xl font-bold text-ink sm:text-4xl">{institucion?.razon_social || hero.titulo}</h1>
+          <p className="mt-3 text-muted">{hero.descripcion}</p>
           <div className="mt-5 flex flex-wrap gap-2">
-            <Button icon={LogIn} onClick={() => navigate('/login')}>
-              Ingresar a los portales
+            <Button icon={Mail} onClick={() => scrollTo('contacto')}>
+              {cta.primario.etiqueta}
             </Button>
-            <Button
-              variant="secondary"
-              icon={Mail}
-              onClick={() => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              Enviar un mensaje
+            <Button variant="secondary" icon={BriefcaseBusiness} onClick={() => scrollTo('servicios')}>
+              {cta.secundario.etiqueta}
             </Button>
           </div>
         </div>
@@ -145,6 +152,24 @@ export default function PublicHome({ navigate }) {
           fetchPriority="high"
           className="h-40 w-full rounded-control object-cover md:h-48"
         />
+      </section>
+
+      <section id="propuesta" aria-labelledby="titulo-propuesta">
+        <h2 id="titulo-propuesta" className="mb-3 text-xl font-bold">
+          Por qué TEC DATA
+        </h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {pillares.map(({ titulo, descripcion }, index) => {
+            const Icono = [BriefcaseBusiness, Building2, TrendingUp][index]
+            return (
+              <article key={titulo} className="rounded-card border border-line bg-brand-soft p-4">
+                <Icono aria-hidden="true" className="h-6 w-6 text-brand" />
+                <h3 className="mt-2 font-semibold text-ink">{titulo}</h3>
+                <p className="mt-1 text-sm text-muted">{descripcion}</p>
+              </article>
+            )
+          })}
+        </div>
       </section>
 
       <section aria-label="Áreas de atención" className="grid gap-4 justify-items-center sm:grid-cols-2">
@@ -210,7 +235,7 @@ export default function PublicHome({ navigate }) {
                   {inm.tipo}
                 </Badge>
                 <h3 className="mt-2 font-semibold">{inm.titulo}</h3>
-                <p className="text-xs text-muted">{inm.ubicacion}</p>
+                <p className="text-sm text-muted">{inm.ubicacion}</p>
                 <p className="mt-1 font-bold text-brand">{formatMoney(inm.precio)}</p>
               </Card>
             ))}

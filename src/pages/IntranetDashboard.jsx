@@ -117,15 +117,15 @@ export default function IntranetDashboard() {
         ) : (
           <>
             <Card icon={Users}>
-              <p className="text-xs text-muted">Usuarios</p>
+              <p className="text-sm text-muted">Usuarios</p>
               <p className="text-2xl font-bold">{users}</p>
             </Card>
             <Card icon={FileCheck2}>
-              <p className="text-xs text-muted">Manuales vigentes</p>
+              <p className="text-sm text-muted">Manuales vigentes</p>
               <p className="text-2xl font-bold">{docs.filter((d) => d.vigente).length}</p>
             </Card>
             <Card icon={ClipboardCheck}>
-              <p className="text-xs text-muted">Aprobaciones pendientes</p>
+              <p className="text-sm text-muted">Aprobaciones pendientes</p>
               <p className="text-2xl font-bold">{pending}</p>
             </Card>
           </>
@@ -144,7 +144,7 @@ export default function IntranetDashboard() {
           aria-label="Cargar documento"
           className="mb-4 flex flex-wrap items-end gap-2 rounded-control bg-surface p-3"
         >
-          <label className="min-w-48 flex-1 text-xs font-semibold text-muted">
+          <label className="min-w-48 flex-1 text-sm font-semibold text-muted">
             Archivo a cargar
             <input
               type="file"

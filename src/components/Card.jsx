@@ -48,7 +48,7 @@ export default function Card({
               {(title || subtitle) && (
                 <div>
                   {title && <h2 className="font-bold text-ink">{title}</h2>}
-                  {subtitle && <p className="text-xs text-muted">{subtitle}</p>}
+                  {subtitle && <p className="text-sm text-muted">{subtitle}</p>}
                 </div>
               )}
             </div>

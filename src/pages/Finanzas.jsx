@@ -159,7 +159,7 @@ export default function Finanzas() {
                   <td>
                     <div>
                       <span className="font-semibold">Compra registrada</span>
-                      <span className="block text-xs text-muted">Ref. {a.id.slice(0, 8)}</span>
+                      <span className="block text-sm text-muted">Ref. {a.id.slice(0, 8)}</span>
                     </div>
                   </td>
                   <td>
@@ -229,9 +229,9 @@ export default function Finanzas() {
         <div className="mb-4 grid gap-3 sm:grid-cols-3">
           {resumen.map((r) => (
             <Card key={r.tipo}>
-              <p className="text-xs text-muted">{r.tipo}</p>
+              <p className="text-sm text-muted">{r.tipo}</p>
               <p className="font-bold">{formatMoney(r.total)}</p>
-              <p className="text-xs text-muted">{r.operaciones} operaciones</p>
+              <p className="text-sm text-muted">{r.operaciones} operaciones</p>
             </Card>
           ))}
         </div>
