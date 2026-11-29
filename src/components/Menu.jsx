@@ -57,9 +57,18 @@ export default function Menu({ entorno, navigate, path }) {
       >
         <MenuIcon />
       </button>
+      {open && (
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-label="Cerrar menú de navegación"
+          onClick={() => setOpen(false)}
+          className="fixed inset-x-0 top-[68px] bottom-0 z-20 bg-ink/20 lg:hidden"
+        />
+      )}
       <ul
         id="menu-principal"
-        className={`${open ? 'flex' : 'hidden'} lg:flex flex-col lg:flex-row gap-1 lg:gap-3 absolute lg:static left-0 right-0 lg:left-auto lg:right-auto top-full mt-2 lg:mt-0 bg-brand lg:bg-transparent p-3 lg:p-0 rounded-md shadow-lg lg:shadow-none z-30 max-h-[70vh] overflow-y-auto`}
+        className={`${open ? 'flex' : 'hidden'} lg:flex flex-col lg:flex-row gap-1 lg:gap-3 fixed lg:static left-3 right-3 lg:left-auto lg:right-auto top-[72px] lg:top-auto bg-brand lg:bg-transparent p-3 lg:p-0 rounded-md shadow-lg lg:shadow-none z-30 max-h-[70vh] overflow-y-auto overscroll-contain`}
       >
         {items.map((item) => (
           <li key={item.label}>

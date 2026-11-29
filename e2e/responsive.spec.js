@@ -60,3 +60,17 @@ test('las acciones de aprobación siguen visibles en móvil', async ({ page }) =
   const aprobar = page.getByRole('button', { name: 'Aprobar' }).first()
   if (await aprobar.count()) await expect(aprobar).toBeVisible()
 })
+
+test('el menú móvil muestra las opciones completas', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await loginAsAdmin(page)
+  await page.goto('/intranet')
+  await page.getByRole('button', { name: 'Abrir menú de navegación' }).click()
+  const cajas = await page.locator('#menu-principal button').evaluateAll(els =>
+    els.map(el => ({
+      derecha: Math.round(el.getBoundingClientRect().right),
+      ancho: Math.round(el.getBoundingClientRect().width),
+    })))
+  expect(cajas.length).toBeGreaterThan(5)
+  expect(cajas.every(c => c.derecha <= 390 && c.ancho > 200)).toBe(true)
+})
