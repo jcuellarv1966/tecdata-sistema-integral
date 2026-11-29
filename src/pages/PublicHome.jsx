@@ -21,8 +21,9 @@ import { CardSkeleton, TableSkeleton } from '../components/Skeleton.jsx'
 import { useToast } from '../components/Toast.jsx'
 import { formatMoney } from '../lib/format.js'
 import { slugify } from '../lib/slug.js'
-import { DESTACADOS, SERVICIOS } from '../data/servicios.js'
+import { DESTACADOS, serviciosPorGrupo } from '../data/servicios.js'
 import { cta, hero, pillares } from '../data/landingCopy.js'
+import { claseVariacion, tendenciaVariacion } from '../lib/mercado.js'
 
 const IMG_INMUEBLE = {
   Vivienda: '/images/inmueble-1.webp',
@@ -43,6 +44,8 @@ export default function PublicHome({ navigate }) {
   const abrirDetalle = (slug) => navigate(`/servicios/${slug}`)
 
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+
+  const gruposServicios = serviciosPorGrupo()
 
   const abrirInmueble = (inmueble) => {
     const slug = slugify(inmueble.titulo)
@@ -189,27 +192,36 @@ export default function PublicHome({ navigate }) {
       </section>
 
       <section id="servicios">
-        <h2 className="mb-3 text-xl font-bold">Productos y servicios</h2>
-        <div className="grid gap-3 justify-items-center sm:grid-cols-2">
-          {SERVICIOS.map(({ slug, label, desc, image }) => (
-            <Card
-              key={slug}
-              uniform
-              banner={image}
-              {...propsTarjeta(slug, label)}
-              className="cursor-pointer focus-visible:outline-2 focus-visible:outline-accent"
-            >
-              <div className="mt-auto">
-                <h3 className="text-lg font-semibold leading-snug">{label}</h3>
-                <p className="mt-2 text-sm text-muted">{desc}</p>
+        <h2 className="mb-1 text-xl font-bold">Productos y servicios</h2>
+        <p className="mb-4 text-sm text-muted">Diez soluciones organizadas por área de atención.</p>
+        <div className="space-y-6">
+          {gruposServicios.map((grupo) => (
+            <div key={grupo.id}>
+              <h3 className="mb-2 text-base font-semibold text-brand">{grupo.titulo}</h3>
+              <div className="grid gap-3 justify-items-center sm:grid-cols-2">
+                {grupo.servicios.map(({ slug, label, desc, image }) => (
+                  <Card
+                    key={slug}
+                    uniform
+                    banner={image}
+                    {...propsTarjeta(slug, label)}
+                    className="cursor-pointer focus-visible:outline-2 focus-visible:outline-accent"
+                  >
+                    <div className="mt-auto">
+                      <h4 className="text-lg font-semibold leading-snug">{label}</h4>
+                      <p className="mt-2 text-sm text-muted">{desc}</p>
+                    </div>
+                  </Card>
+                ))}
               </div>
-            </Card>
+            </div>
           ))}
         </div>
       </section>
 
-      <section id="inmuebles">
-        <h2 className="mb-3 text-xl font-bold">Portal inmobiliario</h2>
+      <section id="inmuebles" aria-busy={cargando}>
+        <h2 className="mb-1 text-xl font-bold">Portal inmobiliario</h2>
+        <p className="mb-4 text-sm text-muted">Ofertas públicas agregadas. Sin datos de propietarios.</p>
         <div className="grid gap-3 justify-items-center sm:grid-cols-2">
           {cargando && [0, 1, 2].map((i) => <CardSkeleton key={i} rows={4} />)}
           {!cargando && inmuebles.length === 0 && (
@@ -242,9 +254,9 @@ export default function PublicHome({ navigate }) {
         </div>
       </section>
 
-      <section id="mercado">
+      <section id="mercado" aria-busy={cargando}>
         <h2 className="mb-3 text-xl font-bold">Información de mercado</h2>
-        <Card title="Cotizaciones de referencia" subtitle="Actualización diaria" icon={LineChart}>
+        <Card title="Cotizaciones de referencia" subtitle="Actualización diaria · solo lectura" icon={LineChart}>
           {cargando ? (
             <TableSkeleton rows={4} />
           ) : (
@@ -270,8 +282,8 @@ export default function PublicHome({ navigate }) {
                   <tr key={i}>
                     <td>{c.instrumento}</td>
                     <td>{Number(c.valor).toFixed(2)}</td>
-                    <td className={Number(c.variacion) >= 0 ? 'text-success' : 'text-danger'}>
-                      {Number(c.variacion) >= 0 ? (
+                    <td className={claseVariacion(c.variacion)}>
+                      {tendenciaVariacion(c.variacion) === 'positiva' ? (
                         <TrendingUp aria-hidden="true" className="mr-1 inline h-3.5 w-3.5" />
                       ) : (
                         <TrendingDown aria-hidden="true" className="mr-1 inline h-3.5 w-3.5" />

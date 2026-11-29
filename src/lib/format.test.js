@@ -15,3 +15,11 @@ describe('roleLabel', () => {
     expect(roleLabel('admin')).toBe('Administrador')
   })
 })
+
+describe('formatMoney · precios públicos (UT-20-03)', () => {
+  it('formatea los tres inmuebles de ejemplo', () => {
+    expect(formatMoney(85000)).toContain('85,000.00')
+    expect(formatMoney(62000)).toContain('62,000.00')
+    expect(formatMoney(41000)).toContain('41,000.00')
+  })
+})

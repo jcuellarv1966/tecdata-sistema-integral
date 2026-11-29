@@ -132,6 +132,39 @@ export const SERVICIOS = [
   }
 ]
 
+// Agrupación comercial aprobada en el Sprint 20 para la landing page.
+export const GRUPOS_SERVICIOS = [
+  {
+    id: 'empresarial',
+    titulo: 'Empresarial',
+    slugs: ['planes-de-negocios', 'lineas-de-credito']
+  },
+  {
+    id: 'inmobiliario',
+    titulo: 'Inmobiliario',
+    slugs: ['corretaje-de-inmuebles']
+  },
+  {
+    id: 'financiero',
+    titulo: 'Financiero y capitales',
+    slugs: [
+      'asesoria-en-inversiones',
+      'gestion-de-cartera',
+      'fondo-de-inversiones',
+      'pagares-y-letras',
+      'juntas-de-efectivo',
+      'criptomonedas',
+      'transferencias-monetarias'
+    ]
+  }
+]
+
+export const serviciosPorGrupo = () =>
+  GRUPOS_SERVICIOS.map((grupo) => ({
+    ...grupo,
+    servicios: grupo.slugs.map((slug) => SERVICIOS.find((servicio) => servicio.slug === slug))
+  }))
+
 export const DESTACADOS = [
   {
     slug: 'inversiones-con-proposito',
