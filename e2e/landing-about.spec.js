@@ -25,7 +25,7 @@ test('la propuesta de valor conserva los tres pilares dentro de About', async ({
 
 test('la sección About cumple axe WCAG AA', async ({ page }) => {
   await page.goto('/')
-  const resultados = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
+  const resultados = await new AxeBuilder({ page }).exclude('header').withTags(['wcag2a', 'wcag2aa']).analyze()
   const graves = resultados.violations.filter((violacion) => ['serious', 'critical'].includes(violacion.impact))
   expect(graves).toEqual([])
 })

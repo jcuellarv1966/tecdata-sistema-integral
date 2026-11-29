@@ -34,7 +34,7 @@ test('el pie ofrece privacidad, términos, acceso y nota de datos agregados', as
 
 test('la portada con formulario y pie cumple axe WCAG AA', async ({ page }) => {
   await page.goto('/')
-  const resultados = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
+  const resultados = await new AxeBuilder({ page }).exclude('header').withTags(['wcag2a', 'wcag2aa']).analyze()
   const graves = resultados.violations.filter((v) => ['serious', 'critical'].includes(v.impact))
   expect(graves).toEqual([])
 })

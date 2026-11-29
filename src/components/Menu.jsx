@@ -47,9 +47,11 @@ const ITEMS = {
   ]
 }
 
-export default function Menu({ entorno, navigate, path }) {
+export default function Menu({ entorno, navigate, path, estado = 'marca' }) {
   const [open, setOpen] = useState(false)
   const items = ITEMS[entorno] || ITEMS.publico
+  const claro = estado === 'claro'
+  const sobreHero = estado === 'hero'
 
   const go = (to) => {
     setOpen(false)
@@ -59,6 +61,7 @@ export default function Menu({ entorno, navigate, path }) {
   }
 
   const current = (to) => {
+    if (to.includes('#')) return path === to
     const target = to.split('#')[0]
     return target === '/' ? path === '/' : path === target
   }
@@ -71,7 +74,13 @@ export default function Menu({ entorno, navigate, path }) {
         aria-expanded={open}
         aria-controls="menu-principal"
         onClick={() => setOpen(!open)}
-        className="md:hidden inline-flex items-center justify-center h-11 w-11 rounded-md border border-white/60 text-white transition-colors duration-200 hover:bg-brand-strong"
+        className={`md:hidden inline-flex items-center justify-center h-11 w-11 rounded-md border transition-colors duration-200 ${
+          claro
+            ? 'border-ink/20 text-ink hover:bg-surface'
+            : sobreHero
+              ? 'border-white/60 bg-ink/70 text-white hover:bg-ink/90'
+              : 'border-white/60 text-white hover:bg-brand-strong'
+        }`}
       >
         <MenuIcon />
       </button>
@@ -86,21 +95,32 @@ export default function Menu({ entorno, navigate, path }) {
       )}
       <ul
         id="menu-principal"
-        className={`${open ? 'flex' : 'hidden'} md:flex flex-col md:flex-row md:flex-wrap xl:flex-nowrap gap-1 md:gap-2 xl:gap-3 fixed md:static left-3 sm:left-4 md:left-auto w-1/2 sm:w-80 md:w-auto top-[72px] md:top-auto bg-brand md:bg-transparent p-3 md:p-0 rounded-md shadow-lg md:shadow-none z-30 max-h-[70vh] md:max-h-none overflow-y-auto md:overflow-visible overscroll-contain`}
+        className={`${open ? 'flex' : 'hidden'} md:flex flex-col md:flex-row md:flex-wrap xl:flex-nowrap gap-1 md:gap-2 xl:gap-3 fixed md:static left-3 sm:left-4 md:left-auto w-1/2 sm:w-80 md:w-auto top-[72px] md:top-auto ${
+          claro ? 'bg-white border border-line' : 'bg-brand'
+        } md:bg-transparent md:border-0 p-3 md:p-0 rounded-md shadow-lg md:shadow-none z-30 max-h-[70vh] md:max-h-none overflow-y-auto md:overflow-visible overscroll-contain`}
       >
         {items.map(({ label, to, icon: ItemIcon }) => (
           <li key={label}>
-            <button
-              type="button"
-              onClick={() => go(to)}
+            <a
+              href={to}
+              onClick={(event) => {
+                event.preventDefault()
+                go(to)
+              }}
               aria-current={current(to) ? 'page' : undefined}
-              className={`inline-flex min-h-11 w-full items-center gap-1.5 px-2 py-2 text-left text-sm rounded-md transition-colors duration-200 hover:bg-brand-strong xl:gap-2 xl:px-3 ${
-                current(to) ? 'bg-brand-dark font-semibold' : ''
+              className={`inline-flex min-h-11 w-full items-center gap-1.5 px-1 text-left text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent xl:gap-2 ${
+                current(to)
+                  ? claro
+                    ? 'font-semibold text-brand'
+                    : 'font-semibold text-white'
+                  : claro
+                    ? 'text-ink/80 hover:text-ink'
+                    : 'text-white/85 hover:text-white'
               }`}
             >
-              <ItemIcon aria-hidden="true" className="h-4 w-4 shrink-0 text-white/80" />
+              <ItemIcon aria-hidden="true" className={`h-4 w-4 shrink-0 ${claro ? 'text-ink/60' : 'text-white/80'}`} />
               {label}
-            </button>
+            </a>
           </li>
         ))}
       </ul>

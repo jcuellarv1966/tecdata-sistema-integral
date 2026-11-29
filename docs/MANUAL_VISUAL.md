@@ -59,8 +59,10 @@ Las secciones marcadas con `data-reveal` entran con opacidad y un desplazamiento
 ## 5. Imágenes e iconos
 
 - Iconos: `lucide-react` (ISC License, con subconjunto derivado de Feather bajo MIT), trazo 1,75 px, 16/20/24 px, siempre con texto o `aria-label`. Cada opción del menú del encabezado incluye un icono a la izquierda del texto.
-- Imágenes: 16 WebP autocustodiados en `public/images/` (372 KB), fuentes y licencias en `docs/RECURSOS_GRAFICOS.md`.
+- Imágenes: 18 WebP autocustodiados en `public/images/` (413,5 KB), 3 SVG de identidad y 12 avatares SVG; fuentes y licencias en `docs/RECURSOS_GRAFICOS.md`.
 - Reglas: `width`/`height`, `alt` descriptivo o decorativo, `loading="lazy"` salvo la imagen LCP.
+- Hero: bloque a ancho completo de pantalla con carrusel automático de seis WebP, velo `bg-ink/75` y degradado; texto en blanco, CTA claro y botón **Pausar/Reanudar** para cumplir WCAG 2.2.2. Con `prefers-reduced-motion: reduce` no hay rotación ni transición.
+- Cabecera sobre el hero: en la portada se renderiza dentro del hero, es fija, usa `z-[100]` para quedar siempre por encima de cualquier componente y su fondo es **totalmente transparente** (sin contenedor semitransparente); el contraste se apoya en el velo oscuro del propio hero. Al superar 40 px de scroll pasa a `bg-white` con texto `text-ink` y botón de acceso `primary`, y al volver arriba recupera el modo transparente. Las opciones del menú son **enlaces de solo texto** con icono, sin fondo de botón. Al hacer clic en el logotipo se navega a `/` y se vuelve al inicio de la página con desplazamiento suave (o inmediato con movimiento reducido). En el resto de rutas la cabecera conserva `bg-brand`.
 
 ## 6. Accesibilidad
 

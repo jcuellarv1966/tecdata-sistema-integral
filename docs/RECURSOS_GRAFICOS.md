@@ -95,6 +95,19 @@ No se incorporaron archivos nuevos: la ilustración ya estaba registrada y se us
 
 No son fotografías: son ilustraciones vectoriales generadas con semillas `testimonio-01` a `testimonio-12`, autocustodiadas y con `alt=""` por ser decorativas. No requieren atribución. Fuente verificada: https://www.dicebear.com/licenses/ (acceso 29/11/2026).
 
+### Reutilización en el carrusel del hero (actualización posterior)
+
+| Archivo | Uso en el hero | Fuente / derivación |
+|---|---|---|
+| `hero-oficina.webp` | Imagen 1 e imagen LCP (precargada) | Unsplash `photo-1497366216548-37526070297c` |
+| `servicio-inversiones.webp` | Imagen 2 · análisis de inversiones | Unsplash `photo-1611974789855-9c2a0a7236a3` |
+| `servicio-inmuebles.webp` | Imagen 3 · edificios | Unsplash `photo-1486406146926-c627a92ad1ab` |
+| `inmueble-1.webp` | Imagen 4 · vivienda | Unsplash `photo-1560448204-e02f11c3d0e2` |
+| `inmueble-3.webp` | Imagen 5 · terreno urbano | Unsplash `photo-1500382017468-9049fed747ef` |
+| `cierre-institucional.webp` | Imagen 6 · panorama institucional | Derivado de `photo-1486406146926-c627a92ad1ab` |
+
+No se descargaron imágenes nuevas: las seis son WebP ya registrados, con velo oscuro para garantizar contraste AA del texto superpuesto.
+
 Total del catálogo WebP: **18 archivos / 413,5 KB**.
 
 ## 4. Reglas de mantenimiento

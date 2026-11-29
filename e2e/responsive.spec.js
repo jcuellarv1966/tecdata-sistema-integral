@@ -69,7 +69,7 @@ test('el menú móvil muestra las opciones completas', async ({ page }) => {
   const anchoMenu = await page.locator('#menu-principal').evaluate((el) => Math.round(el.getBoundingClientRect().width))
   expect(anchoMenu).toBeGreaterThanOrEqual(190)
   expect(anchoMenu).toBeLessThanOrEqual(200)
-  const cajas = await page.locator('#menu-principal button').evaluateAll((els) =>
+  const cajas = await page.locator('#menu-principal a').evaluateAll((els) =>
     els.map((el) => ({
       derecha: Math.round(el.getBoundingClientRect().right),
       ancho: Math.round(el.getBoundingClientRect().width)
@@ -83,8 +83,8 @@ test('el menú completo está visible en tablet y PC', async ({ page }) => {
   for (const ancho of [768, 1024, 1440]) {
     await page.setViewportSize({ width: ancho, height: 900 })
     await page.goto('/')
-    await expect(page.getByRole('button', { name: 'Nosotros' })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Contacto', exact: true })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Nosotros' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Contacto', exact: true })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Abrir menú de navegación' })).toBeHidden()
   }
 })
@@ -94,7 +94,7 @@ test('cada opción del menú del encabezado muestra un icono', async ({ page }) 
   await loginAsAdmin(page)
   await page.goto('/intranet')
   const iconos = await page
-    .locator('#menu-principal button')
+    .locator('#menu-principal a')
     .evaluateAll((els) => els.map((el) => el.querySelectorAll('svg').length))
   expect(iconos.length).toBeGreaterThan(5)
   expect(iconos.every((n) => n === 1)).toBe(true)

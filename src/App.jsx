@@ -97,21 +97,25 @@ export default function App() {
         <ExtranetDashboard session={session} />
       </RequireAuth>
     )
-  else page = <PublicHome navigate={navigate} />
+  else page = <PublicHome navigate={navigate} session={session} role={role} />
+
+  const header = <Header session={session} role={role} path={path} navigate={navigate} transparente={path === '/'} />
 
   return (
     <ToastProvider>
       <div className="min-h-screen">
         <a
           href="#contenido"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-control focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-brand focus:outline-2 focus:outline-accent"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[110] focus:rounded-control focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-brand focus:outline-2 focus:outline-accent"
         >
           Saltar al contenido
         </a>
-        <Header session={session} role={role} path={path} navigate={navigate} />
-        <div className="max-w-6xl mx-auto px-5 pt-6">
-          <Breadcrumb path={path} navigate={navigate} />
-        </div>
+        {path !== '/' && header}
+        {path !== '/' && (
+          <div className="max-w-6xl mx-auto px-5 pt-6">
+            <Breadcrumb path={path} navigate={navigate} />
+          </div>
+        )}
         <div id="contenido" tabIndex={-1}>
           {page}
         </div>

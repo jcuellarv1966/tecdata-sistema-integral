@@ -12,6 +12,15 @@ test('Projects muestra tres casos públicos agregados', async ({ page }) => {
 
 test('las imágenes de Projects son locales y usan carga diferida', async ({ page }) => {
   await page.goto('/')
+  await page.locator('#proyectos').scrollIntoViewIfNeeded()
+  await expect
+    .poll(() =>
+      page
+        .locator('#proyectos img')
+        .first()
+        .evaluate((img) => img.naturalWidth)
+    )
+    .toBeGreaterThan(0)
   const imagenes = await page
     .locator('#proyectos img')
     .evaluateAll((imgs) =>
