@@ -1,7 +1,7 @@
 # Auditoría exhaustiva de sprints · SysTecData
 
 **Fecha de auditoría:** 29 de noviembre de 2026  
-**Revisión:** 2 · estado actual tras las correcciones de los 13 hallazgos  
+**Revisión:** 3 · estado publicado en `main` (commit `0dfbbe5`) tras las correcciones de los 13 hallazgos  
 **Alcance:** ciclo funcional S0–S9 y ciclo de rediseño visual S10–S16 (17 sprints)  
 **Fuentes consultadas:** `docs/*_CIERRE.md`, actas de cierre, `SPRINTS_REDISENO_VISUAL.md`, `AUDITORIA_UI_PLAN.md`, `AUDITORIA_RESIDUALES.md`, `PENDIENTES_EXTERNOS.md`, `GOOGLE_SSO.md`, `NOTIFICACIONES.md`, `OPTIMIZACION_RENDIMIENTO.md`, `DESPLIEGUE_AUTOMATICO.md`, `CAPACITACION.md`, `RECURSOS_GRAFICOS.md`, `MANUAL_VISUAL.md`, historial de Git, `package.json`, workflow de CI, código fuente, specs E2E y evidencia visual.
 
@@ -16,7 +16,7 @@
 | Tareas cerradas | 125 |
 | Tareas parciales | 4 (T-015, SP-042, SP-046, T-043) |
 | Tareas abiertas que bloqueen la operación | 0 |
-| Commits en `main` | 44 tras incorporar las correcciones de esta auditoría, sincronizado con `origin/main` |
+| Commits en `main` | 45, sincronizado con `origin/main` |
 | Pruebas unitarias | 5/5 en verde (verificado en esta auditoría) |
 | Pruebas E2E | **73/73 en verde**, ejecutadas el 29/11/2026 |
 | Build de producción | OK, sin advertencias de tamaño de chunk |
@@ -115,7 +115,7 @@ Estos cambios están implementados y son la causa de que el número real de E2E 
 
 ## 5. Hallazgos detectados y su resolución
 
-Todos los hallazgos fueron corregidos el **29/11/2026**. Los cambios quedan en el árbol de trabajo, pendientes de revisión y commit.
+Todos los hallazgos fueron corregidos el **29/11/2026** y publicados en `main` mediante el commit `0dfbbe5` (mensaje en español).
 
 ### 5.1 Desalineación entre documentación y código
 
@@ -171,11 +171,11 @@ Se reejecutó la comprobación completa sobre el estado posterior a las correcci
 
 | Comprobación | Resultado |
 |---|---|
-| Historial Git | 44 commits en `main`, sincronizado con `origin/main`; correcciones incorporadas en el historial |
+| Historial Git | 45 commits en `main`, sincronizado con `origin/main` y árbol limpio |
 | `npm test` | 5/5 en verde |
 | `npx prettier --check "src/**/*.{js,jsx,css}"` | Todos los archivos cumplen el estilo |
 | `npm run build` | OK, sin advertencias; `dist/` y `.env` no versionados |
-| `npm run test:e2e` | **73/73 en verde** (14,7 s, 5 archivos) |
+| `npm run test:e2e` | **73/73 en verde** (15,3 s, 5 archivos) |
 | `npm run test:visual` | 21 capturas, 0 fallos |
 | `public/images/` | 16 WebP / 372 KB, fuentes y licencias registradas |
 | Coherencia documental | Sin valores obsoletos: versión 1.1.0, 73 E2E, 372 KB, IDs UI únicos, flujo `main` → Dokploy |
