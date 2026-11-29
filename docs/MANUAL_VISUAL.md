@@ -48,7 +48,7 @@ Todas las tarjetas usan la clase `.card-hover`: al pasar el cursor o enfocar un 
 
 | Formato | Comportamiento |
 |---|---|
-| < 640 px | Una columna; menú desplegable a ancho completo con fondo oscurecido; tablas en tarjetas; botones de 44 px |
+| < 640 px | Una columna; menú desplegable a la mitad del ancho con fondo oscurecido; tablas en tarjetas; botones de 44 px |
 | 640–1023 px | Menú colapsable, grillas de 2 columnas, formularios en 2 columnas |
 | ≥ 1024 px | Menú completo con `aria-current`, grillas de 3 columnas, ancho máximo 1200 px |
 

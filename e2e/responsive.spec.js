@@ -66,11 +66,14 @@ test('el menú móvil muestra las opciones completas', async ({ page }) => {
   await loginAsAdmin(page)
   await page.goto('/intranet')
   await page.getByRole('button', { name: 'Abrir menú de navegación' }).click()
+  const anchoMenu = await page.locator('#menu-principal').evaluate(el => Math.round(el.getBoundingClientRect().width))
+  expect(anchoMenu).toBeGreaterThanOrEqual(190)
+  expect(anchoMenu).toBeLessThanOrEqual(200)
   const cajas = await page.locator('#menu-principal button').evaluateAll(els =>
     els.map(el => ({
       derecha: Math.round(el.getBoundingClientRect().right),
       ancho: Math.round(el.getBoundingClientRect().width),
     })))
   expect(cajas.length).toBeGreaterThan(5)
-  expect(cajas.every(c => c.derecha <= 390 && c.ancho > 200)).toBe(true)
+  expect(cajas.every(c => c.derecha <= 390 && c.ancho > 140)).toBe(true)
 })

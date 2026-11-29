@@ -68,7 +68,7 @@ export default function Menu({ entorno, navigate, path }) {
       )}
       <ul
         id="menu-principal"
-        className={`${open ? 'flex' : 'hidden'} lg:flex flex-col lg:flex-row gap-1 lg:gap-3 fixed lg:static left-3 right-3 lg:left-auto lg:right-auto top-[72px] lg:top-auto bg-brand lg:bg-transparent p-3 lg:p-0 rounded-md shadow-lg lg:shadow-none z-30 max-h-[70vh] overflow-y-auto overscroll-contain`}
+        className={`${open ? 'flex' : 'hidden'} lg:flex flex-col lg:flex-row gap-1 lg:gap-3 fixed lg:static left-3 sm:left-4 lg:left-auto w-1/2 sm:w-80 lg:w-auto top-[72px] lg:top-auto bg-brand lg:bg-transparent p-3 lg:p-0 rounded-md shadow-lg lg:shadow-none z-30 max-h-[70vh] overflow-y-auto overscroll-contain`}
       >
         {items.map((item) => (
           <li key={item.label}>
