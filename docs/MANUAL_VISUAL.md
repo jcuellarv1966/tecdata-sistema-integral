@@ -22,6 +22,7 @@ Definidos en `src/index.css` (`@theme`) y `src/lib/designTokens.js`.
 | Radios | tarjeta 12 px, control 8 px, pill 999 px |
 | Sombras | `shadow-card` 0 1px 2px · `shadow-raised` 0 8px 24px |
 | Touch target | 44 px mínimo |
+| Tarjeta de contenido | 480 × 280 px (ancho fluido en móvil) |
 
 ## 3. Componentes
 

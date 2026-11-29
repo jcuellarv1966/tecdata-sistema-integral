@@ -17,5 +17,6 @@ export const tokens = {
   space: [0, 4, 8, 12, 16, 24, 32, 48],
   font: [12, 14, 16, 20, 24, 32],
   touchTarget: 44,
+  contentCard: { width: 480, height: 280 },
   breakpoints: { sm: 640, md: 768, lg: 1024 },
 }

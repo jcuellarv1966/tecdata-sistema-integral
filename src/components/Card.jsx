@@ -1,7 +1,7 @@
-export default function Card({ title, subtitle, actions, icon: Icon, thumbnail, className = '', children, ...props }) {
+export default function Card({ title, subtitle, actions, icon: Icon, thumbnail, uniform = false, className = '', children, ...props }) {
   return (
-    <section className={`card-hover rounded-card border border-line bg-white p-4 shadow-sm ${className}`} {...props}>
-      {(title || subtitle || actions || Icon) && (
+    <section className={`card-hover ${uniform ? 'card-uniform' : ''} rounded-card border border-line bg-white p-4 shadow-sm ${className}`} {...props}>
+      {(title || subtitle || actions || Icon || thumbnail) && (
         <div className="mb-3 flex items-start justify-between gap-3">
           <div className="flex items-start gap-2">
             {thumbnail ? (

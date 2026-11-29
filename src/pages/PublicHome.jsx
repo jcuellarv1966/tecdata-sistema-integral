@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
-  ArrowLeftRight, Banknote, Bitcoin, BriefcaseBusiness, Building2,
-  CircleAlert, Coins, Home, Landmark, LineChart, LogIn, Mail, Send,
-  Sparkles, TrendingDown, TrendingUp, Users,
+  Building2, CircleAlert, LineChart, LogIn, Mail, Send,
+  Sparkles, TrendingDown, TrendingUp,
 } from 'lucide-react'
 import { supabase, publicSupabase } from '../lib/supabaseClient.js'
 import Badge from '../components/Badge.jsx'
@@ -37,16 +36,16 @@ const DESTACADOS = [
 ]
 
 const SERVICIOS = [
-  { label: 'Planes de negocios y estudios de factibilidad', icon: BriefcaseBusiness, image: '/images/servicio-01.webp' },
-  { label: 'Corretaje de inmuebles', icon: Home, image: '/images/servicio-02.webp' },
-  { label: 'Asesoría en inversiones financieras', icon: LineChart, image: '/images/servicio-inversiones.webp' },
-  { label: 'Gestión de cartera de inversiones', icon: Landmark, image: '/images/servicio-03.webp' },
-  { label: 'Oferta de participaciones en Fondo de Inversiones', icon: Coins, image: '/images/servicio-04.webp' },
-  { label: 'Pagarés, letras de cambio e instrumentos de mesa de dinero', icon: Banknote, image: '/images/servicio-05.webp' },
-  { label: 'Organización y gestión de juntas de efectivo', icon: Users, image: '/images/servicio-06.webp' },
-  { label: 'Líneas de crédito para capital de trabajo', icon: Landmark, image: '/images/servicio-07.webp' },
-  { label: 'Oferta de criptomonedas', icon: Bitcoin, image: '/images/servicio-08.webp' },
-  { label: 'Transferencias monetarias', icon: ArrowLeftRight, image: '/images/servicio-09.webp' },
+  { label: 'Planes de negocios y estudios de factibilidad', desc: 'Diagnóstico, modelo y viabilidad de su proyecto.', image: '/images/servicio-01.webp' },
+  { label: 'Corretaje de inmuebles', desc: 'Compraventa y gestión de propiedades.', image: '/images/servicio-02.webp' },
+  { label: 'Asesoría en inversiones financieras', desc: 'Estrategias y acompañamiento financiero.', image: '/images/servicio-inversiones.webp' },
+  { label: 'Gestión de cartera de inversiones', desc: 'Seguimiento y diversificación de cartera.', image: '/images/servicio-03.webp' },
+  { label: 'Oferta de participaciones en Fondo de Inversiones', desc: 'Acceso a fondos de inversión colectiva.', image: '/images/servicio-04.webp' },
+  { label: 'Pagarés, letras de cambio e instrumentos de mesa de dinero', desc: 'Instrumentos de mesa de dinero y descuento.', image: '/images/servicio-05.webp' },
+  { label: 'Organización y gestión de juntas de efectivo', desc: 'Coordinación y control de juntas de efectivo.', image: '/images/servicio-06.webp' },
+  { label: 'Líneas de crédito para capital de trabajo', desc: 'Financiamiento para capital de trabajo.', image: '/images/servicio-07.webp' },
+  { label: 'Oferta de criptomonedas', desc: 'Operaciones con activos digitales.', image: '/images/servicio-08.webp' },
+  { label: 'Transferencias monetarias', desc: 'Remesas y transferencias nacionales.', image: '/images/servicio-09.webp' },
 ]
 
 export default function PublicHome({ navigate }) {
@@ -114,9 +113,9 @@ export default function PublicHome({ navigate }) {
         />
       </section>
 
-      <section aria-label="Áreas de atención" className="grid gap-4 sm:grid-cols-2">
+      <section aria-label="Áreas de atención" className="grid gap-4 justify-items-center sm:grid-cols-2">
         {DESTACADOS.map((item) => (
-          <article key={item.title} className="card-hover overflow-hidden rounded-card border border-line bg-white shadow-sm">
+          <article key={item.title} className="card-hover card-uniform overflow-hidden rounded-card border border-line bg-white shadow-sm">
             <img src={item.image} alt={item.alt} width="800" height="500" loading="lazy"
               className="h-40 w-full object-cover" />
             <div className="p-4">
@@ -129,16 +128,21 @@ export default function PublicHome({ navigate }) {
 
       <section id="servicios">
         <h2 className="mb-3 text-xl font-bold">Productos y servicios</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {SERVICIOS.map(({ label, icon, image }) => (
-            <Card key={label} className="flex items-center gap-3 text-sm" icon={icon} thumbnail={image}>{label}</Card>
+        <div className="grid gap-3 justify-items-center sm:grid-cols-2">
+          {SERVICIOS.map(({ label, desc, image }) => (
+            <Card key={label} uniform className="justify-between" thumbnail={image}>
+              <div>
+                <h3 className="text-lg font-semibold leading-snug">{label}</h3>
+                <p className="mt-2 text-sm text-muted">{desc}</p>
+              </div>
+            </Card>
           ))}
         </div>
       </section>
 
       <section id="inmuebles">
         <h2 className="mb-3 text-xl font-bold">Portal inmobiliario</h2>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 justify-items-center sm:grid-cols-2">
           {cargando && [0, 1, 2].map(i => <CardSkeleton key={i} rows={4} />)}
           {!cargando && inmuebles.length === 0 && (
             <div className="card-hover sm:col-span-3 rounded-card border border-line bg-white">
@@ -146,7 +150,7 @@ export default function PublicHome({ navigate }) {
             </div>
           )}
           {!cargando && inmuebles.map((inm, i) => (
-            <Card key={i}>
+            <Card key={i} uniform>
               <img
                 src={IMG_INMUEBLE[inm.tipo] || '/images/inmueble-1.webp'}
                 alt={`${inm.tipo} en ${inm.ubicacion || 'Nuevo Chimbote'}`}

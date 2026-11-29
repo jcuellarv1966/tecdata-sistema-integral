@@ -26,7 +26,7 @@ export default function Kpis() {
       <main className="max-w-5xl mx-auto px-5 py-10 space-y-4">
         <p className="text-muted">Cargando indicadores…</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 6 }, (_, i) => <CardSkeleton key={i} />)}
+          {Array.from({ length: 6 }, (_, i) => <CardSkeleton key={i} className="card-hover card-uniform" />)}
         </div>
       </main>
     )
@@ -36,12 +36,12 @@ export default function Kpis() {
     <main className="max-w-5xl mx-auto px-5 py-10 space-y-6">
       <h1 className="text-2xl font-bold text-ink">Panel de KPIs operativos</h1>
       <p className="text-sm text-muted">Valores consolidados desde la base de datos del sistema. Actualización automática al cargar la pantalla.</p>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 justify-items-center sm:grid-cols-2">
         {Object.entries(kpis).filter(([key]) => key in TARGETS).map(([key, value]) => {
           const { meta, icon, desc } = TARGETS[key]
           const pct = Math.min(Number(value) / meta * 100, 100)
           return (
-            <Card key={key} icon={icon}>
+            <Card key={key} uniform icon={icon}>
               <p className="text-xs text-muted capitalize">{key.replaceAll('_', ' ')}</p>
               <p className="mt-0.5 text-xs text-muted">{desc}</p>
               <p className="mt-2 text-3xl font-bold">{value}</p>

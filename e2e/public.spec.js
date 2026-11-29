@@ -50,3 +50,11 @@ test('las tarjetas elevan suavemente al pasar el cursor', async ({ page }) => {
   await tarjeta.hover()
   await expect.poll(() => tarjeta.evaluate(el => getComputedStyle(el).transform)).not.toBe(antes)
 })
+
+test('las tarjetas de contenido tienen un tamaño uniforme', async ({ page }) => {
+  await page.goto('/')
+  const tamanos = await page.locator('.card-uniform').evaluateAll(els =>
+    els.map(el => `${Math.round(el.getBoundingClientRect().width)}x${Math.round(el.getBoundingClientRect().height)}`))
+  expect(new Set(tamanos).size).toBe(1)
+  expect(tamanos[0]).toBe('480x280')
+})

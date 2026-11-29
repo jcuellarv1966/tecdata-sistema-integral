@@ -18,6 +18,8 @@
   --radius-pill: 999px;
   --shadow-card: 0 1px 2px rgb(30 42 51 / 0.04);
   --shadow-raised: 0 8px 24px rgb(30 42 51 / 0.10);
+  --card-content-width: 480px;
+  --card-content-height: 280px;
 }
 
 :root {
@@ -34,6 +36,19 @@ body { margin: 0; min-width: 320px; }
 }
 
 /* Elevación suave al pasar el cursor o al enfocar controles dentro de una tarjeta. */
+/* Tarjetas de contenido: mismo tamaño (480x280), con ancho fluido en móvil. */
+.card-uniform {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--card-content-width);
+  height: var(--card-content-height);
+  margin-left: auto;
+  margin-right: auto;
+  overflow: hidden;
+}
+
 .card-hover {
   transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
 }
