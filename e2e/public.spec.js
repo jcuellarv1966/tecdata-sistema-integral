@@ -76,3 +76,13 @@ test('las imágenes de las tarjetas tienen un tamaño uniforme', async ({ page }
   expect(alto).toBe(160)
   expect(ancho).toBeGreaterThanOrEqual(470)
 })
+
+test('una tarjeta abre su detalle y el botón Volver regresa', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Ver detalle de Planes de negocios y estudios de factibilidad' }).click()
+  await expect(page).toHaveURL(/\/servicios\/planes-de-negocios/)
+  await expect(page.getByRole('heading', { name: 'Planes de negocios y estudios de factibilidad' })).toBeVisible()
+  await expect(page.getByText('¿Qué incluye?')).toBeVisible()
+  await page.getByRole('button', { name: 'Volver', exact: true }).click()
+  await expect(page).toHaveURL(/\/$/)
+})

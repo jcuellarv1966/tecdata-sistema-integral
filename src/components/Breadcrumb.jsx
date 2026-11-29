@@ -9,7 +9,8 @@ export default function Breadcrumb({ path, navigate }) {
   segments.forEach(seg => {
     acc += '/' + seg
     if (!['auth', 'callback'].includes(seg)) {
-      items.push({ label: LABELS[acc] || seg, to: acc })
+      const etiqueta = acc.startsWith('/servicios/') ? 'Detalle de servicio' : (LABELS[acc] || seg)
+      items.push({ label: etiqueta, to: acc })
     }
   })
 

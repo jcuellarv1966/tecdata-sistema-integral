@@ -13,40 +13,13 @@ import ResponsiveTable from '../components/ResponsiveTable.jsx'
 import { CardSkeleton, TableSkeleton } from '../components/Skeleton.jsx'
 import { useToast } from '../components/Toast.jsx'
 import { formatMoney } from '../lib/format.js'
+import { DESTACADOS, SERVICIOS } from '../data/servicios.js'
 
 const IMG_INMUEBLE = {
   Vivienda: '/images/inmueble-1.webp',
   Comercial: '/images/inmueble-2.webp',
   Terreno: '/images/inmueble-3.webp',
 }
-
-const DESTACADOS = [
-  {
-    title: 'Inversiones con propósito',
-    text: 'Estructuramos carteras y opciones de financiamiento para PYMES e inversionistas.',
-    image: '/images/servicio-inversiones.webp',
-    alt: 'Gráfico de inversiones financieras',
-  },
-  {
-    title: 'Soluciones inmobiliarias',
-    text: 'Corretaje, tasación y gestión de propiedades con acompañamiento integral.',
-    image: '/images/servicio-inmuebles.webp',
-    alt: 'Edificios de oficinas',
-  },
-]
-
-const SERVICIOS = [
-  { label: 'Planes de negocios y estudios de factibilidad', desc: 'Diagnóstico, modelo y viabilidad de su proyecto.', image: '/images/servicio-01.webp' },
-  { label: 'Corretaje de inmuebles', desc: 'Compraventa y gestión de propiedades.', image: '/images/servicio-02.webp' },
-  { label: 'Asesoría en inversiones financieras', desc: 'Estrategias y acompañamiento financiero.', image: '/images/servicio-inversiones.webp' },
-  { label: 'Gestión de cartera de inversiones', desc: 'Seguimiento y diversificación de cartera.', image: '/images/servicio-03.webp' },
-  { label: 'Oferta de participaciones en Fondo de Inversiones', desc: 'Acceso a fondos de inversión colectiva.', image: '/images/servicio-04.webp' },
-  { label: 'Pagarés, letras de cambio e instrumentos de mesa de dinero', desc: 'Instrumentos de mesa de dinero y descuento.', image: '/images/servicio-05.webp' },
-  { label: 'Organización y gestión de juntas de efectivo', desc: 'Coordinación y control de juntas de efectivo.', image: '/images/servicio-06.webp' },
-  { label: 'Líneas de crédito para capital de trabajo', desc: 'Financiamiento para capital de trabajo.', image: '/images/servicio-07.webp' },
-  { label: 'Oferta de criptomonedas', desc: 'Operaciones con activos digitales.', image: '/images/servicio-08.webp' },
-  { label: 'Transferencias monetarias', desc: 'Remesas y transferencias nacionales.', image: '/images/servicio-09.webp' },
-]
 
 export default function PublicHome({ navigate }) {
   const toast = useToast()
@@ -57,6 +30,21 @@ export default function PublicHome({ navigate }) {
   const [error, setError] = useState('')
   const [sending, setSending] = useState(false)
   const [cargando, setCargando] = useState(true)
+
+  const abrirDetalle = (slug) => navigate(`/servicios/${slug}`)
+
+  const propsTarjeta = (slug, etiqueta) => ({
+    role: 'button',
+    tabIndex: 0,
+    'aria-label': `Ver detalle de ${etiqueta}`,
+    onClick: () => abrirDetalle(slug),
+    onKeyDown: (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        abrirDetalle(slug)
+      }
+    },
+  })
 
   useEffect(() => {
     Promise.all([
@@ -115,7 +103,11 @@ export default function PublicHome({ navigate }) {
 
       <section aria-label="Áreas de atención" className="grid gap-4 justify-items-center sm:grid-cols-2">
         {DESTACADOS.map((item) => (
-          <article key={item.title} className="card-hover card-uniform overflow-hidden rounded-card border border-line bg-white shadow-sm">
+          <article
+            key={item.slug}
+            {...propsTarjeta(item.slug, item.title)}
+            className="card-hover card-uniform cursor-pointer overflow-hidden rounded-card border border-line bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-accent"
+          >
             <img src={item.image} alt={item.alt} width="800" height="500" loading="lazy"
               className="card-image" />
             <div className="p-4">
@@ -129,8 +121,14 @@ export default function PublicHome({ navigate }) {
       <section id="servicios">
         <h2 className="mb-3 text-xl font-bold">Productos y servicios</h2>
         <div className="grid gap-3 justify-items-center sm:grid-cols-2">
-          {SERVICIOS.map(({ label, desc, image }) => (
-            <Card key={label} uniform banner={image}>
+          {SERVICIOS.map(({ slug, label, desc, image }) => (
+            <Card
+              key={slug}
+              uniform
+              banner={image}
+              {...propsTarjeta(slug, label)}
+              className="cursor-pointer focus-visible:outline-2 focus-visible:outline-accent"
+            >
               <div className="mt-auto">
                 <h3 className="text-lg font-semibold leading-snug">{label}</h3>
                 <p className="mt-2 text-sm text-muted">{desc}</p>

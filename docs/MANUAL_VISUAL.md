@@ -79,3 +79,7 @@ npx playwright test --project=chromium
 npm run test:visual
 npm run verify:headers
 ```
+
+## 9. Vistas de detalle
+
+Las tarjetas de la portada (servicios y destacados) son interactivas: al hacer clic o pulsar Enter/Espacio abren `/servicios/{slug}` dentro de la misma SPA. La vista muestra imagen, descripción, beneficios y un botón **Volver** que regresa al historial anterior (o al inicio si no hay historial). El contenido se define en `src/data/servicios.js`.
