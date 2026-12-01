@@ -137,7 +137,7 @@ export default function PublicHome({ navigate, session, role }) {
     <>
       <section
         id="inicio"
-        className="relative isolate z-50 flex min-h-[22rem] w-full items-center overflow-hidden bg-ink sm:min-h-[26rem]"
+        className="relative isolate z-50 flex min-h-[24.2rem] w-full items-center overflow-hidden bg-ink sm:min-h-[28.6rem]"
       >
         <Header session={session} role={role} path="/" navigate={navigate} transparente />
         <HeroCarrusel imagenes={HERO_IMAGENES} />
