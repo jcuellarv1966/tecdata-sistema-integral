@@ -32,9 +32,9 @@ export default function HeroCarrusel({ imagenes, intervalo = HERO_INTERVALO_MS }
             }`}
           />
         ))}
-        {/* Velo oscuro para garantizar contraste AA del texto y los botones. */}
-        <div className="absolute inset-0 bg-ink/75" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/40" />
+        {/* Velo oscuro: deja ver las imágenes y mantiene contraste AA del texto y los botones. */}
+        <div className="absolute inset-0 bg-ink/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/45 to-ink/10" />
       </div>
 
       <button
